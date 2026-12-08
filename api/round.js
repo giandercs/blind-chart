@@ -1,0 +1,93 @@
+// GET /api/round?lookback=252&horizon=63
+// Returns an anonymized chart window + a sealed token holding the answer.
+const { UNIVERSE, fetchDaily, seal } = require("./_lib");
+
+const MIN_DATE = "2000-01-01";
+const r2 = (x) => Math.round(x * 100) / 100;
+
+function alignIndex(rows, idxRows) {
+  // forward-filled index close for every stock date
+  const out = new Array(rows.length);
+  let j = 0, last = null;
+  for (let i = 0; i < rows.length; i++) {
+    while (j < idxRows.length && idxRows[j].d <= rows[i].d) { last = idxRows[j].c; j++; }
+    out[i] = last;
+  }
+  return out;
+}
+
+async function buildRound(lookback, horizon) {
+  const pick = UNIVERSE[Math.floor(Math.random() * UNIVERSE.length)];
+  const [stock, index] = await Promise.all([fetchDaily(pick.symbol), fetchDaily(pick.index)]);
+  const rows = stock.rows;
+  const ix = alignIndex(rows, index.rows);
+
+  let first = rows.findIndex((r, i) => r.d >= MIN_DATE && ix[i] != null);
+  if (first < 0) throw new Error("no usable history");
+  const lastEnd = rows.length - 1 - horizon; // last day the visible chart can end on
+  const firstEnd = first + lookback - 1;
+  if (lastEnd < firstEnd) throw new Error("history too short");
+
+  const end = firstEnd + Math.floor(Math.random() * (lastEnd - firstEnd + 1));
+  const s = end - lookback + 1;
+  const win = rows.slice(s, end + 1 + horizon);
+  const winIx = ix.slice(s, end + 1 + horizon);
+
+  // reject windows with missing volume (old TSX data) or broken prints
+  const zeroVol = win.slice(0, lookback).filter((r) => !r.v).length;
+  if (zeroVol > lookback * 0.05) throw new Error("volume gaps");
+  for (let i = 1; i < win.length; i++) {
+    const g = win[i].c / win[i - 1].c;
+    if (g > 3 || g < 0.25) throw new Error("bad print");
+  }
+
+  const p0 = win[0].c, i0 = winIx[0];
+  const avgVol = win.slice(0, lookback).reduce((a, r) => a + r.v, 0) / lookback;
+  const price = win.map((r) => r2((r.c / p0) * 100));
+  const rel = win.map((r, k) => r2((r.c / p0) / (winIx[k] / i0) * 100));
+  const vol = win.map((r) => r2(r.v / avgVol));
+
+  const entry = win[lookback - 1].c, exit = win[win.length - 1].c;
+  const idxEntry = winIx[lookback - 1], idxExit = winIx[winIx.length - 1];
+
+  const answer = {
+    symbol: pick.symbol,
+    name: stock.name,
+    exchange: pick.exchange,
+    indexName: pick.indexName,
+    chartStart: win[0].d,
+    chartEnd: win[lookback - 1].d,
+    horizonEnd: win[win.length - 1].d,
+    fwdReturn: exit / entry - 1,
+    idxFwdReturn: idxExit / idxEntry - 1,
+    madeMoney: exit > entry,
+    future: { price: price.slice(lookback), rel: rel.slice(lookback), vol: vol.slice(lookback) },
+    dates: win.map((r) => r.d),
+    closes: win.map((r) => r2(r.c)),
+    currency: stock.currency || (pick.exchange === "TSX" ? "CAD" : "USD"),
+  };
+
+  return {
+    lookback,
+    horizon,
+    price: price.slice(0, lookback),
+    rel: rel.slice(0, lookback),
+    vol: vol.slice(0, lookback),
+    token: seal(answer),
+  };
+}
+
+module.exports = async (req, res) => {
+  const q = req.query || {};
+  const lookback = Math.min(756, Math.max(63, parseInt(q.lookback) || 252));
+  const horizon = Math.min(252, Math.max(5, parseInt(q.horizon) || 63));
+  let lastErr;
+  for (let attempt = 0; attempt < 6; attempt++) {
+    try {
+      const round = await buildRound(lookback, horizon);
+      res.setHeader("Cache-Control", "no-store");
+      return res.status(200).json(round);
+    } catch (e) { lastErr = e; }
+  }
+  res.status(502).json({ error: "Could not build a round", detail: String(lastErr && lastErr.message) });
+};

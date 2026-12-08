@@ -1,0 +1,7 @@
+{
+  "name": "blind-chart",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Anonymized stock chart guessing game",
+  "engines": { "node": "22.x" }
+}
