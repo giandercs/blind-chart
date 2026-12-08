@@ -21,7 +21,7 @@ function alignIndex(rows, idxRows) {
 // so a +40% winner is as likely as a -40% loser and "buy everything big" is no edge either.
 function pickBand() {
   const u = Math.random();
-  return u < 0.35 ? [0, 0.5] : u < 0.7 ? [0.5, 1] : u < 0.95 ? [1, 2] : [2, 3];
+  return u < 0.4 ? [0, 0.5] : u < 0.8 ? [0.5, 1] : [1, 1.6];
 }
 
 async function buildRound(lookback, horizon, want, relaxed) {
@@ -39,7 +39,7 @@ async function buildRound(lookback, horizon, want, relaxed) {
   // Survivorship balance: the game is told whether this round's hidden window should end up or down,
   // and keeps drawing dates for this stock until one matches (so ~half of every game's charts lose money).
   let end = -1;
-  const band = pickBand(), scale = 0.3 * Math.sqrt(horizon / 252);
+  const band = pickBand(), scale = Math.min(0.45, 0.3 * Math.sqrt(horizon / 252));
   for (let t = 0; t < 30; t++) {
     const e = firstEnd + Math.floor(Math.random() * (lastEnd - firstEnd + 1));
     const ret = rows[e + horizon].c / rows[e].c - 1;
@@ -110,7 +110,7 @@ async function buildRound(lookback, horizon, want, relaxed) {
 module.exports = async (req, res) => {
   const q = req.query || {};
   const lookback = Math.min(756, Math.max(63, parseInt(q.lookback) || 252));
-  const horizon = Math.min(252, Math.max(5, parseInt(q.horizon) || 63));
+  const horizon = Math.min(756, Math.max(5, parseInt(q.horizon) || 63));
   const want = q.want === "up" || q.want === "down" ? q.want : null;
   let lastErr;
   for (let attempt = 0; attempt < 12; attempt++) {

@@ -151,7 +151,7 @@
   <section class="card setup" id="setup">
     <div>
       <h1>Will it make money?</h1>
-      <p class="lead" style="margin-top:12px">Real charts from S&amp;P 500 and S&amp;P/TSX names, stripped of ticker, dates, sector and index. You see price, volume and performance versus its index, then buy or short it over a hidden window. Every chart has a random length (3 months to 3 years) and a random hidden window (1 month to 1 year). A bot plays the same charts.</p>
+      <p class="lead" style="margin-top:12px">Real charts from S&amp;P 500 and S&amp;P/TSX names, stripped of ticker, dates, sector and index. You see price, volume and performance versus its index, then buy or short it over a hidden window. Every chart has a random length (3 months to 3 years) and a random hidden window (18 months to 3 years). A bot plays the same charts.</p>
     </div>
     <div class="opt"><label class="t">Rounds</label>
       <div class="seg" data-k="rounds"><button data-v="5">5</button><button data-v="10" class="on">10</button><button data-v="20">20</button></div></div>
@@ -197,7 +197,7 @@
 <script>
 const $ = (id) => document.getElementById(id);
 const cfg = { rounds: 10 };
-const HZ = { 21: "1 month", 63: "3 months", 126: "6 months", 252: "1 year" };
+const HZ = { 378: "18 months", 504: "2 years", 630: "2.5 years", 756: "3 years" };
 const LB = { 63: "3 months", 126: "6 months", 252: "1 year", 504: "2 years", 756: "3 years" };
 let state, current, queue = [], conviction = null, direction = null, locked = false;
 
@@ -224,7 +224,7 @@ const pick = (a) => a[Math.floor(Math.random() * a.length)];   // every round: r
 let wants = [];
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 async function fetchRound(want) {
-  const r = await fetch(`/api/round?lookback=${pick([63, 126, 252, 504, 756])}&horizon=${pick([21, 63, 126, 252])}&want=${want}`);
+  const r = await fetch(`/api/round?lookback=${pick([63, 126, 252, 504, 756])}&horizon=${pick([378, 504, 630, 756])}&want=${want}`);
   const j = await r.json();
   if (!r.ok) throw new Error(j.detail || j.error || "round failed");
   return j;
