@@ -2,7 +2,8 @@
 scripts/universe.json into data/, so stocks and indexes are compared on the same price-only basis.
 
 One gzipped JSON per symbol:
-  {"name", "currency", "t": [day offsets, delta-encoded from 1970-01-01], "c": [close], "v": [volume]}
+  {"name", "currency", "t": [day offsets, delta-encoded from 1970-01-01], "c": [close], "v": [volume],
+   "o"/"h"/"l": [open/high/low as basis points away from that day's close, for candles]}
 """
 import gzip, json, os, sys, time
 from datetime import date
@@ -49,6 +50,10 @@ for i in range(0, len(symbols), 50):
                 "c": [sig(x) for x in d["Close"]],
                 "v": [int(x) if x == x else 0 for x in d["Volume"]],
             }
+            # open/high/low as small integers (bp vs close) so they compress well; 0 when missing
+            for k, col in (("o", "Open"), ("h", "High"), ("l", "Low")):
+                rec[k] = [int(round((x / c - 1) * 1e4)) if x == x and x > 0 and abs(x / c - 1) < 0.9 else 0
+                          for x, c in zip(d[col], d["Close"])]
             raw = json.dumps(rec, separators=(",", ":")).encode()
             with open(os.path.join(OUT, fname(sym)), "wb") as f:
                 f.write(gzip.compress(raw, mtime=0))

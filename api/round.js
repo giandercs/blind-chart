@@ -47,6 +47,16 @@ async function buildRound(lookback, horizon) {
   const price = win.map((r) => r2((r.c / p0) * 100));
   const rel = win.map((r, k) => r2((r.c / p0) / (winIx[k] / i0) * 100));
   const vol = win.map((r) => r2(r.v / avgVol));
+  const open = win.map((r) => r2((r.o / p0) * 100));
+  const high = win.map((r) => r2((r.h / p0) * 100));
+  const low = win.map((r) => r2((r.l / p0) * 100));
+  // 10/21/50-day moving averages, warmed up on the history before the chart (null until enough data)
+  const sma = (n) => win.map((_, k) => {
+    const j = s + k; if (j - n + 1 < 0) return null;
+    let t = 0; for (let q = j - n + 1; q <= j; q++) t += rows[q].c;
+    return r2((t / n / p0) * 100);
+  });
+  const ma10 = sma(10), ma21 = sma(21), ma50 = sma(50);
 
   const entry = win[lookback - 1].c, exit = win[win.length - 1].c;
   const idxEntry = winIx[lookback - 1], idxExit = winIx[winIx.length - 1];
@@ -62,13 +72,17 @@ async function buildRound(lookback, horizon) {
     fwdReturn: exit / entry - 1,
     idxFwdReturn: idxExit / idxEntry - 1,
     madeMoney: exit > entry,
-    future: { price: price.slice(lookback), rel: rel.slice(lookback), vol: vol.slice(lookback) },
+    future: { price: price.slice(lookback), rel: rel.slice(lookback), vol: vol.slice(lookback),
+      open: open.slice(lookback), high: high.slice(lookback), low: low.slice(lookback),
+      ma10: ma10.slice(lookback), ma21: ma21.slice(lookback), ma50: ma50.slice(lookback) },
     dates: win.map((r) => r.d),
     closes: win.map((r) => r2(r.c)),
     currency: stock.currency || (pick.exchange === "TSX" ? "CAD" : "USD"),
   };
 
-  const shown = { lookback, horizon, price: price.slice(0, lookback), rel: rel.slice(0, lookback), vol: vol.slice(0, lookback) };
+  const cut = (a) => a.slice(0, lookback);
+  const shown = { lookback, horizon, price: cut(price), rel: cut(rel), vol: cut(vol), open: cut(open), high: cut(high), low: cut(low),
+    ma10: cut(ma10), ma21: cut(ma21), ma50: cut(ma50) };
   // the opponent decides now, from the visible chart only, and its call is sealed with the answer
   answer.bot = quantBot(shown);
   return { ...shown, token: seal(answer) };

@@ -252,7 +252,7 @@ async function loadRound() {
   }
   $("loading").classList.add("hidden");
   $("question").innerHTML = `Buy or short for the next <em>${HZ[current.horizon]}</em>?`;
-  $("meta").innerHTML = `Chart: ${LB[current.lookback]} of daily data (${current.lookback} sessions)<br>Hidden window: ${current.horizon} sessions`;
+  $("meta").innerHTML = `Chart: ${LB[current.lookback]} (${current.lookback} sessions)<br>Hidden window: ${current.horizon} sessions`;
   draw(current, null);
   $("bUp").disabled = $("bDn").disabled = false;
   syncSubmit();
@@ -437,75 +437,118 @@ function draw(r, ans, svg = $("chart"), full = false) {
   const D = full && ans && ans.dates, C = full && ans && ans.closes;   // real dates / prices: end-of-game chart only
   const fmtD = (d) => { const [y, m, dd] = d.split("-"); return `${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m - 1]} ${+dd}, ${y}`; };
   const L = r.lookback, H = r.horizon, N = L + H;
-  const x = (i) => PADL + (i / (N - 1)) * (W - PADL - PADR);
-  const xCut = x(L - 1);
-  const fp = ans ? ans.future.price : [], fr = ans ? ans.future.rel : [], fv = ans ? ans.future.vol : [];
+  const F = ans ? ans.future : null;
+  const series = (k) => (r[k] || r.price).concat(F ? F[k] || F.price : []);
+  const S = { o: series("open"), h: series("high"), l: series("low"), c: series("price"), rel: series("rel"), v: series("vol"),
+    m10: series("ma10"), m21: series("ma21"), m50: series("ma50") };
+  const shownN = F ? N : L;                       // days with data on screen
 
-  // price + relative share one scale (both rebased to 100); volume sits in the bottom band
-  const lineTop = TOP, lineBot = BOT - VOLH - 10;
-  const vals = r.price.concat(r.rel, fp, fr, [100]);
-  let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
-  const y = (v) => lineBot - ((v - lo) / (hi - lo)) * (lineBot - lineTop);
-  const vAll = r.vol.concat(fv), vMax = Math.max(...vAll) * 1.05;
+  // ---- candle period: daily, or weekly/monthly when daily candles would be too thin to read ----
+  const plotW = W - PADL - PADR;
+  const k = [1, 5, 21].find((p) => plotW / Math.ceil(N / p) >= (MOBILE ? 3.2 : 3.5)) || 21;
+  const period = k === 1 ? "daily" : k === 5 ? "weekly" : "monthly";
+  // groups end exactly on "today" so the entry day is always the close of a candle
+  const groups = [];
+  for (let e = L - 1; e >= 0; e -= k) groups.unshift([Math.max(0, e - k + 1), e]);
+  for (let st = L; st < N; st += k) groups.push([st, Math.min(N - 1, st + k - 1)]);
+  const G = groups.length;
+  const cutG = groups.findIndex((g) => g[1] === L - 1);
+  const slot = plotW / G;
+  const gx = (g) => PADL + (g + 0.5) * slot;
+  const bar = (g) => {
+    const [a, b] = groups[g]; let h = -Infinity, l = Infinity, v = 0;
+    for (let i = a; i <= b; i++) { h = Math.max(h, S.h[i], S.c[i]); l = Math.min(l, S.l[i], S.c[i]); v += S.v[i]; }
+    return { o: S.o[a], h, l, c: S.c[b], v: v / (b - a + 1), end: b, rel: S.rel[b], m10: S.m10[b], m21: S.m21[b], m50: S.m50[b] };
+  };
+  const bars = [];
+  for (let g = 0; g < G; g++) if (groups[g][0] < shownN) bars.push(bar(g));
+  const xCutPx = PADL + (cutG + 1) * slot;        // boundary between what you saw and the hidden window
+
+  // ---- layout: price (top), RS band (middle, faint), volume (bottom) ----
+  const priceTop = TOP, rsH = Math.round((BOT - TOP) * 0.17), priceBot = BOT - VOLH - rsH - 14;
+  const rsTop = priceBot + 6, rsBot = rsTop + rsH;
+  const pv = []; bars.forEach((b) => { pv.push(b.h, b.l); [b.m10, b.m21, b.m50].forEach((m) => m != null && pv.push(m)); });
+  let lo = Math.min(...pv), hi = Math.max(...pv); const pad = (hi - lo) * 0.05 || 1; lo -= pad; hi += pad;
+  const y = (v) => priceBot - ((v - lo) / (hi - lo)) * (priceBot - priceTop);
+  const rv = bars.map((b) => b.rel); let rlo = Math.min(...rv, 100), rhi = Math.max(...rv, 100); const rp = (rhi - rlo) * 0.08 || 1; rlo -= rp; rhi += rp;
+  const yr = (v) => rsBot - ((v - rlo) / (rhi - rlo)) * (rsBot - rsTop);
+  const vMax = Math.max(...bars.map((b) => b.v)) * 1.05;
   const yv = (v) => BOT - (v / vMax) * VOLH;
+  const UP = "#5b8cff", DN = "#ff5fa8";
 
   // legend
   const leg = MOBILE
-    ? [["#e8ebef", "Price"], ["#6aa8ff", "vs its index"], ["rgba(62,207,142,.6)", "Volume ×avg"]]
-    : [["#e8ebef", "Price (rebased to 100)"], ["#6aa8ff", "Relative to its index (100 = in line)"], ["rgba(62,207,142,.6)", "Volume (× average)"]];
+    ? [["c", "Candles"], ["#ff79c6", "10d"], ["#3ecf8e", "21d"], ["#f0626b", "50d"], ["rs", "RS"]]
+    : [["c", `Price (${period} candles, rebased to 100)`], ["#ff79c6", "10-day"], ["#3ecf8e", "21-day"], ["#f0626b", "50-day"], ["rs", "RS line vs its index"], ["v", "Volume"]];
   const legG = el("g", {}, svg);
   let lx = PADL + (MOBILE ? 4 : 0);
   leg.forEach(([c, t]) => {
-    el("rect", { x: lx, y: 12, width: 14, height: 3, fill: c }, legG);
-    const tx = el("text", { x: lx + 20, y: 17, class: "ptitle" }, legG); tx.textContent = t;
-    lx += (MOBILE ? 34 : 44) + t.length * (MOBILE ? 6.9 : 7.4);
+    if (c === "c") { el("rect", { x: lx, y: 9, width: 5, height: 9, fill: UP }, legG); el("rect", { x: lx + 7, y: 11, width: 5, height: 7, fill: DN }, legG); }
+    else if (c === "rs") el("line", { x1: lx, x2: lx + 14, y1: 13.5, y2: 13.5, stroke: "#6aa8ff", "stroke-width": 1.5, "stroke-dasharray": "3 3", opacity: 0.7 }, legG);
+    else if (c === "v") el("rect", { x: lx, y: 9, width: 12, height: 9, fill: "rgba(91,140,255,.35)" }, legG);
+    else el("rect", { x: lx, y: 12, width: 14, height: 3, fill: c }, legG);
+    el("text", { x: lx + 19, y: 17, class: "ptitle" }, legG).textContent = t;
+    lx += (MOBILE ? 28 : 36) + t.length * (MOBILE ? 6.9 : 7.1);
   });
 
   // hidden window shading
-  el("rect", { x: xCut, y: TOP - 6, width: x(N - 1) - xCut, height: BOT - TOP + 6, fill: ans ? "rgba(232,197,71,.05)" : "rgba(255,255,255,.025)" }, svg);
+  el("rect", { x: xCutPx, y: TOP - 6, width: W - PADR - xCutPx, height: BOT - TOP + 6, fill: ans ? "rgba(232,197,71,.05)" : "rgba(255,255,255,.025)" }, svg);
 
-  // grid
-  niceTicks(lo, hi, 5).forEach((t) => {
+  // grid + price labels
+  niceTicks(lo, hi, MOBILE ? 4 : 5).forEach((t) => {
     el("line", { x1: PADL, x2: W - PADR, y1: y(t), y2: y(t), stroke: "#1a1f26" }, svg);
     el("text", { x: W - PADR + (MOBILE ? 4 : 8), y: y(t) + 3.5, class: "tick" }, svg).textContent = t;
   });
-  el("line", { x1: PADL, x2: W - PADR, y1: y(100), y2: y(100), stroke: "#39414c", "stroke-dasharray": "3 4" }, svg);
+  if (lo < 100 && hi > 100) el("line", { x1: PADL, x2: W - PADR, y1: y(100), y2: y(100), stroke: "#39414c", "stroke-dasharray": "3 4" }, svg);
   el("line", { x1: PADL, x2: W - PADR, y1: BOT, y2: BOT, stroke: "#1f242c" }, svg);
-  el("text", { x: W - PADR + (MOBILE ? 4 : 8), y: yv(1) + 3.5, class: "tick" }, svg).textContent = "1×";
-  el("line", { x1: PADL, x2: W - PADR, y1: yv(1), y2: yv(1), stroke: "#1a1f26", "stroke-dasharray": "2 4" }, svg);
 
-  // volume bars (coloured by up/down day)
-  const pAll = r.price.concat(fp);
-  const bw = Math.max(1, (W - PADL - PADR) / N - 0.6);
-  vAll.forEach((v, i) => {
-    const up = i === 0 || pAll[i] >= pAll[i - 1];
-    el("rect", { x: x(i) - bw / 2, y: yv(v), width: bw, height: BOT - yv(v), fill: i >= L ? "rgba(232,197,71,.5)" : up ? "rgba(62,207,142,.4)" : "rgba(240,98,107,.4)" }, svg);
+  // volume
+  const bw = Math.max(1, slot * 0.62);
+  bars.forEach((b, g) => {
+    const up = b.c >= b.o, fut = g > cutG;
+    el("rect", { x: gx(g) - bw / 2, y: yv(b.v), width: bw, height: BOT - yv(b.v), fill: up ? UP : DN, opacity: fut ? 0.28 : 0.38 }, svg);
   });
 
-  // lines
-  const path = (arr, off) => arr.map((v, i) => `${i ? "L" : "M"}${x(i + off).toFixed(1)},${y(v).toFixed(1)}`).join("");
-  el("path", { d: path(r.price, 0) + `L${x(L - 1)},${lineBot}L${x(0)},${lineBot}Z`, fill: "rgba(232,235,239,.04)" }, svg);
-  el("path", { d: path(r.rel, 0), fill: "none", stroke: "#6aa8ff", "stroke-width": 1.5, "stroke-linejoin": "round" }, svg);
-  el("path", { d: path(r.price, 0), fill: "none", stroke: "#e8ebef", "stroke-width": 1.9, "stroke-linejoin": "round" }, svg);
-  if (ans) {
-    const c = ans.madeMoney ? "#3ecf8e" : "#f0626b";
-    el("path", { d: path([r.rel[L - 1]].concat(fr), L - 1), fill: "none", stroke: "#6aa8ff", "stroke-width": 1.5, "stroke-dasharray": "4 3" }, svg);
-    el("line", { x1: xCut, x2: W - PADR, y1: y(r.price[L - 1]), y2: y(r.price[L - 1]), stroke: "rgba(232,197,71,.6)", "stroke-dasharray": "2 3" }, svg);
-    el("path", { d: path([r.price[L - 1]].concat(fp), L - 1), fill: "none", stroke: c, "stroke-width": 2.2, "stroke-linejoin": "round" }, svg);
-  }
-  el("circle", { cx: xCut, cy: y(r.rel[L - 1]), r: 3, fill: "#6aa8ff" }, svg);
-  el("circle", { cx: xCut, cy: y(r.price[L - 1]), r: 3.2, fill: "#e8ebef" }, svg);
+  // RS line: dashed, faint, in its own band (like the RS line under an IBD/MarketSmith chart)
+  const rsPath = (from, to) => bars.slice(from, to).map((b, i) => `${i ? "L" : "M"}${gx(from + i).toFixed(1)},${yr(b.rel).toFixed(1)}`).join("");
+  el("line", { x1: PADL, x2: W - PADR, y1: yr(100), y2: yr(100), stroke: "#262c35", "stroke-dasharray": "1 4" }, svg);
+  el("path", { d: rsPath(0, cutG + 1), fill: "none", stroke: "#6aa8ff", "stroke-width": 1.3, "stroke-dasharray": "4 3", opacity: 0.55 }, svg);
+  if (F) el("path", { d: rsPath(cutG, bars.length), fill: "none", stroke: "#6aa8ff", "stroke-width": 1.3, "stroke-dasharray": "2 3", opacity: 0.4 }, svg);
+  const rsLast = bars[F ? bars.length - 1 : cutG];
+  el("text", { x: W - PADR + (MOBILE ? 4 : 8), y: yr(rsLast.rel) + 3.5, class: "tick", style: "fill:#6aa8ff;opacity:.8" }, svg).textContent = "RS";
 
-  if (!ans) {
-    const cx = (xCut + x(N - 1)) / 2, cy = (TOP + lineBot) / 2;
-    el("text", { x: cx, y: cy, "text-anchor": "middle", style: "font:600 44px var(--mono);fill:#2a313b" }, svg).textContent = "?";
-    el("text", { x: cx, y: cy + 26, "text-anchor": "middle", class: "tick" }, svg).textContent = `next ${H} sessions`;
+  // moving averages
+  const maPath = (key) => { let d = "", pen = false; bars.forEach((b, g) => { if (b[key] == null) { pen = false; return; } d += `${pen ? "L" : "M"}${gx(g).toFixed(1)},${y(b[key]).toFixed(1)}`; pen = true; }); return d; };
+  [["m50", "#f0626b"], ["m21", "#3ecf8e"], ["m10", "#ff79c6"]].forEach(([key, c]) =>
+    el("path", { d: maPath(key), fill: "none", stroke: c, "stroke-width": MOBILE ? 1.2 : 1.4, opacity: 0.85, "stroke-linejoin": "round" }, svg));
+
+  // candles
+  const cw = Math.max(1, Math.min(slot * 0.62, 12));
+  bars.forEach((b, g) => {
+    const up = b.c >= b.o, col = up ? UP : DN, X = gx(g);
+    el("line", { x1: X, x2: X, y1: y(b.h), y2: y(b.l), stroke: col, "stroke-width": slot < 4 ? 1 : 1.2 }, svg);
+    const top = y(Math.max(b.o, b.c)), hgt = Math.max(1, Math.abs(y(b.o) - y(b.c)));
+    el("rect", { x: X - cw / 2, y: top, width: cw, height: hgt, fill: up ? (slot >= 6 ? "#0b0d10" : col) : col, stroke: col, "stroke-width": slot >= 6 ? 1 : 0 }, svg);
+  });
+
+  // entry price marker + result
+  const entry = bars[cutG].c;
+  el("circle", { cx: gx(cutG), cy: y(entry), r: 3.2, fill: "#e8c547" }, svg);
+  if (F) {
+    const last = bars[bars.length - 1].c;
+    el("line", { x1: gx(cutG), x2: W - PADR, y1: y(entry), y2: y(entry), stroke: "rgba(232,197,71,.7)", "stroke-dasharray": "2 3" }, svg);
+    el("circle", { cx: gx(bars.length - 1), cy: y(last), r: 4, fill: "none", stroke: ans.madeMoney ? "#3ecf8e" : "#f0626b", "stroke-width": 2 }, svg);
+  } else {
+    const cx = (xCutPx + W - PADR) / 2, cy = (priceTop + priceBot) / 2;
+    const zoneW = W - PADR - xCutPx;
+    el("text", { x: cx, y: cy, "text-anchor": "middle", style: `font:600 ${zoneW < 60 ? 26 : 44}px var(--mono);fill:#2a313b` }, svg).textContent = "?";
+    if (zoneW >= 110) el("text", { x: cx, y: cy + 26, "text-anchor": "middle", class: "tick" }, svg).textContent = `next ${H} sessions`;
   }
 
-  // separator + x axis (sessions, never dates)
-  el("line", { x1: xCut, x2: xCut, y1: TOP - 6, y2: BOT, stroke: "rgba(232,197,71,.5)" }, svg);
-  // x-axis labels: never dates during play; on phones fewer, shorter labels, and none that collide
-  const shortD = (d) => { const [y, m] = d.split("-"); return `${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m - 1]} '${y.slice(2)}`; };
+  // separator + x axis (sessions during play, real dates on the end-of-game chart)
+  el("line", { x1: xCutPx, x2: xCutPx, y1: TOP - 6, y2: BOT, stroke: "rgba(232,197,71,.5)" }, svg);
+  const shortD = (d) => { const [yy, m] = d.split("-"); return `${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m - 1]} '${yy.slice(2)}`; };
+  const xi = (i) => gx(groups.findIndex((g) => i >= g[0] && i <= g[1]));
   const minGap = MOBILE ? 46 : 70;
   let marks;
   if (D) {
@@ -515,28 +558,28 @@ function draw(r, ans, svg = $("chart"), full = false) {
   } else {
     marks = [0, Math.round(L / 2), L - 1, N - 1].map((i) => ({ i, lab: i === L - 1 ? "today" : i < L ? `−${L - 1 - i}d` : `+${i - L + 1}d`, key: i === L - 1 }));
   }
-  // keep the key marks (entry/exit/today) first, then fill in others that don't collide
   const kept = [];
-  for (const m of marks.sort((p, q) => q.key - p.key || p.i - q.i)) if (kept.every((k) => Math.abs(x(k.i) - x(m.i)) >= minGap)) kept.push(m);
+  for (const m of marks.sort((p, q) => q.key - p.key || p.i - q.i)) if (kept.every((kk) => Math.abs(xi(kk.i) - xi(m.i)) >= minGap)) kept.push(m);
   kept.forEach((m) => {
-    if (D) el("line", { x1: x(m.i), x2: x(m.i), y1: BOT, y2: BOT + 4, stroke: "#39414c" }, svg);
+    if (D) el("line", { x1: xi(m.i), x2: xi(m.i), y1: BOT, y2: BOT + 4, stroke: "#39414c" }, svg);
     const anchor = m.i === 0 ? "start" : m.i === N - 1 ? "end" : "middle";
-    el("text", { x: x(m.i), y: BOT + 16, "text-anchor": anchor, class: "tick", style: D && m.key ? "fill:#e8c547" : "" }, svg).textContent = m.lab;
+    el("text", { x: xi(m.i), y: BOT + 16, "text-anchor": anchor, class: "tick", style: D && m.key ? "fill:#e8c547" : "" }, svg).textContent = m.lab;
   });
 
-  // hover / touch crosshair
+  // hover / touch readout (per candle)
   const hov = el("g", { style: "pointer-events:none" }, svg), hl = el("line", { y1: TOP - 6, y2: BOT, stroke: "#4b5562" }, hov);
   const ht = el("text", { class: "tick", y: MOBILE ? 17 : TOP - 12, style: "fill:#c9d0d8" + (MOBILE ? ";font-size:11.5px" : "") }, hov); hov.style.display = "none";
   const show = (clientX) => {
     const pt = svg.createSVGPoint(); pt.x = clientX; pt.y = 0; const p = pt.matrixTransform(svg.getScreenCTM().inverse());
-    const maxI = ans ? N - 1 : L - 1;
-    const i = Math.max(0, Math.min(maxI, Math.round(((p.x - PADL) / (W - PADL - PADR)) * (N - 1))));
-    const get = (k) => (i < L ? r[k][i] : ans.future[k][i - L]);
-    hov.style.display = ""; hl.setAttribute("x1", x(i)); hl.setAttribute("x2", x(i));
+    const g = Math.max(0, Math.min(bars.length - 1, Math.floor((p.x - PADL) / slot)));
+    const b = bars[g], i = b.end;
+    hov.style.display = ""; hl.setAttribute("x1", gx(g)); hl.setAttribute("x2", gx(g));
     const when = D ? (MOBILE ? D[i] : fmtD(D[i])) : i < L ? (i === L - 1 ? "today" : "−" + (L - 1 - i) + "d") : "+" + (i - L + 1) + "d";
-    const px = C ? `${C[i].toFixed(2)}${MOBILE ? "" : " " + (ans.currency || "")}` : get("price").toFixed(1);
-    if (MOBILE) { legG.style.display = "none"; ht.setAttribute("x", PADL + 4); ht.textContent = `${when} · px ${px} · rel ${get("rel").toFixed(1)} · vol ${get("vol").toFixed(1)}×`; }
-    else { ht.setAttribute("x", Math.min(x(i) + 6, W - 300)); ht.textContent = `${when}  px ${px}  rel ${get("rel").toFixed(1)}  vol ${get("vol").toFixed(2)}×`; }
+    const f = (v) => v.toFixed(1);
+    const px = C ? `${C[i].toFixed(2)}${MOBILE ? "" : " " + (ans.currency || "")}` : f(b.c);
+    legG.style.display = "none";
+    if (MOBILE) { ht.setAttribute("x", PADL + 4); ht.textContent = `${when} · c ${px} · h ${f(b.h)} l ${f(b.l)} · RS ${f(b.rel)}`; }
+    else { ht.setAttribute("x", PADL); ht.textContent = `${when}   O ${f(b.o)}  H ${f(b.h)}  L ${f(b.l)}  C ${px}   RS ${f(b.rel)}   vol ${b.v.toFixed(2)}×${k > 1 ? `   (${period} candle)` : ""}`; }
   };
   const hide = () => { hov.style.display = "none"; legG.style.display = ""; };
   svg.onmousemove = (e) => show(e.clientX);

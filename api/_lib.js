@@ -35,7 +35,11 @@ async function fetchDaily(symbol) {
   let day = 0;
   for (let i = 0; i < rec.t.length; i++) {
     day += rec.t[i];
-    rows[i] = { d: new Date(day * 86400000).toISOString().slice(0, 10), c: rec.c[i], v: rec.v[i] };
+    const c = rec.c[i];
+    // open/high/low are stored as bp vs close; older files without them fall back to the close
+    let o = rec.o ? c * (1 + rec.o[i] / 1e4) : c, h = rec.h ? c * (1 + rec.h[i] / 1e4) : c, l = rec.l ? c * (1 + rec.l[i] / 1e4) : c;
+    h = Math.max(h, o, c); l = Math.min(l, o, c);
+    rows[i] = { d: new Date(day * 86400000).toISOString().slice(0, 10), c, o, h, l, v: rec.v[i] };
   }
   const data = { rows, name: (rec.name && rec.name !== symbol ? rec.name : null) || names[symbol] || symbol, currency: rec.currency };
   cache.set(symbol, data);
