@@ -19,12 +19,14 @@ vercel --prod                           # redeploy so the secret takes effect
 
 ## How it works
 
-- **Price data** is pre-downloaded, not fetched live, because Yahoo rate-limits Vercel's servers (HTTP 429). The GitHub Action `Refresh price data` (`.github/workflows/data.yml`) runs `scripts/fetch_data.py` with yfinance. It saves daily adjusted history from 1999 for every name in `scripts/universe.json` into `data/` and commits the result. It runs monthly, on any change to `scripts/`, and on demand from the Actions tab.
+- **Price data** is pre-downloaded, not fetched live, because Yahoo rate-limits Vercel's servers (HTTP 429). The GitHub Action `Refresh price data` (`.github/workflows/data.yml`) runs `scripts/fetch_data.py` with yfinance. It first refreshes `scripts/universe.json` from the current S&P 500, S&P MidCap 400 and S&P/TSX Composite memberships on Wikipedia (`scripts/build_universe.py`), then saves daily **price-only** history (split-adjusted, no dividends) from 1999 into `data/` as gzipped JSON and commits it. It runs quarterly, on any change to `scripts/`, and on demand from the Actions tab.
 - `api/round.js` picks a random name and a random window from 2000 onward. It returns only rebased price, relative-to-index, and volume as a multiple of its average. The ticker, dates, real prices and forward path are sealed into an AES-GCM token.
 - `api/reveal.js` unseals the token after you guess.
 - `api/health.js` shows what data the deployment has.
 - `index.html` is the whole front-end (hand-drawn SVG, with no dependencies).
 
-To change the universe, edit `scripts/universe.json`; the Action re-runs on push.
+Benchmarks: S&P 500 names vs `^GSPC`, S&P 400 names vs `^SP400`, TSX names vs `^GSPTSE`. All are price indexes, matching the price-only stock data.
+
+`node scripts/backtest_bot.js 20000` replays the bot on random rounds to measure its hit rate against always-buy.
 
 Known bias: the universe is today's constituents, so it carries survivorship bias, and "buy everything" will score well.

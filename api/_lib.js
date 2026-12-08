@@ -1,4 +1,4 @@
-// Shared helpers: stock universe, Yahoo Finance fetch, round token crypto.
+// Shared helpers: stock universe, price files in data/, round token crypto.
 const crypto = require("crypto");
 
 const fs = require("fs");
@@ -7,12 +7,19 @@ const path = require("path");
 // Price history is pre-downloaded into data/ by the GitHub Action (scripts/fetch_data.py).
 const DATA = path.join(process.cwd(), "data");
 const readJSON = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8"));
+const zlib = require("zlib");
 const fname = (sym) => sym.replace("^", "_").replace(/\./g, "_") + ".json";
+function readRecord(sym) {
+  const f = path.join(DATA, fname(sym));
+  if (fs.existsSync(f + ".gz")) return JSON.parse(zlib.gunzipSync(fs.readFileSync(f + ".gz")).toString("utf8"));
+  return JSON.parse(fs.readFileSync(f, "utf8"));
+}
 
 const U = require("../scripts/universe.json");
 let available = null, names = {};
 try { available = new Set(readJSON("_index.json").symbols); } catch (e) {}
-try { names = readJSON("_names.json"); } catch (e) {}
+for (const st of U.stocks) if (st.name) names[st.symbol] = st.name;
+try { Object.assign(names, readJSON("_names.json")); } catch (e) {}
 
 const UNIVERSE = U.stocks
   .filter((s) => !available || available.has(s.symbol))
@@ -22,7 +29,7 @@ const cache = new Map();
 async function fetchDaily(symbol) {
   if (cache.has(symbol)) return cache.get(symbol);
   let rec;
-  try { rec = readJSON(fname(symbol)); }
+  try { rec = readRecord(symbol); }
   catch (e) { throw new Error(`no price file for ${symbol} (has the "Refresh price data" GitHub Action run yet?)`); }
   const rows = new Array(rec.t.length);
   let day = 0;
@@ -30,7 +37,7 @@ async function fetchDaily(symbol) {
     day += rec.t[i];
     rows[i] = { d: new Date(day * 86400000).toISOString().slice(0, 10), c: rec.c[i], v: rec.v[i] };
   }
-  const data = { rows, name: names[symbol] || rec.name || symbol, currency: rec.currency };
+  const data = { rows, name: (rec.name && rec.name !== symbol ? rec.name : null) || names[symbol] || symbol, currency: rec.currency };
   cache.set(symbol, data);
   return data;
 }
