@@ -26,7 +26,7 @@ function botDecide(p, rel) {
     let d, ix;
     try { d = await fetchDaily(s.symbol); ix = idxCache[s.index] || (idxCache[s.index] = await fetchDaily(s.index)); } catch (e) { continue; }
     const im = new Map(ix.rows.map((r) => [r.d, r.c]));
-    const rows = d.rows.filter((r) => r.d >= "2000-01-01" && im.has(r.d));
+    const rows = d.rows.filter((r) => r.d >= "1920-01-01" && im.has(r.d));
     if (rows.length < L + H + 1) continue;
     const e = L - 1 + Math.floor(Math.random() * (rows.length - L - H));
     const w = rows.slice(e - L + 1, e + 1);

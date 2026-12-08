@@ -19,8 +19,8 @@ vercel --prod                           # redeploy so the secret takes effect
 
 ## How it works
 
-- **Price data** is pre-downloaded, not fetched live, because Yahoo rate-limits Vercel's servers (HTTP 429). The GitHub Action `Refresh price data` (`.github/workflows/data.yml`) runs `scripts/fetch_data.py` with yfinance. It first refreshes `scripts/universe.json` from the current S&P 500, S&P MidCap 400 and S&P/TSX Composite memberships on Wikipedia (`scripts/build_universe.py`), then saves daily **price-only** history (split-adjusted, no dividends) from 1999 into `data/` as gzipped JSON and commits it. It runs quarterly, on any change to `scripts/`, and on demand from the Actions tab.
-- `api/round.js` picks a random name and a random window from 2000 onward. It returns only rebased price, relative-to-index, and volume as a multiple of its average. The ticker, dates, real prices and forward path are sealed into an AES-GCM token.
+- **Price data** is pre-downloaded, not fetched live, because Yahoo rate-limits Vercel's servers (HTTP 429). The GitHub Action `Refresh price data` (`.github/workflows/data.yml`) runs `scripts/fetch_data.py` with yfinance. It first refreshes `scripts/universe.json` from the current S&P 500, S&P MidCap 400 and S&P/TSX Composite memberships on Wikipedia (`scripts/build_universe.py`), then saves daily **price-only** history (split-adjusted, no dividends) from as far back as Yahoo has it (S&P 500 index from 1927; the oldest stocks from about 1962) into `data/` as gzipped JSON and commits it. It runs quarterly, on any change to `scripts/`, and on demand from the Actions tab.
+- `api/round.js` picks a random name and a random window from any date where both the stock and its index have data. It returns only rebased price, relative-to-index, and volume as a multiple of its average. The ticker, dates, real prices and forward path are sealed into an AES-GCM token.
 - `api/reveal.js` unseals the token after you guess.
 - `api/health.js` shows what data the deployment has.
 - `index.html` is the whole front-end (hand-drawn SVG, with no dependencies).

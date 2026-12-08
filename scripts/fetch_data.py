@@ -10,7 +10,7 @@ import yfinance as yf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data")
-START = "1999-01-01"
+START = "1920-01-01"   # as far back as Yahoo has data (S&P 500 index from 1927, oldest stocks ~1962)
 os.makedirs(OUT, exist_ok=True)
 
 u = json.load(open(os.path.join(ROOT, "scripts", "universe.json")))

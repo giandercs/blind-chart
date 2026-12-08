@@ -3,7 +3,7 @@
 const { UNIVERSE, fetchDaily, seal } = require("./_lib");
 const { quantBot } = require("./_bot");
 
-const MIN_DATE = "2000-01-01";
+const MIN_DATE = "1920-01-01"; // any date where both the stock and its index have data
 const r2 = (x) => Math.round(x * 100) / 100;
 
 function alignIndex(rows, idxRows) {
