@@ -197,7 +197,7 @@ async function loadRound() {
   locked = false; setConv(1);
   $("reveal").classList.add("hidden"); $("controls").classList.remove("hidden");
   $("bUp").disabled = $("bDn").disabled = true; $("err").classList.add("hidden");
-  $("loading").classList.remove("hidden"); $("loading").textContent = "Pulling a random chart… (your opponent is studying it too)";
+  $("loading").classList.remove("hidden"); $("loading").textContent = "Pulling a random chart…";
   updateHud();
   // keep the current round plus up to two upcoming rounds in flight (the opponent's call takes a few seconds)
   const refill = () => { while (queue.length < Math.min(3, cfg.rounds - state.i)) queue.push(fetchRound().catch(() => null)); };
@@ -222,7 +222,7 @@ function updateHud() {
   $("hYou").style.color = state.you >= 0 ? "var(--up)" : "var(--down)"; $("hBot").style.color = state.bot >= 0 ? "var(--up)" : "var(--down)";
 }
 const fmtPts = (x) => (x > 0 ? "+" : "") + x;
-const botName = (b) => (b && b.source === "opus" ? "Opus 5.5" : "Quant bot");
+const botName = () => "Quant bot";
 const pct = (x) => (x >= 0 ? "+" : "") + (x * 100).toFixed(1) + "%";
 
 $("bUp").onclick = () => guess("buy");
@@ -282,7 +282,7 @@ function showEnd() {
   const upAcc = Math.round((L.filter((x) => x.ans.madeMoney).length / n) * 100);
   const sign = (v) => (v >= 0 ? "ok" : "no");
   const cell = (c) => `${c.act === "buy" ? "▲ buy" : "▼ short"} ${c.conv}× ${pct(c.pts)}`;
-  const opp = L.some((x) => x.bot.source === "opus") ? "Opus 5.5" : "the quant bot";
+  const opp = "the quant bot";
   const verdict = state.you > state.bot ? `You beat ${opp}.` : state.you < state.bot ? `${opp[0].toUpperCase() + opp.slice(1)} wins this one.` : "Dead heat.";
   const row = (label, rows, signed) => {
     if (!rows.length) return `<tr><td>${label}</td><td colspan="4" style="color:var(--dim)">no calls</td></tr>`;
@@ -312,9 +312,9 @@ function showEnd() {
       <td>${LB[x.round.lookback]} chart → +${HZ[x.horizon]}</td>
       <td class="${sign(x.ans.fwdReturn)}">${pct(x.ans.fwdReturn)}</td><td>${pct(x.ans.fwdReturn - x.ans.idxFwdReturn)}</td>
       <td class="${x.you.right ? "ok" : "no"}">${cell(x.you)}</td>
-      <td class="${x.bot.right ? "ok" : "no"}">${x.bot.source !== "opus" ? `<span style="color:var(--dim)">quant </span>` : ""}${cell(x.bot)}</td></tr>`).join("")}
+      <td class="${x.bot.right ? "ok" : "no"}">${cell(x.bot)}</td></tr>`).join("")}
     </tbody></table>
-    <div class="botnote"><b style="color:var(--ink)">Your opponent.</b> Claude Opus 5.5 sees the same anonymized chart you do (rebased price, relative line, volume and a few summary stats), plus the game's historical base rates, and locks in its buy or short and size before you call. If the model can't be reached, a quant bot steps in: it always buys and sizes up on longer windows and more volatile names, the pattern that has paid best in this game's data. Rounds it played are marked "Quant bot".</div>
+    <div class="botnote"><b style="color:var(--ink)">Your opponent.</b> A quant bot tuned on this game's own history. Chart patterns like momentum have had almost no predictive power here, while stocks have risen more often over longer windows and volatile names have had the highest average returns. So it always buys, sizing 1× for 1–3 month windows, 2× for 6 months and 3× for 1 year, plus one more if the stock is very volatile. Its call is locked in before yours. Beat it by spotting the charts worth shorting or sizing down.</div>
     <div style="margin-top:22px;display:flex;gap:10px"><button class="go" id="again">Play again</button>
       <button class="go" id="settings" style="background:transparent;color:var(--ink);border:1px solid var(--line2)">Change settings</button></div>`;
   $("end").classList.remove("hidden");
