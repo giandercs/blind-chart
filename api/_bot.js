@@ -1,21 +1,23 @@
-// The opponent: a quant rule tuned on this game's own data (see scripts/backtest_bot.js).
-// Momentum has had ~no predictive power here, while longer windows and more volatile names have
-// had the best forward returns, so it always buys and sizes up on those. It sees only the chart.
-
-function annualVol(price) {
-  let s = 0;
-  for (let i = 1; i < price.length; i++) { const r = Math.log(price[i] / price[i - 1]); s += r * r; }
-  return Math.sqrt(s / (price.length - 1)) * Math.sqrt(252);
-}
+// The opponent. Games are balanced (half the charts rise, half fall), and in a 12,000-round backtest on
+// balanced rounds no chart feature (momentum, relative strength, trend, volatility, drawdown) called direction
+// better than ~50-51%. So the bot is a modest contrarian: it buys charts that have sold off hard from their
+// high or are stretched below their short-term average, shorts charts stretched far above it, and keeps
+// size small. It sees only the visible chart, same as the player.
 
 function quantBot(round) {
-  let conv = round.horizon >= 252 ? 3 : round.horizon >= 126 ? 2 : 1;
-  const vol = annualVol(round.price);
-  if (vol > 0.5) conv++;
-  conv = Math.min(3, conv);
-  const why = [round.horizon >= 126 ? "long window, base rates favour longs" : "short window, smaller size", vol > 0.5 ? "high volatility adds size" : null]
-    .filter(Boolean).join("; ");
-  return { act: "buy", conv, reason: why, source: "quant" };
+  const p = round.price, n = p.length;
+  const m = Math.min(50, Math.floor(n / 3));
+  const ma = p.slice(n - m).reduce((a, b) => a + b, 0) / m;
+  const stretch = p[n - 1] / ma - 1;                 // + = above short-term average
+  const dd = p[n - 1] / Math.max(...p) - 1;          // - = below the high
+  const score = -stretch * 2 + (-dd - 0.1) * 1.2;
+  const act = score >= 0 ? "buy" : "short";
+  const a = Math.abs(score);
+  const conv = a > 0.35 ? 3 : a > 0.15 ? 2 : 1;
+  const why = act === "buy"
+    ? (dd < -0.2 ? "well off its high, fading the selloff" : "below its short-term average, mean-reversion buy")
+    : "stretched above its short-term average, fading the run";
+  return { act, conv, reason: why, source: "quant" };
 }
 
 module.exports = { quantBot };

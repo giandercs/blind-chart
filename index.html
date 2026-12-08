@@ -142,8 +142,8 @@
     <div class="brand"><i></i>Blind Chart</div>
     <div class="hud hidden" id="hud">
       <span>Round <b id="hRound">1/10</b></span>
-      <span class="y">You P&amp;L <b id="hYou">0.0%</b></span>
-      <span class="bt">Opponent <b id="hBot">0.0%</b></span>
+      <span class="y hidden">You P&amp;L <b id="hYou">0.0%</b></span>
+      <span class="bt hidden">Opponent <b id="hBot">0.0%</b></span>
     </div>
   </header>
 
@@ -151,14 +151,14 @@
   <section class="card setup" id="setup">
     <div>
       <h1>Will it make money?</h1>
-      <p class="lead" style="margin-top:12px">Real charts from S&amp;P 500 and S&amp;P/TSX names, stripped of ticker, dates, sector and index. You see price, volume and performance versus its index, then buy or short it over a hidden window. Every chart has a random length (3 months to 3 years) and a random hidden window (1 month to 1 year). A trend-following bot plays the same charts.</p>
+      <p class="lead" style="margin-top:12px">Real charts from S&amp;P 500 and S&amp;P/TSX names, stripped of ticker, dates, sector and index. You see price, volume and performance versus its index, then buy or short it over a hidden window. Every chart has a random length (3 months to 3 years) and a random hidden window (1 month to 1 year). A bot plays the same charts.</p>
     </div>
     <div class="opt"><label class="t">Rounds</label>
       <div class="seg" data-k="rounds"><button data-v="5">5</button><button data-v="10" class="on">10</button><button data-v="20">20</button></div></div>
     <button class="go" id="start">Start game →</button>
     <div class="rules">
-      <b>Scoring.</b> Buy or short every chart. Conviction sets the size: 1×, 2× or 3×. A buy earns size × the stock's actual return over the hidden window, dividends included; a short earns the opposite. Your final score is total P&amp;L, so sizing up on the right calls wins and sizing up on the wrong ones hurts. A buy is right when the stock made money; a short is right when it didn't.<br>
-      <b>Keys.</b> <kbd>↑</kbd> buy · <kbd>↓</kbd> short · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> conviction · <kbd>Enter</kbd> submit, then next round
+      <b>Scoring.</b> Buy or short every chart. Conviction sets the size: 1×, 2× or 3×. A buy earns size × the stock's price return over the hidden window (no dividends); a short earns the opposite. Every game is balanced: about half the charts go up and half go down, so being long everything is no edge. You won't see whether a call was right until the final screen. Your score is total P&amp;L, so sizing up on the right calls wins and sizing up on the wrong ones hurts. A buy is right when the stock made money; a short is right when it didn't.<br>
+      <b>Keys.</b> <kbd>↑</kbd> buy · <kbd>↓</kbd> short · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> conviction · <kbd>Enter</kbd> submit
     </div>
   </section>
 
@@ -220,8 +220,11 @@ function syncSubmit() {
 
 const pick = (a) => a[Math.floor(Math.random() * a.length)];   // every round: random chart length + random hidden window
 
-async function fetchRound() {
-  const r = await fetch(`/api/round?lookback=${pick([63, 126, 252, 504, 756])}&horizon=${pick([21, 63, 126, 252])}`);
+// each game gets exactly half winners and half losers (shuffled), so being long everything is no edge
+let wants = [];
+const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+async function fetchRound(want) {
+  const r = await fetch(`/api/round?lookback=${pick([63, 126, 252, 504, 756])}&horizon=${pick([21, 63, 126, 252])}&want=${want}`);
   const j = await r.json();
   if (!r.ok) throw new Error(j.detail || j.error || "round failed");
   return j;
@@ -231,6 +234,7 @@ $("start").onclick = () => {
   state = { i: 0, you: 0, bot: 0, log: [] };
   $("setup").classList.add("hidden"); $("end").classList.add("hidden");
   $("game").classList.remove("hidden"); $("hud").classList.remove("hidden");
+  wants = shuffle(Array.from({ length: cfg.rounds }, (_, i) => (i % 2 ? "up" : "down")));
   queue = []; loadRound();
 };
 
@@ -241,11 +245,11 @@ async function loadRound() {
   $("loading").classList.remove("hidden"); $("loading").textContent = "Pulling a random chart…";
   updateHud();
   // keep the current round plus up to two upcoming rounds in flight (the opponent's call takes a few seconds)
-  const refill = () => { while (queue.length < Math.min(3, cfg.rounds - state.i)) queue.push(fetchRound().catch(() => null)); };
+  const refill = () => { while (queue.length < Math.min(3, cfg.rounds - state.i)) queue.push(fetchRound(wants[state.i + queue.length]).catch(() => null)); };
   refill();
   current = await queue.shift();
   if (!current) {
-    try { current = await fetchRound(); } catch (e2) {
+    try { current = await fetchRound(wants[state.i]); } catch (e2) {
       $("loading").classList.add("hidden"); $("err").textContent = "Couldn't load a chart: " + e2.message + ". Retrying in 3s…";
       $("err").classList.remove("hidden"); setTimeout(loadRound, 3000); return;
     }
@@ -284,9 +288,7 @@ async function guess(act) {
   const yp = pnl(act, conviction, ans.fwdReturn), bp = pnl(b.act, b.conv, ans.fwdReturn);
   state.you += yp; state.bot += bp;
   state.log.push({ round: { ...current, token: undefined }, ans, you: { act, conv: conviction, right: youRight, pts: yp }, bot: { ...b, right: botRight, pts: bp }, horizon: current.horizon });
-  updateHud();
-  draw(current, ans);
-  showReveal(ans, { act, conv: conviction, right: youRight, pts: yp }, { ...b, right: botRight, pts: bp });
+  advance();   // no feedback mid-game: results, P&L and charts stay hidden until the final screen
 }
 
 function showReveal(a, you, bot) {

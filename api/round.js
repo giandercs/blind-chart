@@ -17,7 +17,14 @@ function alignIndex(rows, idxRows) {
   return out;
 }
 
-async function buildRound(lookback, horizon) {
+// Magnitude bands (in units of a typical move for the window length), same draw for winners and losers,
+// so a +40% winner is as likely as a -40% loser and "buy everything big" is no edge either.
+function pickBand() {
+  const u = Math.random();
+  return u < 0.35 ? [0, 0.5] : u < 0.7 ? [0.5, 1] : u < 0.95 ? [1, 2] : [2, 3];
+}
+
+async function buildRound(lookback, horizon, want, relaxed) {
   const pick = UNIVERSE[Math.floor(Math.random() * UNIVERSE.length)];
   const [stock, index] = await Promise.all([fetchDaily(pick.symbol), fetchDaily(pick.index)]);
   const rows = stock.rows;
@@ -29,7 +36,19 @@ async function buildRound(lookback, horizon) {
   const firstEnd = first + lookback - 1;
   if (lastEnd < firstEnd) throw new Error("history too short");
 
-  const end = firstEnd + Math.floor(Math.random() * (lastEnd - firstEnd + 1));
+  // Survivorship balance: the game is told whether this round's hidden window should end up or down,
+  // and keeps drawing dates for this stock until one matches (so ~half of every game's charts lose money).
+  let end = -1;
+  const band = pickBand(), scale = 0.3 * Math.sqrt(horizon / 252);
+  for (let t = 0; t < 30; t++) {
+    const e = firstEnd + Math.floor(Math.random() * (lastEnd - firstEnd + 1));
+    const ret = rows[e + horizon].c / rows[e].c - 1;
+    const z = Math.abs(ret) / scale;
+    if (want && (want === "up") !== ret > 0) continue;
+    if (!relaxed && (z < band[0] || z >= band[1])) continue;
+    end = e; break;
+  }
+  if (end < 0) throw new Error("no " + want + " window for this stock");
   const s = end - lookback + 1;
   const win = rows.slice(s, end + 1 + horizon);
   const winIx = ix.slice(s, end + 1 + horizon);
@@ -92,10 +111,11 @@ module.exports = async (req, res) => {
   const q = req.query || {};
   const lookback = Math.min(756, Math.max(63, parseInt(q.lookback) || 252));
   const horizon = Math.min(252, Math.max(5, parseInt(q.horizon) || 63));
+  const want = q.want === "up" || q.want === "down" ? q.want : null;
   let lastErr;
-  for (let attempt = 0; attempt < 6; attempt++) {
+  for (let attempt = 0; attempt < 12; attempt++) {
     try {
-      const round = await buildRound(lookback, horizon);
+      const round = await buildRound(lookback, horizon, want, attempt >= 8);
       res.setHeader("Cache-Control", "no-store");
       return res.status(200).json(round);
     } catch (e) { lastErr = e; console.error("[round]", e.message); }
