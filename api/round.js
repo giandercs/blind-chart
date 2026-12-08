@@ -1,6 +1,7 @@
 // GET /api/round?lookback=252&horizon=63
 // Returns an anonymized chart window + a sealed token holding the answer.
 const { UNIVERSE, fetchDaily, seal } = require("./_lib");
+const { claudeBot } = require("./_bot");
 
 const MIN_DATE = "2000-01-01";
 const r2 = (x) => Math.round(x * 100) / 100;
@@ -67,14 +68,10 @@ async function buildRound(lookback, horizon) {
     currency: stock.currency || (pick.exchange === "TSX" ? "CAD" : "USD"),
   };
 
-  return {
-    lookback,
-    horizon,
-    price: price.slice(0, lookback),
-    rel: rel.slice(0, lookback),
-    vol: vol.slice(0, lookback),
-    token: seal(answer),
-  };
+  const shown = { lookback, horizon, price: price.slice(0, lookback), rel: rel.slice(0, lookback), vol: vol.slice(0, lookback) };
+  // the opponent decides now, from the visible chart only, and its call is sealed with the answer
+  answer.bot = await claudeBot(shown);
+  return { ...shown, token: seal(answer) };
 }
 
 module.exports = async (req, res) => {

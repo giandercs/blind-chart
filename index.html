@@ -110,7 +110,7 @@
     <div class="hud hidden" id="hud">
       <span>Round <b id="hRound">1/10</b></span>
       <span class="y">You P&amp;L <b id="hYou">0.0%</b></span>
-      <span class="bt">Bot P&amp;L <b id="hBot">0.0%</b></span>
+      <span class="bt">Opponent <b id="hBot">0.0%</b></span>
     </div>
   </header>
 
@@ -165,7 +165,7 @@ const $ = (id) => document.getElementById(id);
 const cfg = { rounds: 10 };
 const HZ = { 21: "1 month", 63: "3 months", 126: "6 months", 252: "1 year" };
 const LB = { 63: "3 months", 126: "6 months", 252: "1 year", 504: "2 years", 756: "3 years" };
-let state, current, prefetch = null, conviction = 1, locked = false;
+let state, current, queue = [], conviction = 1, locked = false;
 
 document.querySelectorAll(".seg[data-k]").forEach((seg) => {
   seg.addEventListener("click", (e) => {
@@ -190,29 +190,28 @@ $("start").onclick = () => {
   state = { i: 0, you: 0, bot: 0, log: [] };
   $("setup").classList.add("hidden"); $("end").classList.add("hidden");
   $("game").classList.remove("hidden"); $("hud").classList.remove("hidden");
-  prefetch = null; loadRound();
+  queue = []; loadRound();
 };
 
 async function loadRound() {
   locked = false; setConv(1);
   $("reveal").classList.add("hidden"); $("controls").classList.remove("hidden");
   $("bUp").disabled = $("bDn").disabled = true; $("err").classList.add("hidden");
-  $("loading").classList.remove("hidden");
+  $("loading").classList.remove("hidden"); $("loading").textContent = "Pulling a random chart… (your opponent is studying it too)";
   updateHud();
-  try {
-    current = await (prefetch || fetchRound());
-  } catch (e) {
-    prefetch = null;
+  // keep the current round plus up to two upcoming rounds in flight (the opponent's call takes a few seconds)
+  const refill = () => { while (queue.length < Math.min(3, cfg.rounds - state.i)) queue.push(fetchRound().catch(() => null)); };
+  refill();
+  current = await queue.shift();
+  if (!current) {
     try { current = await fetchRound(); } catch (e2) {
       $("loading").classList.add("hidden"); $("err").textContent = "Couldn't load a chart: " + e2.message + ". Retrying in 3s…";
       $("err").classList.remove("hidden"); setTimeout(loadRound, 3000); return;
     }
   }
-  prefetch = state.i + 1 < cfg.rounds ? fetchRound().catch(() => null) : null;
   $("loading").classList.add("hidden");
   $("question").innerHTML = `Buy or short for the next <em>${HZ[current.horizon]}</em>?`;
   $("meta").innerHTML = `Chart: ${LB[current.lookback]} of daily data (${current.lookback} sessions)<br>Hidden window: ${current.horizon} sessions`;
-  current.botCall = botDecide(current);
   draw(current, null);
   $("bUp").disabled = $("bDn").disabled = false;
 }
@@ -223,22 +222,8 @@ function updateHud() {
   $("hYou").style.color = state.you >= 0 ? "var(--up)" : "var(--down)"; $("hBot").style.color = state.bot >= 0 ? "var(--up)" : "var(--down)";
 }
 const fmtPts = (x) => (x > 0 ? "+" : "") + x;
+const botName = (b) => (b && b.source === "opus" ? "Opus 5.5" : "Quant bot");
 const pct = (x) => (x >= 0 ? "+" : "") + (x * 100).toFixed(1) + "%";
-
-/* ---------- Bot: trend follower using only what's on screen ---------- */
-function botDecide(r) {
-  const p = r.price, rel = r.rel, n = p.length;
-  const skip = Math.min(21, Math.floor(n / 6));
-  const mom = p[n - 1 - skip] / p[0] - 1;                 // momentum, skipping the last month
-  const relStr = rel[n - 1] / rel[0] - 1;                  // performance vs index over the window
-  const m = Math.min(50, Math.floor(n / 3));
-  const ma = p.slice(n - m).reduce((a, b) => a + b, 0) / m;
-  const trend = p[n - 1] / ma - 1;                         // price vs its moving average
-  const score = 0.45 * Math.tanh(mom * 3) + 0.3 * Math.tanh(relStr * 3) + 0.25 * Math.tanh(trend * 8) + 0.1; // +0.1 long bias
-  const a = Math.abs(score);
-  const act = score > 0 ? "buy" : "short";
-  return { act, conv: a > 0.45 ? 3 : a > 0.2 ? 2 : 1, score };
-}
 
 $("bUp").onclick = () => guess("buy");
 $("bDn").onclick = () => guess("short");
@@ -251,7 +236,7 @@ async function guess(act) {
   locked = true; $("bUp").disabled = $("bDn").disabled = true;
   const r = await fetch("/api/reveal", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: current.token }) });
   const ans = await r.json();
-  const b = current.botCall;
+  const b = ans.bot;
   const youRight = isRight(act, ans.madeMoney), botRight = isRight(b.act, ans.madeMoney);
   const yp = pnl(act, conviction, ans.fwdReturn), bp = pnl(b.act, b.conv, ans.fwdReturn);
   state.you += yp; state.bot += bp;
@@ -273,7 +258,8 @@ function showReveal(a, you, bot) {
       <div class="s">Its index ${pct(a.idxFwdReturn)} · ${a.madeMoney ? "made money" : "lost money"}</div></div>
     <div class="verdicts">
       <div class="vd"><span style="color:var(--you)">You · ${call(you)}</span><span class="tag ${you.right ? "ok" : "no"}">${res(you)}</span></div>
-      <div class="vd"><span style="color:var(--bot)">Bot · ${call(bot)}</span><span class="tag ${bot.right ? "ok" : "no"}">${res(bot)}</span></div>
+      <div class="vd"><span style="color:var(--bot)">${botName(bot)} · ${call(bot)}</span><span class="tag ${bot.right ? "ok" : "no"}">${res(bot)}</span></div>
+      ${bot.reason ? `<div style="font:12px var(--mono);color:var(--mute);line-height:1.5;padding:0 2px">“${bot.reason.replace(/</g, "&lt;")}”</div>` : ""}
     </div>
     <div class="next"><span><kbd>Enter</kbd> to continue</span><button id="bNext">${last ? "See final score →" : "Next chart →"}</button></div>`;
   $("reveal").classList.remove("hidden");
@@ -296,7 +282,8 @@ function showEnd() {
   const upAcc = Math.round((L.filter((x) => x.ans.madeMoney).length / n) * 100);
   const sign = (v) => (v >= 0 ? "ok" : "no");
   const cell = (c) => `${c.act === "buy" ? "▲ buy" : "▼ short"} ${c.conv}× ${pct(c.pts)}`;
-  const verdict = state.you > state.bot ? "You beat the bot." : state.you < state.bot ? "The bot wins this one." : "Dead heat.";
+  const opp = L.some((x) => x.bot.source === "opus") ? "Opus 5.5" : "the quant bot";
+  const verdict = state.you > state.bot ? `You beat ${opp}.` : state.you < state.bot ? `${opp[0].toUpperCase() + opp.slice(1)} wins this one.` : "Dead heat.";
   const row = (label, rows, signed) => {
     if (!rows.length) return `<tr><td>${label}</td><td colspan="4" style="color:var(--dim)">no calls</td></tr>`;
     const hit = Math.round((rows.filter((x) => x.you.right).length / rows.length) * 100);
@@ -313,21 +300,21 @@ function showEnd() {
     <div class="scores">
       <div class="sc"><div class="l" style="color:var(--you)">You · total P&amp;L</div><div class="v ${sign(state.you)}">${pct(state.you)}</div>
         <div class="s">${acc("you")}% hit rate · ${perUnit("you")}</div></div>
-      <div class="sc"><div class="l" style="color:var(--bot)">Trend bot · total P&amp;L</div><div class="v ${sign(state.bot)}">${pct(state.bot)}</div>
+      <div class="sc"><div class="l" style="color:var(--bot)">${opp} · total P&amp;L</div><div class="v ${sign(state.bot)}">${pct(state.bot)}</div>
         <div class="s">${acc("bot")}% hit rate · ${perUnit("bot")}</div></div>
       <div class="sc"><div class="l">Buy everything 1×</div><div class="v ${sign(longOnly)}">${pct(longOnly)}</div>
         <div class="s">${upAcc}% of these charts made money</div></div>
     </div>
     <h3 style="font:500 11px var(--mono);color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px">Your calls by conviction</h3>
     <table style="margin-bottom:26px"><thead><tr><th>Call</th><th>Count</th><th>Hit rate</th><th>Avg stock return</th><th>P&amp;L contribution</th></tr></thead><tbody>${byConv}</tbody></table>
-    <table><thead><tr><th>#</th><th>Company <span style="text-transform:none;letter-spacing:0;color:var(--dim)">· click for chart</span></th><th>Chart → window</th><th>Stock return</th><th>vs index</th><th>You</th><th>Bot</th></tr></thead><tbody>
+    <table><thead><tr><th>#</th><th>Company <span style="text-transform:none;letter-spacing:0;color:var(--dim)">· click for chart</span></th><th>Chart → window</th><th>Stock return</th><th>vs index</th><th>You</th><th>Opponent</th></tr></thead><tbody>
     ${L.map((x, i) => `<tr class="clk" data-i="${i}"><td>${i + 1}</td><td><span class="tk-link">${x.ans.name} <span style="color:var(--dim)">${x.ans.symbol}</span></span></td>
       <td>${LB[x.round.lookback]} chart → +${HZ[x.horizon]}</td>
       <td class="${sign(x.ans.fwdReturn)}">${pct(x.ans.fwdReturn)}</td><td>${pct(x.ans.fwdReturn - x.ans.idxFwdReturn)}</td>
       <td class="${x.you.right ? "ok" : "no"}">${cell(x.you)}</td>
-      <td class="${x.bot.right ? "ok" : "no"}">${cell(x.bot)}</td></tr>`).join("")}
+      <td class="${x.bot.right ? "ok" : "no"}">${x.bot.source !== "opus" ? `<span style="color:var(--dim)">quant </span>` : ""}${cell(x.bot)}</td></tr>`).join("")}
     </tbody></table>
-    <div class="botnote"><b style="color:var(--ink)">How the bot decides.</b> Using only the chart you saw: momentum over the window excluding the last month (45%), performance versus its index (30%), price versus its recent moving average (25%), plus a small long bias because stocks rise more often than not. It buys when the signal is positive, shorts when it is negative, and sizes 1×–3× by how strong it is.</div>
+    <div class="botnote"><b style="color:var(--ink)">Your opponent.</b> Claude Opus 5.5 sees the same anonymized chart you do (rebased price, relative line, volume and a few summary stats), plus the game's historical base rates, and locks in its buy or short and size before you call. If the model can't be reached, a quant bot steps in: it always buys and sizes up on longer windows and more volatile names, the pattern that has paid best in this game's data. Rounds it played are marked "Quant bot".</div>
     <div style="margin-top:22px;display:flex;gap:10px"><button class="go" id="again">Play again</button>
       <button class="go" id="settings" style="background:transparent;color:var(--ink);border:1px solid var(--line2)">Change settings</button></div>`;
   $("end").classList.remove("hidden");
@@ -350,7 +337,7 @@ function openModal(i) {
       <span>Stock <b class="${a.fwdReturn >= 0 ? "pos" : "neg"}">${pct(a.fwdReturn)}</b></span>
       <span>Index <b>${pct(a.idxFwdReturn)}</b></span>
       <span style="color:var(--you)">You ${call(x.you)}</span>
-      <span style="color:var(--bot)">Bot ${call(x.bot)}</span>
+      <span style="color:var(--bot)">${botName(x.bot)} ${call(x.bot)}</span>
     </div>
     <svg id="mchart" viewBox="0 0 1080 552" preserveAspectRatio="xMidYMid meet"></svg>`;
   $("modal").classList.remove("hidden");

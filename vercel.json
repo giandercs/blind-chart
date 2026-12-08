@@ -1,5 +1,5 @@
 {
   "functions": {
-    "api/*.js": { "includeFiles": "{data/**,scripts/universe.json}" }
+    "api/*.js": { "includeFiles": "{data/**,scripts/universe.json}", "maxDuration": 60 }
   }
 }
