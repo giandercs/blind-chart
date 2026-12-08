@@ -298,6 +298,7 @@ function showEnd() {
   const longOnly = L.reduce((a, x) => a + x.ans.fwdReturn, 0);          // always long 1x
   const upAcc = Math.round((L.filter((x) => x.ans.madeMoney).length / n) * 100);
   const sign = (v) => (v >= 0 ? "ok" : "no");
+  const mo = (d) => { const [y, m] = d.split("-"); return `${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m - 1]} '${y.slice(2)}`; };
   const cell = (c) => `${c.act === "buy" ? "▲ buy" : "▼ short"} ${c.conv}× ${pct(c.pts)}`;
   const opp = "the quant bot";
   const verdict = state.you > state.bot ? `You beat ${opp}.` : state.you < state.bot ? `${opp[0].toUpperCase() + opp.slice(1)} wins this one.` : "Dead heat.";
@@ -324,9 +325,9 @@ function showEnd() {
     </div>
     <h3 style="font:500 11px var(--mono);color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px">Your calls by conviction</h3>
     <table style="margin-bottom:26px"><thead><tr><th>Call</th><th>Count</th><th>Hit rate</th><th>Avg stock return</th><th>P&amp;L contribution</th></tr></thead><tbody>${byConv}</tbody></table>
-    <table><thead><tr><th>#</th><th>Company <span style="text-transform:none;letter-spacing:0;color:var(--dim)">· click for chart</span></th><th>Chart → window</th><th>Stock return</th><th>vs index</th><th>You</th><th>Opponent</th></tr></thead><tbody>
+    <table><thead><tr><th>#</th><th>Company <span style="text-transform:none;letter-spacing:0;color:var(--dim)">· click for chart</span></th><th>Timeline <span style="text-transform:none;letter-spacing:0;color:var(--dim)">start → entry → exit</span></th><th>Chart → window</th><th>Stock return</th><th>vs index</th><th>You</th><th>Opponent</th></tr></thead><tbody>
     ${L.map((x, i) => `<tr class="clk" data-i="${i}"><td>${i + 1}</td><td><span class="tk-link">${x.ans.name} <span style="color:var(--dim)">${x.ans.symbol}</span></span></td>
-      <td>${LB[x.round.lookback]} chart → +${HZ[x.horizon]}</td>
+      <td style="white-space:nowrap">${mo(x.ans.chartStart)} → <span style="color:var(--accent)">${mo(x.ans.chartEnd)}</span> → ${mo(x.ans.horizonEnd)}</td><td>${LB[x.round.lookback]} chart → +${HZ[x.horizon]}</td>
       <td class="${sign(x.ans.fwdReturn)}">${pct(x.ans.fwdReturn)}</td><td>${pct(x.ans.fwdReturn - x.ans.idxFwdReturn)}</td>
       <td class="${x.you.right ? "ok" : "no"}">${cell(x.you)}</td>
       <td class="${x.bot.right ? "ok" : "no"}">${cell(x.bot)}</td></tr>`).join("")}
