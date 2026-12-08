@@ -283,7 +283,7 @@ async function guess(act) {
   const youRight = isRight(act, ans.madeMoney), botRight = isRight(b.act, ans.madeMoney);
   const yp = pnl(act, conviction, ans.fwdReturn), bp = pnl(b.act, b.conv, ans.fwdReturn);
   state.you += yp; state.bot += bp;
-  state.log.push({ round: { lookback: current.lookback, horizon: current.horizon, price: current.price, rel: current.rel, vol: current.vol }, ans, you: { act, conv: conviction, right: youRight, pts: yp }, bot: { ...b, right: botRight, pts: bp }, horizon: current.horizon });
+  state.log.push({ round: { ...current, token: undefined }, ans, you: { act, conv: conviction, right: youRight, pts: yp }, bot: { ...b, right: botRight, pts: bp }, horizon: current.horizon });
   updateHud();
   draw(current, ans);
   showReveal(ans, { act, conv: conviction, right: youRight, pts: yp }, { ...b, right: botRight, pts: bp });
@@ -575,7 +575,8 @@ function draw(r, ans, svg = $("chart"), full = false) {
     const b = bars[g], i = b.end;
     hov.style.display = ""; hl.setAttribute("x1", gx(g)); hl.setAttribute("x2", gx(g));
     const when = D ? (MOBILE ? D[i] : fmtD(D[i])) : i < L ? (i === L - 1 ? "today" : "−" + (L - 1 - i) + "d") : "+" + (i - L + 1) + "d";
-    const f = (v) => v.toFixed(1);
+    // end-of-game chart shows real prices (rebased value × first close / 100); during play, rebased
+    const f = C ? (v) => ((v / 100) * C[0]).toFixed(2) : (v) => v.toFixed(1);
     const px = C ? `${C[i].toFixed(2)}${MOBILE ? "" : " " + (ans.currency || "")}` : f(b.c);
     legG.style.display = "none";
     if (MOBILE) { ht.setAttribute("x", PADL + 4); ht.textContent = `${when} · c ${px} · h ${f(b.h)} l ${f(b.l)} · RS ${f(b.rel)}`; }
