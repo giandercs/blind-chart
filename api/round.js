@@ -109,7 +109,7 @@ async function buildRound(lookback, horizon, want, relaxed) {
 
 module.exports = async (req, res) => {
   const q = req.query || {};
-  const lookback = Math.min(756, Math.max(63, parseInt(q.lookback) || 252));
+  const lookback = Math.min(756, Math.max(252, parseInt(q.lookback) || 252));
   const horizon = Math.min(756, Math.max(5, parseInt(q.horizon) || 63));
   const want = q.want === "up" || q.want === "down" ? q.want : null;
   let lastErr;

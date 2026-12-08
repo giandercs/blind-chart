@@ -275,7 +275,7 @@ const pick = (a) => a[Math.floor(Math.random() * a.length)];   // every round: r
 let wants = [];
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 async function fetchRound(want) {
-  const r = await fetch(`/api/round?lookback=${pick([63, 126, 252, 504, 756])}&horizon=${pick([378, 504, 630, 756])}&want=${want}`);
+  const r = await fetch(`/api/round?lookback=${pick([252, 504, 756])}&horizon=${pick([378, 504, 630, 756])}&want=${want}`);
   const j = await r.json();
   if (!r.ok) throw new Error(j.detail || j.error || "round failed");
   return j;
