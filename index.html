@@ -110,9 +110,29 @@
   .ok{color:var(--up)} .no{color:var(--down)}
   .botnote{font-size:13px;color:var(--mute);line-height:1.6;margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
   .err{color:var(--down);font-family:var(--mono);font-size:13px;margin-top:10px}
+  svg#chart, svg#mchart{touch-action:pan-y}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
   @media (max-width:760px){
     .controls{grid-template-columns:1fr} .reveal{grid-template-columns:1fr} .scores{grid-template-columns:1fr}
     .q{flex-direction:column;align-items:flex-start} .meta{text-align:left} .hud{gap:10px;font-size:12px}
+  }
+  @media (max-width:640px){
+    .wrap{padding:10px 6px 28px}
+    header{margin-bottom:10px;padding:0 6px} .brand{font-size:17px} .hud{gap:8px;font-size:11px}
+    .q{margin:2px 6px 8px;gap:4px} .q h2{font-size:18px} .meta{font-size:11px;line-height:1.45}
+    .chartbox{padding:2px;border-radius:8px}
+    .controls{gap:8px;margin-top:8px}
+    .calls{gap:8px} .call{padding:12px} .call .big{font-size:17px} .call .sm{font-size:11px}
+    .conv{min-width:0;padding:10px 12px} .conv .seg{flex-wrap:nowrap} .conv .seg button{flex:1;padding:10px 4px}
+    .submitrow{flex-direction:column-reverse;align-items:stretch;gap:6px} .submitrow .hint{text-align:center;font-size:11.5px}
+    .submit{width:100%;padding:14px}
+    .reveal{padding:14px;gap:12px;margin-top:8px} .who .nm{font-size:18px} .ret .v{font-size:24px}
+    .next{flex-direction:column-reverse;align-items:stretch;gap:8px;text-align:center} .next button{width:100%;padding:14px}
+    .end{padding:16px 12px} .end h1{font-size:25px} .sc .v{font-size:28px}
+    table{font-size:11.5px} th,td{padding:7px 6px;white-space:nowrap}
+    .brand{white-space:nowrap} kbd{display:none} .next span{display:none} .rules{font-size:12.5px}
+    .setup{padding:22px 18px;margin:12px auto} .setup h1{font-size:28px}
+    .modal{padding:6px} .modal .box{padding:12px 8px 6px} .modal .mh .nm{font-size:18px} .modal .stats{gap:8px 14px;font-size:11.5px}
   }
 </style>
 </head>
@@ -330,14 +350,14 @@ function showEnd() {
         <div class="s">${upAcc}% of these charts made money</div></div>
     </div>
     <h3 style="font:500 11px var(--mono);color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px">Your calls by conviction</h3>
-    <table style="margin-bottom:26px"><thead><tr><th>Call</th><th>Count</th><th>Hit rate</th><th>Avg stock return</th><th>P&amp;L contribution</th></tr></thead><tbody>${byConv}</tbody></table>
-    <table><thead><tr><th>#</th><th>Company <span style="text-transform:none;letter-spacing:0;color:var(--dim)">· click for chart</span></th><th>Timeline <span style="text-transform:none;letter-spacing:0;color:var(--dim)">start → entry → exit</span></th><th>Chart → window</th><th>Stock return</th><th>vs index</th><th>You</th><th>Opponent</th></tr></thead><tbody>
+    <div class="tablewrap"><table style="margin-bottom:26px"><thead><tr><th>Call</th><th>Count</th><th>Hit rate</th><th>Avg stock return</th><th>P&amp;L contribution</th></tr></thead><tbody>${byConv}</tbody></table></div>
+    <div class="tablewrap"><table><thead><tr><th>#</th><th>Company <span style="text-transform:none;letter-spacing:0;color:var(--dim)">· click for chart</span></th><th>Timeline <span style="text-transform:none;letter-spacing:0;color:var(--dim)">start → entry → exit</span></th><th>Chart → window</th><th>Stock return</th><th>vs index</th><th>You</th><th>Opponent</th></tr></thead><tbody>
     ${L.map((x, i) => `<tr class="clk" data-i="${i}"><td>${i + 1}</td><td><span class="tk-link">${x.ans.name} <span style="color:var(--dim)">${x.ans.symbol}</span></span></td>
       <td style="white-space:nowrap">${mo(x.ans.chartStart)} → <span style="color:var(--accent)">${mo(x.ans.chartEnd)}</span> → ${mo(x.ans.horizonEnd)}</td><td>${LB[x.round.lookback]} chart → +${HZ[x.horizon]}</td>
       <td class="${sign(x.ans.fwdReturn)}">${pct(x.ans.fwdReturn)}</td><td>${pct(x.ans.fwdReturn - x.ans.idxFwdReturn)}</td>
       <td class="${x.you.right ? "ok" : "no"}">${cell(x.you)}</td>
       <td class="${x.bot.right ? "ok" : "no"}">${cell(x.bot)}</td></tr>`).join("")}
-    </tbody></table>
+    </tbody></table></div>
     <div class="botnote"><b style="color:var(--ink)">Your opponent.</b> A quant bot tuned on this game's own history. Chart patterns like momentum have had almost no predictive power here, while stocks have risen more often over longer windows and volatile names have had the highest average returns. So it always buys, sizing 1× for 1–3 month windows, 2× for 6 months and 3× for 1 year, plus one more if the stock is very volatile. Its call is locked in before yours. Beat it by spotting the charts worth shorting or sizing down.</div>
     <div style="margin-top:22px;display:flex;gap:10px"><button class="go" id="again">Play again</button>
       <button class="go" id="settings" style="background:transparent;color:var(--ink);border:1px solid var(--line2)">Change settings</button></div>`;
@@ -383,7 +403,24 @@ document.addEventListener("keydown", (e) => {
 });
 
 /* ---------- Chart (hand-drawn SVG, one overlaid panel) ---------- */
-const W = 1080, PADL = 16, PADR = 62, TOP = 40, BOT = 528, VOLH = 96;
+let W = 1080, PADL = 16, PADR = 62, TOP = 40, BOT = 528, VOLH = 96, CH = 552, MOBILE = false;
+const lastDraw = new Map();   // svg -> args, so charts redraw at the right size on rotate/resize
+function layoutFor(svg) {
+  const w = Math.round((svg.parentElement && svg.parentElement.clientWidth) || 1080);
+  MOBILE = w < 640;
+  if (MOBILE) {
+    // draw at the phone's real pixel width (no shrinking), and taller than desktop proportions
+    W = Math.max(300, w - 4); CH = Math.round(Math.min(560, Math.max(380, W * 1.18)));
+    PADL = 4; PADR = 34; TOP = 34; BOT = CH - 22; VOLH = Math.round(CH * 0.15);
+  } else {
+    W = 1080; CH = 552; PADL = 16; PADR = 62; TOP = 40; BOT = 528; VOLH = 96;
+  }
+  svg.setAttribute("viewBox", `0 0 ${W} ${CH}`);
+}
+let resizeT;
+window.addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => {
+  for (const [svg, args] of lastDraw) if (document.body.contains(svg)) draw(...args); else lastDraw.delete(svg);
+}, 150); });
 const NS = "http://www.w3.org/2000/svg";
 function el(tag, attrs, parent) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent && parent.appendChild(n); return n; }
 
@@ -394,7 +431,9 @@ function niceTicks(lo, hi, count) {
 }
 
 function draw(r, ans, svg = $("chart"), full = false) {
+  lastDraw.set(svg, [r, ans, svg, full]);
   svg.innerHTML = "";
+  layoutFor(svg);
   const D = full && ans && ans.dates, C = full && ans && ans.closes;   // real dates / prices: end-of-game chart only
   const fmtD = (d) => { const [y, m, dd] = d.split("-"); return `${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m - 1]} ${+dd}, ${y}`; };
   const L = r.lookback, H = r.horizon, N = L + H;
@@ -411,12 +450,15 @@ function draw(r, ans, svg = $("chart"), full = false) {
   const yv = (v) => BOT - (v / vMax) * VOLH;
 
   // legend
-  const leg = [["#e8ebef", "Price (rebased to 100)"], ["#6aa8ff", "Relative to its index (100 = in line)"], ["rgba(62,207,142,.6)", "Volume (× average)"]];
-  let lx = PADL;
+  const leg = MOBILE
+    ? [["#e8ebef", "Price"], ["#6aa8ff", "vs its index"], ["rgba(62,207,142,.6)", "Volume ×avg"]]
+    : [["#e8ebef", "Price (rebased to 100)"], ["#6aa8ff", "Relative to its index (100 = in line)"], ["rgba(62,207,142,.6)", "Volume (× average)"]];
+  const legG = el("g", {}, svg);
+  let lx = PADL + (MOBILE ? 4 : 0);
   leg.forEach(([c, t]) => {
-    el("rect", { x: lx, y: 12, width: 14, height: 3, fill: c }, svg);
-    const tx = el("text", { x: lx + 20, y: 17, class: "ptitle" }, svg); tx.textContent = t;
-    lx += 44 + t.length * 7.4;
+    el("rect", { x: lx, y: 12, width: 14, height: 3, fill: c }, legG);
+    const tx = el("text", { x: lx + 20, y: 17, class: "ptitle" }, legG); tx.textContent = t;
+    lx += (MOBILE ? 34 : 44) + t.length * (MOBILE ? 6.9 : 7.4);
   });
 
   // hidden window shading
@@ -425,11 +467,11 @@ function draw(r, ans, svg = $("chart"), full = false) {
   // grid
   niceTicks(lo, hi, 5).forEach((t) => {
     el("line", { x1: PADL, x2: W - PADR, y1: y(t), y2: y(t), stroke: "#1a1f26" }, svg);
-    el("text", { x: W - PADR + 8, y: y(t) + 3.5, class: "tick" }, svg).textContent = t;
+    el("text", { x: W - PADR + (MOBILE ? 4 : 8), y: y(t) + 3.5, class: "tick" }, svg).textContent = t;
   });
   el("line", { x1: PADL, x2: W - PADR, y1: y(100), y2: y(100), stroke: "#39414c", "stroke-dasharray": "3 4" }, svg);
   el("line", { x1: PADL, x2: W - PADR, y1: BOT, y2: BOT, stroke: "#1f242c" }, svg);
-  el("text", { x: W - PADR + 8, y: yv(1) + 3.5, class: "tick" }, svg).textContent = "1×";
+  el("text", { x: W - PADR + (MOBILE ? 4 : 8), y: yv(1) + 3.5, class: "tick" }, svg).textContent = "1×";
   el("line", { x1: PADL, x2: W - PADR, y1: yv(1), y2: yv(1), stroke: "#1a1f26", "stroke-dasharray": "2 4" }, svg);
 
   // volume bars (coloured by up/down day)
@@ -462,37 +504,45 @@ function draw(r, ans, svg = $("chart"), full = false) {
 
   // separator + x axis (sessions, never dates)
   el("line", { x1: xCut, x2: xCut, y1: TOP - 6, y2: BOT, stroke: "rgba(232,197,71,.5)" }, svg);
+  // x-axis labels: never dates during play; on phones fewer, shorter labels, and none that collide
+  const shortD = (d) => { const [y, m] = d.split("-"); return `${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m - 1]} '${y.slice(2)}`; };
+  const minGap = MOBILE ? 46 : 70;
+  let marks;
   if (D) {
-    // real dates: evenly spaced ticks plus the entry and exit days
-    const step = Math.max(1, Math.round((N - 1) / 6)), idx = new Set([0, L - 1, N - 1]);
-    for (let i = step; i < N - 1; i += step) if (Math.abs(i - (L - 1)) > step * 0.45 && N - 1 - i > step * 0.45) idx.add(i);
-    [...idx].sort((p, q) => p - q).forEach((i) => {
-      el("line", { x1: x(i), x2: x(i), y1: BOT, y2: BOT + 4, stroke: "#39414c" }, svg);
-      const t = el("text", { x: x(i), y: BOT + 16, "text-anchor": i === 0 ? "start" : i === N - 1 ? "end" : "middle", class: "tick", style: i === L - 1 || i === N - 1 ? "fill:#e8c547" : "" }, svg);
-      t.textContent = fmtD(D[i]);
-    });
+    const step = Math.max(1, Math.round((N - 1) / (MOBILE ? 3 : 6))), idx = new Set([0, L - 1, N - 1]);
+    for (let i = step; i < N - 1; i += step) idx.add(i);
+    marks = [...idx].map((i) => ({ i, lab: MOBILE ? shortD(D[i]) : fmtD(D[i]), key: i === L - 1 || i === N - 1 }));
   } else {
-    [0, Math.round(L / 2), L - 1, N - 1].forEach((i) => {
-      const lab = i === L - 1 ? "today" : i < L ? `−${L - 1 - i}d` : `+${i - L + 1}d`;
-      el("text", { x: x(i), y: BOT + 16, "text-anchor": i === 0 ? "start" : i === N - 1 ? "end" : "middle", class: "tick" }, svg).textContent = lab;
-    });
+    marks = [0, Math.round(L / 2), L - 1, N - 1].map((i) => ({ i, lab: i === L - 1 ? "today" : i < L ? `−${L - 1 - i}d` : `+${i - L + 1}d`, key: i === L - 1 }));
   }
+  // keep the key marks (entry/exit/today) first, then fill in others that don't collide
+  const kept = [];
+  for (const m of marks.sort((p, q) => q.key - p.key || p.i - q.i)) if (kept.every((k) => Math.abs(x(k.i) - x(m.i)) >= minGap)) kept.push(m);
+  kept.forEach((m) => {
+    if (D) el("line", { x1: x(m.i), x2: x(m.i), y1: BOT, y2: BOT + 4, stroke: "#39414c" }, svg);
+    const anchor = m.i === 0 ? "start" : m.i === N - 1 ? "end" : "middle";
+    el("text", { x: x(m.i), y: BOT + 16, "text-anchor": anchor, class: "tick", style: D && m.key ? "fill:#e8c547" : "" }, svg).textContent = m.lab;
+  });
 
-  // hover crosshair
+  // hover / touch crosshair
   const hov = el("g", { style: "pointer-events:none" }, svg), hl = el("line", { y1: TOP - 6, y2: BOT, stroke: "#4b5562" }, hov);
-  const ht = el("text", { class: "tick", y: TOP - 12, style: "fill:#c9d0d8" }, hov); hov.style.display = "none";
-  svg.onmousemove = (e) => {
-    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+  const ht = el("text", { class: "tick", y: MOBILE ? 17 : TOP - 12, style: "fill:#c9d0d8" + (MOBILE ? ";font-size:11.5px" : "") }, hov); hov.style.display = "none";
+  const show = (clientX) => {
+    const pt = svg.createSVGPoint(); pt.x = clientX; pt.y = 0; const p = pt.matrixTransform(svg.getScreenCTM().inverse());
     const maxI = ans ? N - 1 : L - 1;
     const i = Math.max(0, Math.min(maxI, Math.round(((p.x - PADL) / (W - PADL - PADR)) * (N - 1))));
     const get = (k) => (i < L ? r[k][i] : ans.future[k][i - L]);
     hov.style.display = ""; hl.setAttribute("x1", x(i)); hl.setAttribute("x2", x(i));
-    ht.setAttribute("x", Math.min(x(i) + 6, W - 300));
-    const when = D ? fmtD(D[i]) : i < L ? (i === L - 1 ? "today" : "−" + (L - 1 - i) + "d") : "+" + (i - L + 1) + "d";
-    const px = C ? `${C[i].toFixed(2)} ${ans.currency || ""}` : get("price").toFixed(1);
-    ht.textContent = `${when}  px ${px}  rel ${get("rel").toFixed(1)}  vol ${get("vol").toFixed(2)}×`;
+    const when = D ? (MOBILE ? D[i] : fmtD(D[i])) : i < L ? (i === L - 1 ? "today" : "−" + (L - 1 - i) + "d") : "+" + (i - L + 1) + "d";
+    const px = C ? `${C[i].toFixed(2)}${MOBILE ? "" : " " + (ans.currency || "")}` : get("price").toFixed(1);
+    if (MOBILE) { legG.style.display = "none"; ht.setAttribute("x", PADL + 4); ht.textContent = `${when} · px ${px} · rel ${get("rel").toFixed(1)} · vol ${get("vol").toFixed(1)}×`; }
+    else { ht.setAttribute("x", Math.min(x(i) + 6, W - 300)); ht.textContent = `${when}  px ${px}  rel ${get("rel").toFixed(1)}  vol ${get("vol").toFixed(2)}×`; }
   };
-  svg.onmouseleave = () => (hov.style.display = "none");
+  const hide = () => { hov.style.display = "none"; legG.style.display = ""; };
+  svg.onmousemove = (e) => show(e.clientX);
+  svg.onmouseleave = hide;
+  svg.ontouchstart = svg.ontouchmove = (e) => { if (e.touches[0]) show(e.touches[0].clientX); };
+  svg.ontouchend = () => setTimeout(hide, 1200);
 }
 </script>
 </body>
