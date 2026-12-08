@@ -118,14 +118,10 @@
   <section class="card setup" id="setup">
     <div>
       <h1>Will it make money?</h1>
-      <p class="lead" style="margin-top:12px">Real charts from S&amp;P 500 and S&amp;P/TSX names, stripped of ticker, dates, sector and index. You see price, volume and performance versus its index, then call whether it makes money over a hidden window. A trend-following bot plays the same charts.</p>
+      <p class="lead" style="margin-top:12px">Real charts from S&amp;P 500 and S&amp;P/TSX names, stripped of ticker, dates, sector and index. You see price, volume and performance versus its index, then buy or short it over a hidden window. Every chart has a random length (3 months to 3 years) and a random hidden window (1 month to 1 year). A trend-following bot plays the same charts.</p>
     </div>
     <div class="opt"><label class="t">Rounds</label>
       <div class="seg" data-k="rounds"><button data-v="5">5</button><button data-v="10" class="on">10</button><button data-v="20">20</button></div></div>
-    <div class="opt"><label class="t">Chart length you see</label>
-      <div class="seg" data-k="lookback"><button data-v="63">3 months</button><button data-v="126">6 months</button><button data-v="252" class="on">1 year</button><button data-v="504">2 years</button><button data-v="756">3 years</button></div></div>
-    <div class="opt"><label class="t">Hidden window you're calling</label>
-      <div class="seg" data-k="horizon"><button data-v="21">1 month</button><button data-v="63" class="on">3 months</button><button data-v="126">6 months</button><button data-v="252">1 year</button><button data-v="mix">Mixed</button></div></div>
     <button class="go" id="start">Start game →</button>
     <div class="rules">
       <b>Scoring.</b> Buy or short every chart. Conviction sets the size: 1×, 2× or 3×. A buy earns size × the stock's actual return over the hidden window, dividends included; a short earns the opposite. Your final score is total P&amp;L, so sizing up on the right calls wins and sizing up on the wrong ones hurts. A buy is right when the stock made money; a short is right when it didn't.<br>
@@ -166,7 +162,7 @@
 
 <script>
 const $ = (id) => document.getElementById(id);
-const cfg = { rounds: 10, lookback: 252, horizon: "63" };
+const cfg = { rounds: 10 };
 const HZ = { 21: "1 month", 63: "3 months", 126: "6 months", 252: "1 year" };
 const LB = { 63: "3 months", 126: "6 months", 252: "1 year", 504: "2 years", 756: "3 years" };
 let state, current, prefetch = null, conviction = 1, locked = false;
@@ -181,11 +177,10 @@ document.querySelectorAll(".seg[data-k]").forEach((seg) => {
 $("conv").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setConv(+b.dataset.v); });
 function setConv(v) { if (locked) return; conviction = v; $("conv").querySelectorAll("button").forEach((x) => x.classList.toggle("on", +x.dataset.v === v)); }
 
-function pickHorizon() { return cfg.horizon === "mix" ? [21, 63, 126, 252][Math.floor(Math.random() * 4)] : +cfg.horizon; }
+const pick = (a) => a[Math.floor(Math.random() * a.length)];   // every round: random chart length + random hidden window
 
 async function fetchRound() {
-  const h = pickHorizon();
-  const r = await fetch(`/api/round?lookback=${cfg.lookback}&horizon=${h}`);
+  const r = await fetch(`/api/round?lookback=${pick([63, 126, 252, 504, 756])}&horizon=${pick([21, 63, 126, 252])}`);
   const j = await r.json();
   if (!r.ok) throw new Error(j.detail || j.error || "round failed");
   return j;
@@ -314,7 +309,7 @@ function showEnd() {
       row(`${act === "buy" ? "▲ Buy" : "▼ Short"} ${c}×`, L.filter((x) => x.you.act === act && x.you.conv === c), true))).join("");
   $("end").innerHTML = `
     <h1>${verdict}</h1>
-    <p class="sub">${n} charts · ${LB[cfg.lookback]} lookback · ${cfg.horizon === "mix" ? "mixed" : HZ[cfg.horizon]} hidden window · P&amp;L in % of one 1× position</p>
+    <p class="sub">${n} charts · random chart lengths and hidden windows · P&amp;L in % of one 1× position</p>
     <div class="scores">
       <div class="sc"><div class="l" style="color:var(--you)">You · total P&amp;L</div><div class="v ${sign(state.you)}">${pct(state.you)}</div>
         <div class="s">${acc("you")}% hit rate · ${perUnit("you")}</div></div>
@@ -325,9 +320,9 @@ function showEnd() {
     </div>
     <h3 style="font:500 11px var(--mono);color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px">Your calls by conviction</h3>
     <table style="margin-bottom:26px"><thead><tr><th>Call</th><th>Count</th><th>Hit rate</th><th>Avg stock return</th><th>P&amp;L contribution</th></tr></thead><tbody>${byConv}</tbody></table>
-    <table><thead><tr><th>#</th><th>Company <span style="text-transform:none;letter-spacing:0;color:var(--dim)">· click for chart</span></th><th>Window</th><th>Stock return</th><th>vs index</th><th>You</th><th>Bot</th></tr></thead><tbody>
+    <table><thead><tr><th>#</th><th>Company <span style="text-transform:none;letter-spacing:0;color:var(--dim)">· click for chart</span></th><th>Chart → window</th><th>Stock return</th><th>vs index</th><th>You</th><th>Bot</th></tr></thead><tbody>
     ${L.map((x, i) => `<tr class="clk" data-i="${i}"><td>${i + 1}</td><td><span class="tk-link">${x.ans.name} <span style="color:var(--dim)">${x.ans.symbol}</span></span></td>
-      <td>${x.ans.chartEnd} +${HZ[x.horizon]}</td>
+      <td>${LB[x.round.lookback]} chart → +${HZ[x.horizon]}</td>
       <td class="${sign(x.ans.fwdReturn)}">${pct(x.ans.fwdReturn)}</td><td>${pct(x.ans.fwdReturn - x.ans.idxFwdReturn)}</td>
       <td class="${x.you.right ? "ok" : "no"}">${cell(x.you)}</td>
       <td class="${x.bot.right ? "ok" : "no"}">${cell(x.bot)}</td></tr>`).join("")}
