@@ -1,1078 +1,849 @@
 {
  "indices": {
   "^GSPC": "S&P 500",
+  "^SP400": "S&P MidCap 400",
   "^GSPTSE": "S&P/TSX Composite"
  },
  "stocks": [
   {
-   "symbol": "AAPL",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "MSFT",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "NVDA",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "AMZN",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "GOOGL",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "META",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "TSLA",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "BRK-B",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "JPM",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "V",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "MA",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "JNJ",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "WMT",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "PG",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "XOM",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "CVX",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "KO",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "PEP",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "MRK",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "PFE",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "ABBV",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "LLY",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "UNH",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "HD",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "LOW",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "MCD",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "NKE",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "SBUX",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "DIS",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "NFLX",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "CMCSA",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "T",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "VZ",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "INTC",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "AMD",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "QCOM",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "TXN",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "AVGO",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "CSCO",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "ORCL",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "IBM",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "ADBE",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "CRM",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "INTU",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "NOW",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "AMAT",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "MU",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "LRCX",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "KLAC",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "ADI",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "BA",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "CAT",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "DE",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "GE",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "HON",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "MMM",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "UPS",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "FDX",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "UNP",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "CSX",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "NSC",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "LMT",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "RTX",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "GD",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "NOC",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "F",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "GM",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "BAC",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "WFC",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "C",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "GS",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "MS",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "SCHW",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "AXP",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "BLK",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "SPGI",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "MMC",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "AIG",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "MET",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "PRU",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "COF",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "USB",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "PNC",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "TFC",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "BK",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "SLB",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "COP",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "EOG",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "OXY",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "HAL",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "DVN",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "MPC",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "VLO",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "PSX",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "KMI",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "WMB",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "NEE",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "DUK",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "SO",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "D",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "AEP",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "EXC",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "SRE",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "PLD",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "AMT",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "CCI",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "EQIX",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "SPG",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "O",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "PSA",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "WELL",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "TGT",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "COST",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "DG",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "DLTR",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "ROST",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "TJX",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "BBY",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "EBAY",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "ULTA",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "WSM",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "KR",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "GIS",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "CPB",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "KHC",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "MDLZ",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "HSY",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "CL",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "KMB",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "EL",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "CLX",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "MO",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "PM",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "STZ",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "TAP",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "BKNG",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "MAR",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "HLT",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "RCL",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "CCL",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "NCLH",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "UAL",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "DAL",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "LUV",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "EXPE",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "ABT",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "TMO",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "DHR",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "MDT",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "SYK",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "BSX",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "ISRG",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "BDX",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "ZBH",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "BIIB",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "GILD",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "AMGN",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "REGN",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "VRTX",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "MRNA",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "CVS",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "CI",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "HUM",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "CNC",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "FIS",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "PYPL",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "GPN",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "WDC",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "STX",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "HPQ",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "HPE",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "ANET",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "FTNT",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "PANW",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "ENPH",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "FSLR",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "ALB",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "MOS",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "CF",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "NUE",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "FCX",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "NEM",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "DOW",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "DD",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "LYB",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "IP",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "WY",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "APA",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "HAS",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "MGM",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "WYNN",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "LVS",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "CZR",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "DPZ",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "CMG",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "YUM",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "DRI",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "ORLY",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "AZO",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "GPC",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "POOL",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "LEN",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "DHI",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "PHM",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "NVR",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "MHK",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "WHR",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "TSCO",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "AAL",
-   "index": "^GSPC",
-   "exchange": "US"
-  },
-  {
-   "symbol": "RY.TO",
+   "symbol": "AAUC.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "Allied Gold Corporation"
   },
   {
-   "symbol": "TD.TO",
+   "symbol": "AAV.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "Advantage Energy Ltd."
   },
   {
-   "symbol": "BNS.TO",
+   "symbol": "ABRA.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "AbraSilver Resource Corp."
+  },
+  {
+   "symbol": "ABX.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Barrick Gold Corporation"
+  },
+  {
+   "symbol": "AC.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Air Canada"
+  },
+  {
+   "symbol": "ACO-X.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "ATCO Ltd."
+  },
+  {
+   "symbol": "AEM.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Agnico Eagle Mines Limited"
+  },
+  {
+   "symbol": "AG.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "First Majestic Silver Corp."
+  },
+  {
+   "symbol": "AGI.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Alamos Gold Inc."
+  },
+  {
+   "symbol": "AIF.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Altus Group Limited"
+  },
+  {
+   "symbol": "ALA.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "AltaGas Ltd."
+  },
+  {
+   "symbol": "AP-UN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Allied Properties Real Estate Investment Trust"
+  },
+  {
+   "symbol": "AQN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Algonquin Power & Utilities Corp."
+  },
+  {
+   "symbol": "ARE.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Aecon Group Inc."
+  },
+  {
+   "symbol": "ARIS.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Aris Mining Corporation"
+  },
+  {
+   "symbol": "ARX.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "ARC Resources Ltd."
+  },
+  {
+   "symbol": "ASM.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Avino Silver & Gold Mines Ltd."
+  },
+  {
+   "symbol": "ATD.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Alimentation Couche-Tard Inc."
+  },
+  {
+   "symbol": "ATH.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Athabasca Oil Corporation"
+  },
+  {
+   "symbol": "ATRL.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "AtkinsR\u00e9alis Group Inc."
+  },
+  {
+   "symbol": "ATS.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "ATS Corporation"
+  },
+  {
+   "symbol": "ATZ.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Aritzia Inc."
+  },
+  {
+   "symbol": "AYA.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Aya Gold & Silver Inc."
+  },
+  {
+   "symbol": "BAM.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Brookfield Asset Management Ltd."
+  },
+  {
+   "symbol": "BB.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "BlackBerry Limited"
+  },
+  {
+   "symbol": "BBD-B.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Bombardier Inc."
+  },
+  {
+   "symbol": "BBUC.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Brookfield Business Corporation"
+  },
+  {
+   "symbol": "BCE.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "BCE Inc."
+  },
+  {
+   "symbol": "BDGI.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Badger Infrastructure Solutions Ltd."
+  },
+  {
+   "symbol": "BDT.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Bird Construction Inc."
+  },
+  {
+   "symbol": "BEI-UN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Boardwalk Real Estate Investment Trust"
+  },
+  {
+   "symbol": "BEP-UN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Brookfield Renewable Partners L.P."
+  },
+  {
+   "symbol": "BHC.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Bausch Health Companies Inc."
+  },
+  {
+   "symbol": "BIP-UN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Brookfield Infrastructure Partners L.P."
+  },
+  {
+   "symbol": "BIR.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Birchcliff Energy Ltd."
+  },
+  {
+   "symbol": "BLX.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Boralex Inc."
   },
   {
    "symbol": "BMO.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "Bank of Montreal"
+  },
+  {
+   "symbol": "BN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Brookfield Corporation"
+  },
+  {
+   "symbol": "BNS.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Bank of Nova Scotia"
+  },
+  {
+   "symbol": "BTE.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Baytex Energy Corp."
+  },
+  {
+   "symbol": "BTO.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "B2Gold Corp."
+  },
+  {
+   "symbol": "BYD.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Boyd Group Services Inc."
+  },
+  {
+   "symbol": "CAE.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "CAE Inc."
+  },
+  {
+   "symbol": "CAR-UN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Canadian Apartment Properties Real Estate Investment Trust"
+  },
+  {
+   "symbol": "CCA.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Cogeco Communications Inc."
+  },
+  {
+   "symbol": "CCL-B.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "CCL Industries Inc."
+  },
+  {
+   "symbol": "CCO.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Cameco Corporation"
+  },
+  {
+   "symbol": "CEU.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "CES Energy Solutions Corp."
+  },
+  {
+   "symbol": "CG.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Centerra Gold Inc."
+  },
+  {
+   "symbol": "CHP-UN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Choice Properties Real Estate Investment Trust"
+  },
+  {
+   "symbol": "CIGI.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Colliers International Group Inc."
+  },
+  {
+   "symbol": "CJT.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Cargojet Inc."
+  },
+  {
+   "symbol": "CLS.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Celestica Inc."
   },
   {
    "symbol": "CM.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "Canadian Imperial Bank of Commerce"
+  },
+  {
+   "symbol": "CNQ.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Canadian Natural Resources Limited"
+  },
+  {
+   "symbol": "CNR.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Canadian National Railway Company"
+  },
+  {
+   "symbol": "CP.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Canadian Pacific Kansas City Limited"
+  },
+  {
+   "symbol": "CPX.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Capital Power Corporation"
+  },
+  {
+   "symbol": "CRR-UN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Crombie Real Estate Investment Trust"
+  },
+  {
+   "symbol": "CRT-UN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "CT Real Estate Investment Trust"
+  },
+  {
+   "symbol": "CS.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Capstone Copper Corp."
+  },
+  {
+   "symbol": "CSH-UN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Chartwell Retirement Residences"
+  },
+  {
+   "symbol": "CSU.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Constellation Software Inc."
+  },
+  {
+   "symbol": "CTC-A.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Canadian Tire Corporation Limited"
+  },
+  {
+   "symbol": "CU.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Canadian Utilities Limited"
+  },
+  {
+   "symbol": "CURA.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Curaleaf Holdings, Inc."
+  },
+  {
+   "symbol": "CVE.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Cenovus Energy Inc."
+  },
+  {
+   "symbol": "DFY.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Definity Financial Corporation"
+  },
+  {
+   "symbol": "DIR-UN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Dream Industrial Real Estate Investment Trust"
+  },
+  {
+   "symbol": "DML.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Denison Mines Corp."
+  },
+  {
+   "symbol": "DOL.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Dollarama Inc."
+  },
+  {
+   "symbol": "DOO.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "BRP Inc."
+  },
+  {
+   "symbol": "DPM.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Dundee Precious Metals Inc."
+  },
+  {
+   "symbol": "DSG.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Descartes Systems Group Inc."
+  },
+  {
+   "symbol": "DSV.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Discovery Silver Corp."
+  },
+  {
+   "symbol": "EDR.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Endeavour Silver Corp."
+  },
+  {
+   "symbol": "EFN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Element Fleet Management Corp."
+  },
+  {
+   "symbol": "EFR.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Energy Fuels Inc."
+  },
+  {
+   "symbol": "EFX.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Equifax Inc."
+  },
+  {
+   "symbol": "EIF.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Exchange Income Corporation"
+  },
+  {
+   "symbol": "ELD.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Eldorado Gold Corporation"
+  },
+  {
+   "symbol": "EMA.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Emera Incorporated"
+  },
+  {
+   "symbol": "EMP-A.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Empire Company Limited"
+  },
+  {
+   "symbol": "ENB.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Enbridge Inc."
+  },
+  {
+   "symbol": "EQB.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "EQB Inc."
+  },
+  {
+   "symbol": "EQX.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Equinox Gold Corp."
+  },
+  {
+   "symbol": "ERO.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Ero Copper Corp."
+  },
+  {
+   "symbol": "FCR-UN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "First Capital Real Estate Investment Trust"
+  },
+  {
+   "symbol": "FFH.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Fairfax Financial Holdings Limited"
+  },
+  {
+   "symbol": "FM.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "First Quantum Minerals Ltd."
+  },
+  {
+   "symbol": "FNV.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Franco-Nevada Corporation"
+  },
+  {
+   "symbol": "FRU.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Freehold Royalties Ltd."
+  },
+  {
+   "symbol": "FSV.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "FirstService Corporation"
+  },
+  {
+   "symbol": "FTS.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Fortis Inc."
+  },
+  {
+   "symbol": "FTT.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Finning International Inc."
+  },
+  {
+   "symbol": "FVI.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Fortuna Mining Corp."
+  },
+  {
+   "symbol": "GEI.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Gibson Energy Inc."
+  },
+  {
+   "symbol": "GFL.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "GFL Environmental Inc."
+  },
+  {
+   "symbol": "GIB-A.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "CGI Inc."
+  },
+  {
+   "symbol": "GIL.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Gildan Activewear Inc."
+  },
+  {
+   "symbol": "GMIN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "G Mining Ventures Corp."
+  },
+  {
+   "symbol": "GRT-UN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Granite Real Estate Investment Trust"
+  },
+  {
+   "symbol": "GSY.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "goeasy Ltd."
+  },
+  {
+   "symbol": "GWO.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Great-West Lifeco Inc."
+  },
+  {
+   "symbol": "H.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Hydro One Limited"
+  },
+  {
+   "symbol": "HBM.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Hudbay Minerals Inc."
+  },
+  {
+   "symbol": "HR-UN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "H&R Real Estate Investment Trust"
+  },
+  {
+   "symbol": "HWX.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Headwater Exploration Inc."
+  },
+  {
+   "symbol": "IAG.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "iA Financial Corporation Inc."
+  },
+  {
+   "symbol": "IAU.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "I-80 Gold Corp."
+  },
+  {
+   "symbol": "IFC.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Intact Financial Corporation"
+  },
+  {
+   "symbol": "IGM.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "IGM Financial Inc."
+  },
+  {
+   "symbol": "IIP-UN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "InterRent Real Estate Investment Trust"
+  },
+  {
+   "symbol": "IMG.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Iamgold Corporation"
+  },
+  {
+   "symbol": "IMO.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Imperial Oil Limited"
+  },
+  {
+   "symbol": "IPCO.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "International Petroleum Corporation"
+  },
+  {
+   "symbol": "IVN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Ivanhoe Mines Ltd."
+  },
+  {
+   "symbol": "JWEL.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Jamieson Wellness Inc."
+  },
+  {
+   "symbol": "K.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Kinross Gold Corporation"
+  },
+  {
+   "symbol": "KEL.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Kelt Exploration Ltd."
+  },
+  {
+   "symbol": "KEY.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Keyera Corp."
+  },
+  {
+   "symbol": "KMP-UN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Killam Apartment Real Estate Investment Trust"
+  },
+  {
+   "symbol": "KNT.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "K92 Mining Inc."
+  },
+  {
+   "symbol": "KXS.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Kinaxis Inc."
+  },
+  {
+   "symbol": "L.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Loblaw Companies Limited"
+  },
+  {
+   "symbol": "LAC.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Lithium Americas Corp."
+  },
+  {
+   "symbol": "LB.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Laurentian Bank of Canada"
+  },
+  {
+   "symbol": "LIF.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Labrador Iron Ore Royalty Corporation"
+  },
+  {
+   "symbol": "LNR.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Linamar Corporation"
+  },
+  {
+   "symbol": "LSPD.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Lightspeed Commerce Inc."
+  },
+  {
+   "symbol": "LUG.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Lundin Gold Inc."
+  },
+  {
+   "symbol": "LUN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Lundin Mining Corporation"
+  },
+  {
+   "symbol": "MAU.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Montage Gold Corp."
+  },
+  {
+   "symbol": "MDA.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "MDA Space Ltd."
+  },
+  {
+   "symbol": "MFC.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Manulife Financial Corporation"
+  },
+  {
+   "symbol": "MFI.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Maple Leaf Foods Inc."
+  },
+  {
+   "symbol": "MG.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Magna International Inc."
+  },
+  {
+   "symbol": "MRU.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Metro Inc."
+  },
+  {
+   "symbol": "MTL.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Mullen Group Ltd."
+  },
+  {
+   "symbol": "MX.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Methanex Corporation"
   },
   {
    "symbol": "NA.TO",
@@ -1080,384 +851,106 @@
    "exchange": "TSX"
   },
   {
-   "symbol": "MFC.TO",
+   "symbol": "NAN.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "National Bank of Canada"
   },
   {
-   "symbol": "SLF.TO",
+   "symbol": "NFI.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "NFI Group Inc."
   },
   {
-   "symbol": "GWO.TO",
+   "symbol": "NG.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "NovaGold Resources Inc."
   },
   {
-   "symbol": "IFC.TO",
+   "symbol": "NGEX.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "NGEx Minerals Ltd."
   },
   {
-   "symbol": "POW.TO",
+   "symbol": "NPI.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "BN.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "BAM.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "ENB.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "TRP.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "PPL.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "CNQ.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "SU.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "CVE.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "IMO.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "TOU.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "ARX.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "CNR.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "CP.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "TFII.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "WCN.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "SHOP.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "CSU.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "OTEX.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "GIB-A.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "DSG.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "KXS.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "LSPD.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "BCE.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "T.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "RCI-B.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "QBR-B.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "ATD.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "L.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "MRU.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "DOL.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "CTC-A.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "CCL-B.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "SAP.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "WN.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "Northland Power Inc."
   },
   {
    "symbol": "NTR.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "Nutrien Ltd."
   },
   {
-   "symbol": "TECK-B.TO",
+   "symbol": "NWC.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "North West Company Inc."
   },
   {
-   "symbol": "ABX.TO",
+   "symbol": "NXE.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "NexGen Energy Ltd."
   },
   {
-   "symbol": "AEM.TO",
+   "symbol": "OGC.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "OceanaGold Corporation"
   },
   {
-   "symbol": "FNV.TO",
+   "symbol": "OLA.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "Orla Mining Ltd."
   },
   {
-   "symbol": "WPM.TO",
+   "symbol": "ONEX.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "Onex Corporation"
   },
   {
-   "symbol": "K.TO",
+   "symbol": "OR.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "Osisko Gold Royalties Ltd."
   },
   {
-   "symbol": "CCO.TO",
+   "symbol": "OTEX.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "Open Text Corporation"
   },
   {
-   "symbol": "FM.TO",
+   "symbol": "PAAS.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "Pan American Silver Corp."
   },
   {
-   "symbol": "LUN.TO",
+   "symbol": "PBH.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "Premium Brands Holdings Corporation"
   },
   {
-   "symbol": "IVN.TO",
+   "symbol": "PET.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "Pet Valu Holdings Ltd."
   },
   {
-   "symbol": "FTS.TO",
+   "symbol": "PEY.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "EMA.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "H.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "AQN.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "CU.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "WSP.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "STN.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "CAE.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "BBD-B.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "AC.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "TIH.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "MG.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "ATZ.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "GIL.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "QSR.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "MTL.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "TOY.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "WEED.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "ACO-X.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "CPX.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "TA.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "FFH.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "X.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "EFN.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "CIGI.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
-  },
-  {
-   "symbol": "BYD.TO",
-   "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "Peyto Exploration & Development Corp."
   },
   {
    "symbol": "PKI.TO",
@@ -1465,49 +958,5844 @@
    "exchange": "TSX"
   },
   {
-   "symbol": "GFL.TO",
+   "symbol": "PMZ-UN.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "Primaris Real Estate Investment Trust"
   },
   {
-   "symbol": "CAR-UN.TO",
+   "symbol": "POU.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "Paramount Resources Ltd."
+  },
+  {
+   "symbol": "POW.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Power Corporation of Canada"
+  },
+  {
+   "symbol": "PPL.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Pembina Pipeline Corporation"
+  },
+  {
+   "symbol": "PPTA.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Perpetua Resources Corp."
+  },
+  {
+   "symbol": "PSK.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "PrairieSky Royalty Ltd."
+  },
+  {
+   "symbol": "PXT.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Parex Resources Inc."
+  },
+  {
+   "symbol": "QBR-B.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Quebecor Inc."
+  },
+  {
+   "symbol": "QSR.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Restaurant Brands International Inc."
+  },
+  {
+   "symbol": "RBA.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "RB Global, Inc."
+  },
+  {
+   "symbol": "RCH.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Richelieu Hardware Ltd."
+  },
+  {
+   "symbol": "RCI-B.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Rogers Communications Inc."
   },
   {
    "symbol": "REI-UN.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "RioCan Real Estate Investment Trust"
+  },
+  {
+   "symbol": "RUS.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Russel Metals Inc."
+  },
+  {
+   "symbol": "RY.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Royal Bank of Canada"
+  },
+  {
+   "symbol": "SAP.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Saputo Inc."
+  },
+  {
+   "symbol": "SCR.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Strathcona Resources Ltd."
+  },
+  {
+   "symbol": "SEA.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Seabridge Gold Inc."
+  },
+  {
+   "symbol": "SES.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Secure Energy Services Inc."
+  },
+  {
+   "symbol": "SHOP.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Shopify Inc."
+  },
+  {
+   "symbol": "SIA.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Sienna Senior Living Inc."
+  },
+  {
+   "symbol": "SII.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Sprott Inc."
   },
   {
    "symbol": "SJ.TO",
    "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Stella-Jones Inc."
+  },
+  {
+   "symbol": "SKE.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Skeena Resources Limited"
+  },
+  {
+   "symbol": "SLF.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Sun Life Financial Inc."
+  },
+  {
+   "symbol": "SOBO.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "South Bow Corporation"
+  },
+  {
+   "symbol": "SPB.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Superior Plus Corp."
+  },
+  {
+   "symbol": "SRU-UN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "SmartCentres Real Estate Investment Trust"
+  },
+  {
+   "symbol": "SSRM.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "SSR Mining Inc."
+  },
+  {
+   "symbol": "STN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Stantec Inc."
+  },
+  {
+   "symbol": "SU.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Suncor Energy Inc."
+  },
+  {
+   "symbol": "SVM.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Silvercorp Metals Inc."
+  },
+  {
+   "symbol": "T.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Telus Corporation"
+  },
+  {
+   "symbol": "TA.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "TransAlta Corporation"
+  },
+  {
+   "symbol": "TCL-A.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Transcontinental Inc."
+  },
+  {
+   "symbol": "TD.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Toronto-Dominion Bank"
+  },
+  {
+   "symbol": "TECK-B.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Teck Resources Limited"
+  },
+  {
+   "symbol": "TFII.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "TFI International Inc."
+  },
+  {
+   "symbol": "TFPM.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Triple Flag Precious Metals Corp."
+  },
+  {
+   "symbol": "TIH.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Toromont Industries Ltd."
+  },
+  {
+   "symbol": "TKO.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Taseko Mines Limited"
+  },
+  {
+   "symbol": "TOU.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Tourmaline Oil Corp."
+  },
+  {
+   "symbol": "TOY.TO",
+   "index": "^GSPTSE",
    "exchange": "TSX"
   },
   {
-   "symbol": "IAG.TO",
+   "symbol": "TPZ.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Topaz Energy Corp."
+  },
+  {
+   "symbol": "TRI.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Thomson Reuters Corporation"
+  },
+  {
+   "symbol": "TRP.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "TC Energy Corporation"
+  },
+  {
+   "symbol": "TSU.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Trisura Group Ltd."
+  },
+  {
+   "symbol": "TVE.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Tamarack Valley Energy Ltd."
+  },
+  {
+   "symbol": "TVK.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "TerraVest Industries Inc."
+  },
+  {
+   "symbol": "TXG.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Torex Gold Resources Inc."
+  },
+  {
+   "symbol": "USA.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Americas Gold And Silver Corporation"
+  },
+  {
+   "symbol": "VET.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Vermilion Energy Inc."
+  },
+  {
+   "symbol": "VITL-UN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Vital Infrastructure Property Trust."
+  },
+  {
+   "symbol": "VNP.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "5N Plus Inc."
+  },
+  {
+   "symbol": "VZLA.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Vizsla Silver Corp."
+  },
+  {
+   "symbol": "WCN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Waste Connections Inc."
+  },
+  {
+   "symbol": "WCP.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Whitecap Resources Inc."
+  },
+  {
+   "symbol": "WDO.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "Wesdome Gold Mines Ltd."
+  },
+  {
+   "symbol": "WEED.TO",
    "index": "^GSPTSE",
    "exchange": "TSX"
   },
   {
    "symbol": "WFG.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "West Fraser Timber Co. Ltd."
   },
   {
-   "symbol": "CLS.TO",
+   "symbol": "WN.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "George Weston Limited"
   },
   {
-   "symbol": "BB.TO",
+   "symbol": "WPK.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "Winpak Ltd."
   },
   {
-   "symbol": "DOO.TO",
+   "symbol": "WPM.TO",
    "index": "^GSPTSE",
-   "exchange": "TSX"
+   "exchange": "TSX",
+   "name": "Wheaton Precious Metals Corp."
+  },
+  {
+   "symbol": "WSP.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "WSP Global Inc."
+  },
+  {
+   "symbol": "X.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX",
+   "name": "TMX Group Limited"
+  },
+  {
+   "symbol": "A",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Agilent Technologies"
+  },
+  {
+   "symbol": "AA",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Alcoa"
+  },
+  {
+   "symbol": "AAL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "American Airlines Group"
+  },
+  {
+   "symbol": "AAON",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "AAON"
+  },
+  {
+   "symbol": "AAPL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Apple Inc."
+  },
+  {
+   "symbol": "ABBV",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "AbbVie"
+  },
+  {
+   "symbol": "ABNB",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Airbnb"
+  },
+  {
+   "symbol": "ABT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Abbott Laboratories"
+  },
+  {
+   "symbol": "ACGL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Arch Capital Group"
+  },
+  {
+   "symbol": "ACI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Albertsons"
+  },
+  {
+   "symbol": "ACM",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "AECOM"
+  },
+  {
+   "symbol": "ACN",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Accenture"
+  },
+  {
+   "symbol": "ADBE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Adobe Inc."
+  },
+  {
+   "symbol": "ADC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Agree Realty"
+  },
+  {
+   "symbol": "ADI",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Analog Devices"
+  },
+  {
+   "symbol": "ADM",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Archer Daniels Midland"
+  },
+  {
+   "symbol": "ADP",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Automatic Data Processing"
+  },
+  {
+   "symbol": "ADSK",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Autodesk"
+  },
+  {
+   "symbol": "AEE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Ameren"
+  },
+  {
+   "symbol": "AEIS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Advanced Energy"
+  },
+  {
+   "symbol": "AEP",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "American Electric Power"
+  },
+  {
+   "symbol": "AFG",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "American Financial Group"
+  },
+  {
+   "symbol": "AFL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Aflac"
+  },
+  {
+   "symbol": "AGCO",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "AGCO"
+  },
+  {
+   "symbol": "AGNC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "AGNC Investment"
+  },
+  {
+   "symbol": "AHR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "American Healthcare REIT"
+  },
+  {
+   "symbol": "AIG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "American International Group"
+  },
+  {
+   "symbol": "AIT",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Applied Industrial Technologies"
+  },
+  {
+   "symbol": "AIZ",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Assurant"
+  },
+  {
+   "symbol": "AJG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Arthur J. Gallagher & Co."
+  },
+  {
+   "symbol": "AKAM",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Akamai Technologies"
+  },
+  {
+   "symbol": "ALB",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Albemarle Corporation"
+  },
+  {
+   "symbol": "ALGM",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Allegro MicroSystems"
+  },
+  {
+   "symbol": "ALGN",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Align Technology"
+  },
+  {
+   "symbol": "ALK",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Alaska Air Group"
+  },
+  {
+   "symbol": "ALL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Allstate"
+  },
+  {
+   "symbol": "ALLE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Allegion"
+  },
+  {
+   "symbol": "ALLY",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Ally Financial"
+  },
+  {
+   "symbol": "ALSN",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Allison Transmission"
+  },
+  {
+   "symbol": "ALV",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Autoliv"
+  },
+  {
+   "symbol": "AM",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Antero Midstream"
+  },
+  {
+   "symbol": "AMAT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Applied Materials"
+  },
+  {
+   "symbol": "AMCR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Amcor"
+  },
+  {
+   "symbol": "AMD",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Advanced Micro Devices"
+  },
+  {
+   "symbol": "AME",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Ametek"
+  },
+  {
+   "symbol": "AMG",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Affiliated Managers Group"
+  },
+  {
+   "symbol": "AMGN",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Amgen"
+  },
+  {
+   "symbol": "AMH",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "American Homes 4 Rent"
+  },
+  {
+   "symbol": "AMKR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Amkor Technology"
+  },
+  {
+   "symbol": "AMP",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Ameriprise Financial"
+  },
+  {
+   "symbol": "AMT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "American Tower"
+  },
+  {
+   "symbol": "AMZN",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Amazon"
+  },
+  {
+   "symbol": "AN",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "AutoNation"
+  },
+  {
+   "symbol": "ANET",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Arista Networks"
+  },
+  {
+   "symbol": "ANF",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Abercrombie & Fitch"
+  },
+  {
+   "symbol": "AON",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Aon plc"
+  },
+  {
+   "symbol": "AOS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "A. O. Smith"
+  },
+  {
+   "symbol": "APA",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "APA Corporation"
+  },
+  {
+   "symbol": "APD",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Air Products"
+  },
+  {
+   "symbol": "APG",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "APi Group"
+  },
+  {
+   "symbol": "APH",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Amphenol"
+  },
+  {
+   "symbol": "APO",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Apollo Global Management"
+  },
+  {
+   "symbol": "APP",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "AppLovin"
+  },
+  {
+   "symbol": "APPF",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "AppFolio"
+  },
+  {
+   "symbol": "APTV",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Aptiv"
+  },
+  {
+   "symbol": "AR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Antero Resources"
+  },
+  {
+   "symbol": "ARE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Alexandria Real Estate Equities"
+  },
+  {
+   "symbol": "ARES",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Ares Management"
+  },
+  {
+   "symbol": "ARMK",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Aramark"
+  },
+  {
+   "symbol": "ARW",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Arrow Electronics"
+  },
+  {
+   "symbol": "ARWR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Arrowhead Pharmaceuticals"
+  },
+  {
+   "symbol": "ASB",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Associated Bank"
+  },
+  {
+   "symbol": "ASH",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Ashland Inc.[2]"
+  },
+  {
+   "symbol": "ATI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "ATI Inc."
+  },
+  {
+   "symbol": "ATO",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Atmos Energy"
+  },
+  {
+   "symbol": "ATR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "AptarGroup"
+  },
+  {
+   "symbol": "AVAV",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "AeroVironment"
+  },
+  {
+   "symbol": "AVGO",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Broadcom"
+  },
+  {
+   "symbol": "AVNT",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Avient"
+  },
+  {
+   "symbol": "AVT",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Avnet"
+  },
+  {
+   "symbol": "AVTR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Avantor"
+  },
+  {
+   "symbol": "AVY",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Avery Dennison"
+  },
+  {
+   "symbol": "AWK",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "American Water Works"
+  },
+  {
+   "symbol": "AXON",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Axon Enterprise"
+  },
+  {
+   "symbol": "AXP",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "American Express"
+  },
+  {
+   "symbol": "AXTA",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Axalta"
+  },
+  {
+   "symbol": "AYI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Acuity Inc.[3]"
+  },
+  {
+   "symbol": "AZO",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "AutoZone"
+  },
+  {
+   "symbol": "BA",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Boeing"
+  },
+  {
+   "symbol": "BAC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Bank of America"
+  },
+  {
+   "symbol": "BAH",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Booz Allen Hamilton"
+  },
+  {
+   "symbol": "BALL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Ball Corporation"
+  },
+  {
+   "symbol": "BAX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Baxter International"
+  },
+  {
+   "symbol": "BBWI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Bath & Body Works, Inc."
+  },
+  {
+   "symbol": "BBY",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Best Buy"
+  },
+  {
+   "symbol": "BC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Brunswick"
+  },
+  {
+   "symbol": "BCO",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Brink's"
+  },
+  {
+   "symbol": "BDC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Belden Inc."
+  },
+  {
+   "symbol": "BDX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Becton Dickinson"
+  },
+  {
+   "symbol": "BE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Bloom Energy"
+  },
+  {
+   "symbol": "BEN",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Franklin Resources"
+  },
+  {
+   "symbol": "BF-B",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Brown\u2013Forman"
+  },
+  {
+   "symbol": "BG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Bunge Global"
+  },
+  {
+   "symbol": "BHF",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Brighthouse Financial"
+  },
+  {
+   "symbol": "BIIB",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Biogen"
+  },
+  {
+   "symbol": "BILL",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Bill Holdings"
+  },
+  {
+   "symbol": "BIO",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Bio-Rad Laboratories"
+  },
+  {
+   "symbol": "BJ",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "BJ's Wholesale Club"
+  },
+  {
+   "symbol": "BK",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "BKNG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Booking Holdings"
+  },
+  {
+   "symbol": "BKR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Baker Hughes"
+  },
+  {
+   "symbol": "BLK",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "BlackRock"
+  },
+  {
+   "symbol": "BMRN",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "BioMarin Pharmaceutical"
+  },
+  {
+   "symbol": "BMY",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Bristol Myers Squibb"
+  },
+  {
+   "symbol": "BNY",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "BNY Mellon"
+  },
+  {
+   "symbol": "BR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Broadridge Financial Solutions"
+  },
+  {
+   "symbol": "BRK-B",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Berkshire Hathaway"
+  },
+  {
+   "symbol": "BRKR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Bruker"
+  },
+  {
+   "symbol": "BRO",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Brown & Brown"
+  },
+  {
+   "symbol": "BROS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Dutch Bros Inc."
+  },
+  {
+   "symbol": "BRX",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Brixmor Property Group"
+  },
+  {
+   "symbol": "BSX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Boston Scientific"
+  },
+  {
+   "symbol": "BSY",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Bentley Systems"
+  },
+  {
+   "symbol": "BTSG",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "BrightSpring Health Services"
+  },
+  {
+   "symbol": "BURL",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Burlington Stores"
+  },
+  {
+   "symbol": "BWA",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "BorgWarner"
+  },
+  {
+   "symbol": "BWXT",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "BWX Technologies"
+  },
+  {
+   "symbol": "BX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Blackstone Inc."
+  },
+  {
+   "symbol": "BXP",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "BXP, Inc."
+  },
+  {
+   "symbol": "BYD",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Boyd Gaming"
+  },
+  {
+   "symbol": "C",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Citigroup"
+  },
+  {
+   "symbol": "CACI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "CACI International"
+  },
+  {
+   "symbol": "CAH",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Cardinal Health"
+  },
+  {
+   "symbol": "CAR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Avis Budget Group"
+  },
+  {
+   "symbol": "CARR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Carrier Global"
+  },
+  {
+   "symbol": "CART",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Maplebear Inc."
+  },
+  {
+   "symbol": "CASY",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Casey's"
+  },
+  {
+   "symbol": "CAT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Caterpillar Inc."
+  },
+  {
+   "symbol": "CAVA",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Cava Group"
+  },
+  {
+   "symbol": "CB",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Chubb Limited"
+  },
+  {
+   "symbol": "CBOE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Cboe Global Markets"
+  },
+  {
+   "symbol": "CBRE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "CBRE Group"
+  },
+  {
+   "symbol": "CBSH",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Commerce Bancshares"
+  },
+  {
+   "symbol": "CBT",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Cabot Corp"
+  },
+  {
+   "symbol": "CCI",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Crown Castle"
+  },
+  {
+   "symbol": "CCK",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Crown Holdings"
+  },
+  {
+   "symbol": "CCL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Carnival Corporation"
+  },
+  {
+   "symbol": "CDE",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Coeur Mining"
+  },
+  {
+   "symbol": "CDNS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Cadence Design Systems"
+  },
+  {
+   "symbol": "CDP",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "COPT Defense Properties"
+  },
+  {
+   "symbol": "CDW",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "CDW Corporation"
+  },
+  {
+   "symbol": "CEG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Constellation Energy"
+  },
+  {
+   "symbol": "CELH",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Celsius Holdings"
+  },
+  {
+   "symbol": "CF",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "CF Industries"
+  },
+  {
+   "symbol": "CFG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Citizens Financial Group"
+  },
+  {
+   "symbol": "CFR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Frost Bank"
+  },
+  {
+   "symbol": "CG",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Carlyle Group (The)"
+  },
+  {
+   "symbol": "CGNX",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Cognex"
+  },
+  {
+   "symbol": "CHD",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Church & Dwight"
+  },
+  {
+   "symbol": "CHDN",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Churchill Downs Inc."
+  },
+  {
+   "symbol": "CHE",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Chemed Corp."
+  },
+  {
+   "symbol": "CHH",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Choice Hotels"
+  },
+  {
+   "symbol": "CHRD",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Chord Energy"
+  },
+  {
+   "symbol": "CHRW",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "C.H. Robinson"
+  },
+  {
+   "symbol": "CHTR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Charter Communications"
+  },
+  {
+   "symbol": "CHWY",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Chewy"
+  },
+  {
+   "symbol": "CHYM",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Chime Financial"
+  },
+  {
+   "symbol": "CI",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Cigna"
+  },
+  {
+   "symbol": "CIEN",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Ciena"
+  },
+  {
+   "symbol": "CINF",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Cincinnati Financial"
+  },
+  {
+   "symbol": "CL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Colgate-Palmolive"
+  },
+  {
+   "symbol": "CLF",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Cleveland-Cliffs"
+  },
+  {
+   "symbol": "CLH",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Clean Harbors"
+  },
+  {
+   "symbol": "CLX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Clorox"
+  },
+  {
+   "symbol": "CMC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Commercial Metals"
+  },
+  {
+   "symbol": "CMCSA",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Comcast"
+  },
+  {
+   "symbol": "CME",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "CME Group"
+  },
+  {
+   "symbol": "CMG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Chipotle Mexican Grill"
+  },
+  {
+   "symbol": "CMI",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Cummins"
+  },
+  {
+   "symbol": "CMS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "CMS Energy"
+  },
+  {
+   "symbol": "CNC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Centene Corporation"
+  },
+  {
+   "symbol": "CNH",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "CNH Industrial"
+  },
+  {
+   "symbol": "CNM",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Core & Main"
+  },
+  {
+   "symbol": "CNO",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "CNO Financial Group"
+  },
+  {
+   "symbol": "CNP",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "CenterPoint Energy"
+  },
+  {
+   "symbol": "CNX",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "CNX Resources"
+  },
+  {
+   "symbol": "COF",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Capital One"
+  },
+  {
+   "symbol": "COHR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Coherent Corp."
+  },
+  {
+   "symbol": "COIN",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Coinbase"
+  },
+  {
+   "symbol": "COKE",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Coca-Cola Consolidated"
+  },
+  {
+   "symbol": "COLB",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Columbia Banking System"
+  },
+  {
+   "symbol": "COLM",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Columbia Sportswear"
+  },
+  {
+   "symbol": "COO",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Cooper Companies (The)"
+  },
+  {
+   "symbol": "COP",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "ConocoPhillips"
+  },
+  {
+   "symbol": "COR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Cencora"
+  },
+  {
+   "symbol": "CORT",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Corcept Therapeutics"
+  },
+  {
+   "symbol": "COST",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Costco"
+  },
+  {
+   "symbol": "CPAY",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Corpay"
+  },
+  {
+   "symbol": "CPB",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "CPRT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Copart"
+  },
+  {
+   "symbol": "CPT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Camden Property Trust"
+  },
+  {
+   "symbol": "CR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Crane"
+  },
+  {
+   "symbol": "CRBG",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Corebridge Financial"
+  },
+  {
+   "symbol": "CRH",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "CRH plc"
+  },
+  {
+   "symbol": "CRL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Charles River Laboratories"
+  },
+  {
+   "symbol": "CRM",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Salesforce"
+  },
+  {
+   "symbol": "CROX",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Crocs"
+  },
+  {
+   "symbol": "CRS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Carpenter Technology"
+  },
+  {
+   "symbol": "CRUS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Cirrus Logic"
+  },
+  {
+   "symbol": "CRWD",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "CrowdStrike"
+  },
+  {
+   "symbol": "CSCO",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Cisco"
+  },
+  {
+   "symbol": "CSGP",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "CoStar Group"
+  },
+  {
+   "symbol": "CSL",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Carlisle Companies"
+  },
+  {
+   "symbol": "CSX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "CSX Corporation"
+  },
+  {
+   "symbol": "CTAS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Cintas"
+  },
+  {
+   "symbol": "CTRE",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "CareTrust REIT"
+  },
+  {
+   "symbol": "CTSH",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Cognizant"
+  },
+  {
+   "symbol": "CTVA",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Corteva"
+  },
+  {
+   "symbol": "CUBE",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "CubeSmart"
+  },
+  {
+   "symbol": "CUZ",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Cousins Properties"
+  },
+  {
+   "symbol": "CVLT",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "CommVault Systems"
+  },
+  {
+   "symbol": "CVNA",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Carvana"
+  },
+  {
+   "symbol": "CVS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "CVS Health"
+  },
+  {
+   "symbol": "CVX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Chevron Corporation"
+  },
+  {
+   "symbol": "CW",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Curtiss-Wright"
+  },
+  {
+   "symbol": "CXT",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Crane NXT"
+  },
+  {
+   "symbol": "CYTK",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Cytokinetics"
+  },
+  {
+   "symbol": "CZR",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "D",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Dominion Energy"
+  },
+  {
+   "symbol": "DAL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Delta Air Lines"
+  },
+  {
+   "symbol": "DAR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Darling Ingredients"
+  },
+  {
+   "symbol": "DASH",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "DoorDash"
+  },
+  {
+   "symbol": "DBX",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Dropbox"
+  },
+  {
+   "symbol": "DCI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Donaldson Company"
+  },
+  {
+   "symbol": "DD",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "DuPont"
+  },
+  {
+   "symbol": "DDOG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Datadog"
+  },
+  {
+   "symbol": "DE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Deere & Company"
+  },
+  {
+   "symbol": "DECK",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Deckers Brands"
+  },
+  {
+   "symbol": "DELL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Dell Technologies"
+  },
+  {
+   "symbol": "DG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Dollar General"
+  },
+  {
+   "symbol": "DGX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Quest Diagnostics"
+  },
+  {
+   "symbol": "DHI",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "D. R. Horton"
+  },
+  {
+   "symbol": "DHR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Danaher Corporation"
+  },
+  {
+   "symbol": "DINO",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "HF Sinclair"
+  },
+  {
+   "symbol": "DIS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Walt Disney Company (The)"
+  },
+  {
+   "symbol": "DKS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Dick's Sporting Goods"
+  },
+  {
+   "symbol": "DLB",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Dolby"
+  },
+  {
+   "symbol": "DLR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Digital Realty"
+  },
+  {
+   "symbol": "DLTR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Dollar Tree"
+  },
+  {
+   "symbol": "DOC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Healthpeak Properties"
+  },
+  {
+   "symbol": "DOCN",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "DigitalOcean"
+  },
+  {
+   "symbol": "DOCS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Doximity"
+  },
+  {
+   "symbol": "DOCU",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Docusign"
+  },
+  {
+   "symbol": "DOV",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Dover Corporation"
+  },
+  {
+   "symbol": "DOW",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Dow Inc."
+  },
+  {
+   "symbol": "DPZ",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Domino's"
+  },
+  {
+   "symbol": "DRI",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Darden Restaurants"
+  },
+  {
+   "symbol": "DT",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Dynatrace"
+  },
+  {
+   "symbol": "DTE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "DTE Energy"
+  },
+  {
+   "symbol": "DTM",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "DT Midstream"
+  },
+  {
+   "symbol": "DUK",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Duke Energy"
+  },
+  {
+   "symbol": "DUOL",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Duolingo"
+  },
+  {
+   "symbol": "DVA",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "DaVita"
+  },
+  {
+   "symbol": "DVN",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Devon Energy"
+  },
+  {
+   "symbol": "DXCM",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Dexcom"
+  },
+  {
+   "symbol": "DY",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Dycom Industries"
+  },
+  {
+   "symbol": "EAT",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Brinker International"
+  },
+  {
+   "symbol": "EBAY",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "eBay Inc."
+  },
+  {
+   "symbol": "ECHO",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "EchoStar"
+  },
+  {
+   "symbol": "ECL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Ecolab"
+  },
+  {
+   "symbol": "ED",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Consolidated Edison"
+  },
+  {
+   "symbol": "EEFT",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Euronet Worldwide"
+  },
+  {
+   "symbol": "EFX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Equifax"
+  },
+  {
+   "symbol": "EG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Everest Group"
+  },
+  {
+   "symbol": "EGP",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "EastGroup Properties"
+  },
+  {
+   "symbol": "EHC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Encompass Health"
+  },
+  {
+   "symbol": "EIX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Edison International"
+  },
+  {
+   "symbol": "EL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Est\u00e9e Lauder Companies (The)"
+  },
+  {
+   "symbol": "ELAN",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Elanco"
+  },
+  {
+   "symbol": "ELF",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "e.l.f. Beauty"
+  },
+  {
+   "symbol": "ELS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Equity Lifestyle Properties"
+  },
+  {
+   "symbol": "ELV",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Elevance Health"
+  },
+  {
+   "symbol": "EME",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Emcor"
+  },
+  {
+   "symbol": "EMR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Emerson Electric"
+  },
+  {
+   "symbol": "ENPH",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "ENS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "EnerSys"
+  },
+  {
+   "symbol": "ENSG",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Ensign Group"
+  },
+  {
+   "symbol": "ENTG",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Entegris"
+  },
+  {
+   "symbol": "EOG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "EOG Resources"
+  },
+  {
+   "symbol": "EPR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "EPR Properties"
+  },
+  {
+   "symbol": "EQH",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Equitable Holdings"
+  },
+  {
+   "symbol": "EQIX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Equinix"
+  },
+  {
+   "symbol": "EQT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "EQT Corporation"
+  },
+  {
+   "symbol": "ERIE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Erie Indemnity"
+  },
+  {
+   "symbol": "ES",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Eversource Energy"
+  },
+  {
+   "symbol": "ESAB",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "ESAB"
+  },
+  {
+   "symbol": "ESNT",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Essent Group Ltd."
+  },
+  {
+   "symbol": "ESS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Essex Property Trust"
+  },
+  {
+   "symbol": "ETN",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Eaton Corporation"
+  },
+  {
+   "symbol": "ETR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Entergy"
+  },
+  {
+   "symbol": "EVR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Evercore"
+  },
+  {
+   "symbol": "EVRG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Evergy"
+  },
+  {
+   "symbol": "EW",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Edwards Lifesciences"
+  },
+  {
+   "symbol": "EWBC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "East West Bancorp"
+  },
+  {
+   "symbol": "EXC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Exelon"
+  },
+  {
+   "symbol": "EXE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Expand Energy"
+  },
+  {
+   "symbol": "EXEL",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Exelixis"
+  },
+  {
+   "symbol": "EXLS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "EXL Service"
+  },
+  {
+   "symbol": "EXP",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Eagle Materials"
+  },
+  {
+   "symbol": "EXPD",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Expeditors International"
+  },
+  {
+   "symbol": "EXPE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Expedia Group"
+  },
+  {
+   "symbol": "EXPO",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Exponent, Inc."
+  },
+  {
+   "symbol": "EXR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Extra Space Storage"
+  },
+  {
+   "symbol": "F",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Ford Motor Company"
+  },
+  {
+   "symbol": "FAF",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "First American Financial Corporation"
+  },
+  {
+   "symbol": "FANG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Diamondback Energy"
+  },
+  {
+   "symbol": "FAST",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Fastenal"
+  },
+  {
+   "symbol": "FBIN",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Fortune Brands Innovations"
+  },
+  {
+   "symbol": "FCFS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "FirstCash"
+  },
+  {
+   "symbol": "FCN",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "FTI Consulting"
+  },
+  {
+   "symbol": "FCX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Freeport-McMoRan"
+  },
+  {
+   "symbol": "FDS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "FactSet"
+  },
+  {
+   "symbol": "FDX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "FedEx"
+  },
+  {
+   "symbol": "FDXF",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "FedEx Freight"
+  },
+  {
+   "symbol": "FE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "FirstEnergy"
+  },
+  {
+   "symbol": "FERG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Ferguson Enterprises"
+  },
+  {
+   "symbol": "FFIN",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "First Financial Bankshares"
+  },
+  {
+   "symbol": "FFIV",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "F5, Inc."
+  },
+  {
+   "symbol": "FHI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Federated Hermes"
+  },
+  {
+   "symbol": "FHN",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "First Horizon"
+  },
+  {
+   "symbol": "FICO",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Fair Isaac"
+  },
+  {
+   "symbol": "FIS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Fidelity National Information Services"
+  },
+  {
+   "symbol": "FISV",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Fiserv"
+  },
+  {
+   "symbol": "FITB",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Fifth Third Bancorp"
+  },
+  {
+   "symbol": "FIVE",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Five Below"
+  },
+  {
+   "symbol": "FIX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Comfort Systems USA"
+  },
+  {
+   "symbol": "FLEX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Flex Ltd."
+  },
+  {
+   "symbol": "FLG",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Flagstar Bank"
+  },
+  {
+   "symbol": "FLR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Fluor"
+  },
+  {
+   "symbol": "FLS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Flowserve"
+  },
+  {
+   "symbol": "FN",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Fabrinet"
+  },
+  {
+   "symbol": "FNB",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "FNB Corporation"
+  },
+  {
+   "symbol": "FND",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Floor & Decor"
+  },
+  {
+   "symbol": "FNF",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Fidelity National Financial"
+  },
+  {
+   "symbol": "FORM",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "FormFactor"
+  },
+  {
+   "symbol": "FOUR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Shift4"
+  },
+  {
+   "symbol": "FOX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Fox Corporation (Class B)"
+  },
+  {
+   "symbol": "FOXA",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Fox Corporation (Class A)"
+  },
+  {
+   "symbol": "FR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "First Industrial Realty Trust"
+  },
+  {
+   "symbol": "FRT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Federal Realty Investment Trust"
+  },
+  {
+   "symbol": "FSLR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "First Solar"
+  },
+  {
+   "symbol": "FTI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "TechnipFMC"
+  },
+  {
+   "symbol": "FTNT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Fortinet"
+  },
+  {
+   "symbol": "FTV",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Fortive"
+  },
+  {
+   "symbol": "G",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Genpact"
+  },
+  {
+   "symbol": "GAP",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Gap Inc."
+  },
+  {
+   "symbol": "GATX",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "GATX"
+  },
+  {
+   "symbol": "GBCI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Glacier Bancorp"
+  },
+  {
+   "symbol": "GD",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "General Dynamics"
+  },
+  {
+   "symbol": "GDDY",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "GoDaddy"
+  },
+  {
+   "symbol": "GE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "GE Aerospace"
+  },
+  {
+   "symbol": "GEF",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Greif, Inc."
+  },
+  {
+   "symbol": "GEHC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "GE HealthCare"
+  },
+  {
+   "symbol": "GEN",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Gen Digital"
+  },
+  {
+   "symbol": "GEV",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "GE Vernova"
+  },
+  {
+   "symbol": "GGG",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Graco Inc."
+  },
+  {
+   "symbol": "GHC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Graham Holdings"
+  },
+  {
+   "symbol": "GILD",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Gilead Sciences"
+  },
+  {
+   "symbol": "GIS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "General Mills"
+  },
+  {
+   "symbol": "GKOS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Glaukos"
+  },
+  {
+   "symbol": "GL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Globe Life"
+  },
+  {
+   "symbol": "GLPI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Gaming and Leisure Properties"
+  },
+  {
+   "symbol": "GLW",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Corning Inc."
+  },
+  {
+   "symbol": "GM",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "General Motors"
+  },
+  {
+   "symbol": "GME",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "GameStop"
+  },
+  {
+   "symbol": "GMED",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Globus Medical"
+  },
+  {
+   "symbol": "GNRC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Generac"
+  },
+  {
+   "symbol": "GNTX",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Gentex"
+  },
+  {
+   "symbol": "GOOG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Alphabet Inc. (Class C)"
+  },
+  {
+   "symbol": "GOOGL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Alphabet Inc. (Class A)"
+  },
+  {
+   "symbol": "GPC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Genuine Parts Company"
+  },
+  {
+   "symbol": "GPK",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Graphic Packaging"
+  },
+  {
+   "symbol": "GPN",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Global Payments"
+  },
+  {
+   "symbol": "GRMN",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Garmin"
+  },
+  {
+   "symbol": "GS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Goldman Sachs"
+  },
+  {
+   "symbol": "GWRE",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Guidewire Software"
+  },
+  {
+   "symbol": "GWW",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "W. W. Grainger"
+  },
+  {
+   "symbol": "GXO",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "GXO Logistics"
+  },
+  {
+   "symbol": "H",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Hyatt"
+  },
+  {
+   "symbol": "HAE",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Haemonetics"
+  },
+  {
+   "symbol": "HAL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Halliburton"
+  },
+  {
+   "symbol": "HALO",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Halozyme"
+  },
+  {
+   "symbol": "HAS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Hasbro"
+  },
+  {
+   "symbol": "HBAN",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Huntington Bancshares"
+  },
+  {
+   "symbol": "HCA",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "HCA Healthcare"
+  },
+  {
+   "symbol": "HD",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Home Depot (The)"
+  },
+  {
+   "symbol": "HGV",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Hilton Grand Vacations"
+  },
+  {
+   "symbol": "HIG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Hartford (The)"
+  },
+  {
+   "symbol": "HII",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Huntington Ingalls Industries"
+  },
+  {
+   "symbol": "HIMS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Hims & Hers Health"
+  },
+  {
+   "symbol": "HL",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Hecla Mining"
+  },
+  {
+   "symbol": "HLI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Houlihan Lokey"
+  },
+  {
+   "symbol": "HLNE",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Hamilton Lane"
+  },
+  {
+   "symbol": "HLT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Hilton Worldwide"
+  },
+  {
+   "symbol": "HOG",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Harley-Davidson"
+  },
+  {
+   "symbol": "HOMB",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Home BancShares"
+  },
+  {
+   "symbol": "HON",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Honeywell Technologies"
+  },
+  {
+   "symbol": "HONA",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Honeywell Aerospace"
+  },
+  {
+   "symbol": "HOOD",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Robinhood Markets"
+  },
+  {
+   "symbol": "HPE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Hewlett Packard Enterprise"
+  },
+  {
+   "symbol": "HPQ",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "HP Inc."
+  },
+  {
+   "symbol": "HQY",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "HealthEquity"
+  },
+  {
+   "symbol": "HR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Healthcare Realty Trust"
+  },
+  {
+   "symbol": "HRB",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "H&R Block"
+  },
+  {
+   "symbol": "HRL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Hormel Foods"
+  },
+  {
+   "symbol": "HSIC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Henry Schein"
+  },
+  {
+   "symbol": "HST",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Host Hotels & Resorts"
+  },
+  {
+   "symbol": "HSY",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Hershey Company (The)"
+  },
+  {
+   "symbol": "HUBB",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Hubbell Incorporated"
+  },
+  {
+   "symbol": "HUBS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "HubSpot"
+  },
+  {
+   "symbol": "HUM",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Humana"
+  },
+  {
+   "symbol": "HWC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Hancock Whitney"
+  },
+  {
+   "symbol": "HWM",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Howmet Aerospace"
+  },
+  {
+   "symbol": "HXL",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Hexcel"
+  },
+  {
+   "symbol": "HZN",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Bright Horizon Energy Corporation"
+  },
+  {
+   "symbol": "IBKR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Interactive Brokers"
+  },
+  {
+   "symbol": "IBM",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "IBM"
+  },
+  {
+   "symbol": "IBOC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Intl Bancshares Corp"
+  },
+  {
+   "symbol": "ICE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Intercontinental Exchange"
+  },
+  {
+   "symbol": "IDA",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Idacorp"
+  },
+  {
+   "symbol": "IDCC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "InterDigital"
+  },
+  {
+   "symbol": "IDXX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Idexx Laboratories"
+  },
+  {
+   "symbol": "IESC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "IES Holdings"
+  },
+  {
+   "symbol": "IEX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "IDEX Corporation"
+  },
+  {
+   "symbol": "IFF",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "International Flavors & Fragrances"
+  },
+  {
+   "symbol": "ILMN",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Illumina, Inc."
+  },
+  {
+   "symbol": "INCY",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Incyte"
+  },
+  {
+   "symbol": "INGR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Ingredion"
+  },
+  {
+   "symbol": "INTC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Intel"
+  },
+  {
+   "symbol": "INTU",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Intuit"
+  },
+  {
+   "symbol": "INVH",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Invitation Homes"
+  },
+  {
+   "symbol": "IP",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "International Paper"
+  },
+  {
+   "symbol": "IPGP",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "IPG Photonics"
+  },
+  {
+   "symbol": "IQV",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "IQVIA"
+  },
+  {
+   "symbol": "IR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Ingersoll Rand"
+  },
+  {
+   "symbol": "IRM",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Iron Mountain"
+  },
+  {
+   "symbol": "IRT",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Independence Realty Trust"
+  },
+  {
+   "symbol": "ISRG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Intuitive Surgical"
+  },
+  {
+   "symbol": "IT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Gartner"
+  },
+  {
+   "symbol": "ITT",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "ITT Inc."
+  },
+  {
+   "symbol": "ITW",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Illinois Tool Works"
+  },
+  {
+   "symbol": "IVZ",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Invesco"
+  },
+  {
+   "symbol": "J",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Jacobs Solutions"
+  },
+  {
+   "symbol": "JAZZ",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Jazz Pharmaceuticals"
+  },
+  {
+   "symbol": "JBHT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "J.B. Hunt"
+  },
+  {
+   "symbol": "JBL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Jabil"
+  },
+  {
+   "symbol": "JCI",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Johnson Controls"
+  },
+  {
+   "symbol": "JEF",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Jefferies"
+  },
+  {
+   "symbol": "JHX",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "James Hardie Industries"
+  },
+  {
+   "symbol": "JKHY",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Jack Henry & Associates"
+  },
+  {
+   "symbol": "JLL",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Jones Lang LaSalle"
+  },
+  {
+   "symbol": "JNJ",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Johnson & Johnson"
+  },
+  {
+   "symbol": "JPM",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "JPMorgan Chase"
+  },
+  {
+   "symbol": "KBH",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "KB Home"
+  },
+  {
+   "symbol": "KBR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "KBR, Inc."
+  },
+  {
+   "symbol": "KD",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Kyndryl"
+  },
+  {
+   "symbol": "KDP",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Keurig Dr Pepper"
+  },
+  {
+   "symbol": "KEX",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Kirby Corporation"
+  },
+  {
+   "symbol": "KEY",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "KeyCorp"
+  },
+  {
+   "symbol": "KEYS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Keysight Technologies"
+  },
+  {
+   "symbol": "KHC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Kraft Heinz"
+  },
+  {
+   "symbol": "KIM",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Kimco Realty"
+  },
+  {
+   "symbol": "KKR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "KKR & Co."
+  },
+  {
+   "symbol": "KLAC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "KLA Corporation"
+  },
+  {
+   "symbol": "KMB",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Kimberly-Clark"
+  },
+  {
+   "symbol": "KMI",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Kinder Morgan"
+  },
+  {
+   "symbol": "KNF",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Knife River Corporation"
+  },
+  {
+   "symbol": "KNSL",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Kinsale Capital Group"
+  },
+  {
+   "symbol": "KNX",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Knight-Swift"
+  },
+  {
+   "symbol": "KO",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Coca-Cola Company (The)"
+  },
+  {
+   "symbol": "KR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Kroger"
+  },
+  {
+   "symbol": "KRC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Kilroy Realty Corp"
+  },
+  {
+   "symbol": "KRG",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Kite Realty Group Trust"
+  },
+  {
+   "symbol": "KRYS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Krystal Biotech"
+  },
+  {
+   "symbol": "KTOS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Kratos Defense & Security Solutions"
+  },
+  {
+   "symbol": "L",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Loews Corporation"
+  },
+  {
+   "symbol": "LAD",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Lithia Motors"
+  },
+  {
+   "symbol": "LAMR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Lamar Advertising Company"
+  },
+  {
+   "symbol": "LDOS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Leidos"
+  },
+  {
+   "symbol": "LEA",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Lear"
+  },
+  {
+   "symbol": "LECO",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Lincoln Electric"
+  },
+  {
+   "symbol": "LEN",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Lennar"
+  },
+  {
+   "symbol": "LFUS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Littelfuse"
+  },
+  {
+   "symbol": "LH",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Labcorp"
+  },
+  {
+   "symbol": "LHX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "L3Harris"
+  },
+  {
+   "symbol": "LII",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Lennox International"
+  },
+  {
+   "symbol": "LIN",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Linde plc"
+  },
+  {
+   "symbol": "LITE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Lumentum"
+  },
+  {
+   "symbol": "LIVN",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "LivaNova"
+  },
+  {
+   "symbol": "LLY",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Lilly (Eli)"
+  },
+  {
+   "symbol": "LMT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Lockheed Martin"
+  },
+  {
+   "symbol": "LNT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Alliant Energy"
+  },
+  {
+   "symbol": "LNTH",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Lantheus Holdings"
+  },
+  {
+   "symbol": "LOPE",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Grand Canyon Education"
+  },
+  {
+   "symbol": "LOW",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Lowe's"
+  },
+  {
+   "symbol": "LPX",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Louisiana-Pacific"
+  },
+  {
+   "symbol": "LRCX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Lam Research"
+  },
+  {
+   "symbol": "LSCC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Lattice Semiconductor"
+  },
+  {
+   "symbol": "LSTR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Landstar System"
+  },
+  {
+   "symbol": "LULU",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Lululemon Athletica"
+  },
+  {
+   "symbol": "LUV",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Southwest Airlines"
+  },
+  {
+   "symbol": "LVS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Las Vegas Sands"
+  },
+  {
+   "symbol": "LYB",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "LyondellBasell"
+  },
+  {
+   "symbol": "LYV",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Live Nation Entertainment"
+  },
+  {
+   "symbol": "M",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Macy's"
+  },
+  {
+   "symbol": "MA",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Mastercard"
+  },
+  {
+   "symbol": "MAA",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Mid-America Apartment Communities"
+  },
+  {
+   "symbol": "MANH",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Manhattan Associates"
+  },
+  {
+   "symbol": "MAR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Marriott International"
+  },
+  {
+   "symbol": "MAS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Masco"
+  },
+  {
+   "symbol": "MAT",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Mattel"
+  },
+  {
+   "symbol": "MCD",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "McDonald's"
+  },
+  {
+   "symbol": "MCHP",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Microchip Technology"
+  },
+  {
+   "symbol": "MCK",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "McKesson"
+  },
+  {
+   "symbol": "MCO",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Moody's Corporation"
+  },
+  {
+   "symbol": "MDLZ",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Mondelez International"
+  },
+  {
+   "symbol": "MDT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Medtronic"
+  },
+  {
+   "symbol": "MEDP",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Medpace"
+  },
+  {
+   "symbol": "MET",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "MetLife"
+  },
+  {
+   "symbol": "META",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Meta Platforms"
+  },
+  {
+   "symbol": "MGM",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "MGM Resorts"
+  },
+  {
+   "symbol": "MHK",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "MIDD",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Middleby"
+  },
+  {
+   "symbol": "MKC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "McCormick & Company"
+  },
+  {
+   "symbol": "MKSI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "MKS Inc.[18]"
+  },
+  {
+   "symbol": "MLI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Mueller Industries"
+  },
+  {
+   "symbol": "MLM",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Martin Marietta Materials"
+  },
+  {
+   "symbol": "MMC",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "MMM",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "3M"
+  },
+  {
+   "symbol": "MMS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Maximus Inc."
+  },
+  {
+   "symbol": "MNST",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Monster Beverage"
+  },
+  {
+   "symbol": "MO",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Altria"
+  },
+  {
+   "symbol": "MOG-A",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Moog Inc."
+  },
+  {
+   "symbol": "MOH",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Molina Healthcare"
+  },
+  {
+   "symbol": "MORN",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Morningstar, Inc."
+  },
+  {
+   "symbol": "MOS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Mosaic Company (The)"
+  },
+  {
+   "symbol": "MP",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "MP Materials"
+  },
+  {
+   "symbol": "MPC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Marathon Petroleum"
+  },
+  {
+   "symbol": "MPWR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Monolithic Power Systems"
+  },
+  {
+   "symbol": "MRK",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Merck & Co."
+  },
+  {
+   "symbol": "MRNA",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Moderna"
+  },
+  {
+   "symbol": "MRSH",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Marsh McLennan"
+  },
+  {
+   "symbol": "MRVL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Marvell Technology"
+  },
+  {
+   "symbol": "MS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Morgan Stanley"
+  },
+  {
+   "symbol": "MSA",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "MSA Safety"
+  },
+  {
+   "symbol": "MSCI",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "MSCI"
+  },
+  {
+   "symbol": "MSFT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Microsoft"
+  },
+  {
+   "symbol": "MSI",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Motorola Solutions"
+  },
+  {
+   "symbol": "MSM",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "MSC Industrial Direct"
+  },
+  {
+   "symbol": "MTB",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "M&T Bank"
+  },
+  {
+   "symbol": "MTD",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Mettler Toledo"
+  },
+  {
+   "symbol": "MTDR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Matador Resources"
+  },
+  {
+   "symbol": "MTG",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "MGIC Investment Corporation"
+  },
+  {
+   "symbol": "MTN",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Vail Resorts"
+  },
+  {
+   "symbol": "MTSI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "MACOM Technology Solutions"
+  },
+  {
+   "symbol": "MTZ",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "MasTec"
+  },
+  {
+   "symbol": "MU",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Micron Technology"
+  },
+  {
+   "symbol": "MUR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Murphy Oil"
+  },
+  {
+   "symbol": "MUSA",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Murphy USA"
+  },
+  {
+   "symbol": "MZTI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "The Marzetti Company"
+  },
+  {
+   "symbol": "NBIX",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Neurocrine Biosciences"
+  },
+  {
+   "symbol": "NCLH",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Norwegian Cruise Line Holdings"
+  },
+  {
+   "symbol": "NDAQ",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Nasdaq, Inc."
+  },
+  {
+   "symbol": "NDSN",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Nordson Corporation"
+  },
+  {
+   "symbol": "NEE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "NextEra Energy"
+  },
+  {
+   "symbol": "NEM",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Newmont"
+  },
+  {
+   "symbol": "NEU",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "NewMarket Corporation"
+  },
+  {
+   "symbol": "NFG",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "National Fuel Gas"
+  },
+  {
+   "symbol": "NFLX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Netflix"
+  },
+  {
+   "symbol": "NI",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "NiSource"
+  },
+  {
+   "symbol": "NJR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "New Jersey Resources"
+  },
+  {
+   "symbol": "NKE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Nike, Inc."
+  },
+  {
+   "symbol": "NLY",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Annaly Capital Management"
+  },
+  {
+   "symbol": "NNN",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "NNN Reit"
+  },
+  {
+   "symbol": "NOC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Northrop Grumman"
+  },
+  {
+   "symbol": "NOV",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "NOV Inc."
+  },
+  {
+   "symbol": "NOVT",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Novanta"
+  },
+  {
+   "symbol": "NOW",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "ServiceNow"
+  },
+  {
+   "symbol": "NRG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "NRG Energy"
+  },
+  {
+   "symbol": "NSC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Norfolk Southern"
+  },
+  {
+   "symbol": "NTAP",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "NetApp"
+  },
+  {
+   "symbol": "NTNX",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Nutanix"
+  },
+  {
+   "symbol": "NTRS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Northern Trust"
+  },
+  {
+   "symbol": "NUE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Nucor"
+  },
+  {
+   "symbol": "NVDA",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Nvidia"
+  },
+  {
+   "symbol": "NVR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "NVR, Inc."
+  },
+  {
+   "symbol": "NVST",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Envista Holdings"
+  },
+  {
+   "symbol": "NVT",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "nVent Electric plc"
+  },
+  {
+   "symbol": "NWS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "News Corp (Class B)"
+  },
+  {
+   "symbol": "NWSA",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "News Corp (Class A)"
+  },
+  {
+   "symbol": "NXPI",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "NXP Semiconductors"
+  },
+  {
+   "symbol": "NXST",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Nexstar Media Group"
+  },
+  {
+   "symbol": "NXT",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Nextpower"
+  },
+  {
+   "symbol": "NYT",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "New York Times Company"
+  },
+  {
+   "symbol": "O",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Realty Income"
+  },
+  {
+   "symbol": "OC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Owens Corning"
+  },
+  {
+   "symbol": "ODFL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Old Dominion"
+  },
+  {
+   "symbol": "OGE",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "OGE Energy"
+  },
+  {
+   "symbol": "OGS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "One Gas"
+  },
+  {
+   "symbol": "OHI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Omega Healthcare Investors"
+  },
+  {
+   "symbol": "OKE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Oneok"
+  },
+  {
+   "symbol": "OKTA",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Okta, Inc."
+  },
+  {
+   "symbol": "OLED",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Universal Display"
+  },
+  {
+   "symbol": "OLLI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Ollie's Bargain Outlet"
+  },
+  {
+   "symbol": "OMC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Omnicom Group"
+  },
+  {
+   "symbol": "ON",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "ON Semiconductor"
+  },
+  {
+   "symbol": "ONB",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Old National Bank"
+  },
+  {
+   "symbol": "ONTO",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Onto Innovation"
+  },
+  {
+   "symbol": "OPCH",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Option Care Health"
+  },
+  {
+   "symbol": "ORA",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Ormat Technologies"
+  },
+  {
+   "symbol": "ORCL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Oracle Corporation"
+  },
+  {
+   "symbol": "ORI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Old Republic International"
+  },
+  {
+   "symbol": "ORLY",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "O'Reilly Automotive"
+  },
+  {
+   "symbol": "OSK",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Oshkosh"
+  },
+  {
+   "symbol": "OTIS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Otis Worldwide"
+  },
+  {
+   "symbol": "OVV",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Ovintiv"
+  },
+  {
+   "symbol": "OXY",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Occidental Petroleum"
+  },
+  {
+   "symbol": "OZK",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Bank OZK"
+  },
+  {
+   "symbol": "P",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Everpure"
+  },
+  {
+   "symbol": "PAG",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Penske Automotive Group"
+  },
+  {
+   "symbol": "PANW",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Palo Alto Networks"
+  },
+  {
+   "symbol": "PATH",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "UiPath"
+  },
+  {
+   "symbol": "PAYC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Paycom Software, Inc."
+  },
+  {
+   "symbol": "PAYX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Paychex"
+  },
+  {
+   "symbol": "PB",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Prosperity Bancshares"
+  },
+  {
+   "symbol": "PBF",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "PBF Energy"
+  },
+  {
+   "symbol": "PCAR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Paccar"
+  },
+  {
+   "symbol": "PCG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "PG&E Corporation"
+  },
+  {
+   "symbol": "PCTY",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Paylocity"
+  },
+  {
+   "symbol": "PEG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Public Service Enterprise Group"
+  },
+  {
+   "symbol": "PEGA",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Pegasystems"
+  },
+  {
+   "symbol": "PEN",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Penumbra, Inc."
+  },
+  {
+   "symbol": "PEP",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "PepsiCo"
+  },
+  {
+   "symbol": "PFE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Pfizer"
+  },
+  {
+   "symbol": "PFG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Principal Financial Group"
+  },
+  {
+   "symbol": "PFGC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Performance Food Group"
+  },
+  {
+   "symbol": "PG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Procter & Gamble"
+  },
+  {
+   "symbol": "PGR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Progressive Corporation"
+  },
+  {
+   "symbol": "PH",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Parker Hannifin"
+  },
+  {
+   "symbol": "PHM",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "PulteGroup"
+  },
+  {
+   "symbol": "PII",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Polaris"
+  },
+  {
+   "symbol": "PINS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Pinterest"
+  },
+  {
+   "symbol": "PK",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Park Hotels & Resorts"
+  },
+  {
+   "symbol": "PKG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Packaging Corporation of America"
+  },
+  {
+   "symbol": "PLD",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Prologis"
+  },
+  {
+   "symbol": "PLNT",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Planet Fitness"
+  },
+  {
+   "symbol": "PLTR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Palantir Technologies"
+  },
+  {
+   "symbol": "PM",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Philip Morris International"
+  },
+  {
+   "symbol": "PNC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "PNC Financial Services"
+  },
+  {
+   "symbol": "PNFP",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Pinnacle Financial Partners"
+  },
+  {
+   "symbol": "PNR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Pentair"
+  },
+  {
+   "symbol": "PNW",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Pinnacle West Capital"
+  },
+  {
+   "symbol": "PODD",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Insulet Corporation"
+  },
+  {
+   "symbol": "POOL",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "POR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Portland General Electric"
+  },
+  {
+   "symbol": "POST",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Post Holdings"
+  },
+  {
+   "symbol": "PPC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Pilgrim's Pride"
+  },
+  {
+   "symbol": "PPG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "PPG Industries"
+  },
+  {
+   "symbol": "PPL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "PPL Corporation"
+  },
+  {
+   "symbol": "PR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Permian Resources"
+  },
+  {
+   "symbol": "PRI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Primerica"
+  },
+  {
+   "symbol": "PRU",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Prudential Financial"
+  },
+  {
+   "symbol": "PSA",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Public Storage"
+  },
+  {
+   "symbol": "PSN",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Parsons Corporation"
+  },
+  {
+   "symbol": "PSX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Phillips 66"
+  },
+  {
+   "symbol": "PTC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "PTC Inc."
+  },
+  {
+   "symbol": "PVH",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "PVH Corp."
+  },
+  {
+   "symbol": "PWR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Quanta Services"
+  },
+  {
+   "symbol": "PYPL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "PayPal"
+  },
+  {
+   "symbol": "Q",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Qnity Electronics"
+  },
+  {
+   "symbol": "QCOM",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Qualcomm"
+  },
+  {
+   "symbol": "QLYS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Qualys"
+  },
+  {
+   "symbol": "R",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Ryder"
+  },
+  {
+   "symbol": "RBA",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "RB Global"
+  },
+  {
+   "symbol": "RBC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "RBC Bearings"
+  },
+  {
+   "symbol": "RCL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Royal Caribbean Group"
+  },
+  {
+   "symbol": "RDDT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Reddit"
+  },
+  {
+   "symbol": "REG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Regency Centers"
+  },
+  {
+   "symbol": "REGN",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Regeneron Pharmaceuticals"
+  },
+  {
+   "symbol": "REXR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Rexford Industrial Realty"
+  },
+  {
+   "symbol": "RF",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Regions Financial Corporation"
+  },
+  {
+   "symbol": "RGA",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Reinsurance Group of America"
+  },
+  {
+   "symbol": "RGEN",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Repligen"
+  },
+  {
+   "symbol": "RGLD",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Royal Gold"
+  },
+  {
+   "symbol": "RH",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "RH"
+  },
+  {
+   "symbol": "RIG",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Transocean Ltd."
+  },
+  {
+   "symbol": "RJF",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Raymond James Financial"
+  },
+  {
+   "symbol": "RKT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Rocket Companies"
+  },
+  {
+   "symbol": "RL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Ralph Lauren Corporation"
+  },
+  {
+   "symbol": "RLI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "RLI Corp."
+  },
+  {
+   "symbol": "RMBS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Rambus"
+  },
+  {
+   "symbol": "RMD",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "ResMed"
+  },
+  {
+   "symbol": "RNR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "RenaissanceRe"
+  },
+  {
+   "symbol": "ROIV",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Roivant Sciences"
+  },
+  {
+   "symbol": "ROK",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Rockwell Automation"
+  },
+  {
+   "symbol": "ROL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Rollins, Inc."
+  },
+  {
+   "symbol": "ROP",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Roper Technologies"
+  },
+  {
+   "symbol": "ROST",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Ross Stores"
+  },
+  {
+   "symbol": "RPM",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "RPM International"
+  },
+  {
+   "symbol": "RRC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Range Resources"
+  },
+  {
+   "symbol": "RRX",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Regal Rexnord"
+  },
+  {
+   "symbol": "RS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Reliance, Inc."
+  },
+  {
+   "symbol": "RSG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Republic Services"
+  },
+  {
+   "symbol": "RTX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "RTX Corporation"
+  },
+  {
+   "symbol": "RVTY",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Revvity"
+  },
+  {
+   "symbol": "RYAN",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Ryan Specialty"
+  },
+  {
+   "symbol": "RYN",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Rayonier"
+  },
+  {
+   "symbol": "SAIA",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Saia"
+  },
+  {
+   "symbol": "SAIC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Science Applications Intl Corp"
+  },
+  {
+   "symbol": "SANM",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Sanmina Corporation"
+  },
+  {
+   "symbol": "SARO",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "StandardAero"
+  },
+  {
+   "symbol": "SBAC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "SBA Communications"
+  },
+  {
+   "symbol": "SBRA",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Sabra Health Care REIT"
+  },
+  {
+   "symbol": "SBUX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Starbucks"
+  },
+  {
+   "symbol": "SCHW",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Charles Schwab Corporation"
+  },
+  {
+   "symbol": "SCI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Service Corp Intl"
+  },
+  {
+   "symbol": "SEIC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "SEI Investments Company"
+  },
+  {
+   "symbol": "SF",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Stifel"
+  },
+  {
+   "symbol": "SFM",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Sprouts Farmers Market"
+  },
+  {
+   "symbol": "SGI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Somnigroup International"
+  },
+  {
+   "symbol": "SHC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Sotera Health"
+  },
+  {
+   "symbol": "SHW",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Sherwin-Williams"
+  },
+  {
+   "symbol": "SIGI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Selective Insurance Group"
+  },
+  {
+   "symbol": "SIRI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "SiriusXM"
+  },
+  {
+   "symbol": "SITM",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "SiTime"
+  },
+  {
+   "symbol": "SJM",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "J.M. Smucker Company (The)"
+  },
+  {
+   "symbol": "SKYD",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Skydance"
+  },
+  {
+   "symbol": "SLAB",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Silicon Labs"
+  },
+  {
+   "symbol": "SLB",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Schlumberger"
+  },
+  {
+   "symbol": "SLGN",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Silgan Holdings"
+  },
+  {
+   "symbol": "SLM",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "SLM Corp"
+  },
+  {
+   "symbol": "SMCI",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Supermicro"
+  },
+  {
+   "symbol": "SMG",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Scotts Miracle-Gro Company"
+  },
+  {
+   "symbol": "SMTC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Semtech"
+  },
+  {
+   "symbol": "SN",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "SharkNinja"
+  },
+  {
+   "symbol": "SNA",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Snap-on"
+  },
+  {
+   "symbol": "SNDK",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Sandisk"
+  },
+  {
+   "symbol": "SNPS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Synopsys"
+  },
+  {
+   "symbol": "SNX",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "TD Synnex"
+  },
+  {
+   "symbol": "SO",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Southern Company"
+  },
+  {
+   "symbol": "SOLS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Solstice Advanced Materials"
+  },
+  {
+   "symbol": "SOLV",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Solventum"
+  },
+  {
+   "symbol": "SON",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Sonoco"
+  },
+  {
+   "symbol": "SPG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Simon Property Group"
+  },
+  {
+   "symbol": "SPGI",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "S&P Global"
+  },
+  {
+   "symbol": "SPXC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "SPX Technologies"
+  },
+  {
+   "symbol": "SR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Spire"
+  },
+  {
+   "symbol": "SRE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Sempra"
+  },
+  {
+   "symbol": "SSB",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "South State Bank"
+  },
+  {
+   "symbol": "SSD",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Simpson Manufacturing"
+  },
+  {
+   "symbol": "ST",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Sensata Technologies"
+  },
+  {
+   "symbol": "STAG",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "STAG Industrial"
+  },
+  {
+   "symbol": "STE",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Steris"
+  },
+  {
+   "symbol": "STLD",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Steel Dynamics"
+  },
+  {
+   "symbol": "STRL",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Sterling Infrastructure"
+  },
+  {
+   "symbol": "STT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "State Street Corporation"
+  },
+  {
+   "symbol": "STWD",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Starwood Property Trust"
+  },
+  {
+   "symbol": "STX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Seagate Technology"
+  },
+  {
+   "symbol": "STZ",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Constellation Brands"
+  },
+  {
+   "symbol": "SUI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Sun Communities"
+  },
+  {
+   "symbol": "SW",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Smurfit Westrock"
+  },
+  {
+   "symbol": "SWK",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Stanley Black & Decker"
+  },
+  {
+   "symbol": "SWKS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Skyworks Solutions"
+  },
+  {
+   "symbol": "SWX",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Southwest Gas Corp"
+  },
+  {
+   "symbol": "SYF",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Synchrony Financial"
+  },
+  {
+   "symbol": "SYK",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Stryker Corporation"
+  },
+  {
+   "symbol": "SYNA",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Synaptics"
+  },
+  {
+   "symbol": "SYY",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Sysco"
+  },
+  {
+   "symbol": "T",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "AT&T"
+  },
+  {
+   "symbol": "TAP",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "TDG",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "TransDigm Group"
+  },
+  {
+   "symbol": "TDY",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Teledyne Technologies"
+  },
+  {
+   "symbol": "TEL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "TE Connectivity"
+  },
+  {
+   "symbol": "TER",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Teradyne"
+  },
+  {
+   "symbol": "TEX",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Terex"
+  },
+  {
+   "symbol": "TFC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Truist Financial"
+  },
+  {
+   "symbol": "TGT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Target Corporation"
+  },
+  {
+   "symbol": "THC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Tenet Health"
+  },
+  {
+   "symbol": "THG",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Hanover Insurance"
+  },
+  {
+   "symbol": "THO",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Thor Industries"
+  },
+  {
+   "symbol": "TJX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "TJX Companies"
+  },
+  {
+   "symbol": "TKO",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "TKO Group Holdings"
+  },
+  {
+   "symbol": "TKR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Timken"
+  },
+  {
+   "symbol": "TLN",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Talen Energy"
+  },
+  {
+   "symbol": "TMO",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Thermo Fisher Scientific"
+  },
+  {
+   "symbol": "TMUS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "T-Mobile US"
+  },
+  {
+   "symbol": "TNL",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Travel + Leisure Co."
+  },
+  {
+   "symbol": "TOL",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Toll Brothers"
+  },
+  {
+   "symbol": "TOST",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Toast, Inc."
+  },
+  {
+   "symbol": "TPL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Texas Pacific Land Corporation"
+  },
+  {
+   "symbol": "TPR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Tapestry, Inc."
+  },
+  {
+   "symbol": "TREX",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Trex"
+  },
+  {
+   "symbol": "TRGP",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Targa Resources"
+  },
+  {
+   "symbol": "TRMB",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Trimble Inc."
+  },
+  {
+   "symbol": "TROW",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "T. Rowe Price"
+  },
+  {
+   "symbol": "TRU",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "TransUnion"
+  },
+  {
+   "symbol": "TRV",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Travelers Companies (The)"
+  },
+  {
+   "symbol": "TSCO",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Tractor Supply"
+  },
+  {
+   "symbol": "TSLA",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Tesla, Inc."
+  },
+  {
+   "symbol": "TSN",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Tyson Foods"
+  },
+  {
+   "symbol": "TT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Trane Technologies"
+  },
+  {
+   "symbol": "TTC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Toro"
+  },
+  {
+   "symbol": "TTEK",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Tetra Tech"
+  },
+  {
+   "symbol": "TTMI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "TTM Technologies"
+  },
+  {
+   "symbol": "TTWO",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Take-Two Interactive"
+  },
+  {
+   "symbol": "TWLO",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Twilio"
+  },
+  {
+   "symbol": "TXN",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Texas Instruments"
+  },
+  {
+   "symbol": "TXNM",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "TXNM Energy"
+  },
+  {
+   "symbol": "TXRH",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Texas Roadhouse"
+  },
+  {
+   "symbol": "TXT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Textron"
+  },
+  {
+   "symbol": "TYL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Tyler Technologies"
+  },
+  {
+   "symbol": "UAL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "United Airlines Holdings"
+  },
+  {
+   "symbol": "UBER",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Uber"
+  },
+  {
+   "symbol": "UBSI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "United Bankshares"
+  },
+  {
+   "symbol": "UDR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "UDR, Inc."
+  },
+  {
+   "symbol": "UFPI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "UFP Industries"
+  },
+  {
+   "symbol": "UGI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "UGI Corp"
+  },
+  {
+   "symbol": "UHS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Universal Health Services"
+  },
+  {
+   "symbol": "ULS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "UL Solutions"
+  },
+  {
+   "symbol": "ULTA",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Ulta Beauty"
+  },
+  {
+   "symbol": "UMBF",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "UMB Financial Corp."
+  },
+  {
+   "symbol": "UNH",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "UnitedHealth Group"
+  },
+  {
+   "symbol": "UNM",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Unum"
+  },
+  {
+   "symbol": "UNP",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Union Pacific Corporation"
+  },
+  {
+   "symbol": "UPS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "United Parcel Service"
+  },
+  {
+   "symbol": "URI",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "United Rentals"
+  },
+  {
+   "symbol": "USB",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "U.S. Bancorp"
+  },
+  {
+   "symbol": "USFD",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "US Foods"
+  },
+  {
+   "symbol": "UTHR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "United Therapeutics"
+  },
+  {
+   "symbol": "V",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Visa Inc."
+  },
+  {
+   "symbol": "VC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Visteon"
+  },
+  {
+   "symbol": "VEEV",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Veeva Systems"
+  },
+  {
+   "symbol": "VFC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "VF Corporation"
+  },
+  {
+   "symbol": "VIAV",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Viavi Solutions"
+  },
+  {
+   "symbol": "VICI",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Vici Properties"
+  },
+  {
+   "symbol": "VICR",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Vicor Corporation"
+  },
+  {
+   "symbol": "VLO",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Valero Energy"
+  },
+  {
+   "symbol": "VLTO",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Veralto"
+  },
+  {
+   "symbol": "VLY",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Valley Bank"
+  },
+  {
+   "symbol": "VMC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Vulcan Materials Company"
+  },
+  {
+   "symbol": "VMI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Valmont Industries"
+  },
+  {
+   "symbol": "VMRK",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Vivmark Residential"
+  },
+  {
+   "symbol": "VNO",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Vornado Realty Trust"
+  },
+  {
+   "symbol": "VNOM",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Viper Energy"
+  },
+  {
+   "symbol": "VNT",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Vontier"
+  },
+  {
+   "symbol": "VOYA",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Voya Financial"
+  },
+  {
+   "symbol": "VRSK",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Verisk Analytics"
+  },
+  {
+   "symbol": "VRSN",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Verisign"
+  },
+  {
+   "symbol": "VRT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Vertiv"
+  },
+  {
+   "symbol": "VRTX",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Vertex Pharmaceuticals"
+  },
+  {
+   "symbol": "VST",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Vistra Corp."
+  },
+  {
+   "symbol": "VTR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Ventas"
+  },
+  {
+   "symbol": "VTRS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Viatris"
+  },
+  {
+   "symbol": "VVV",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Valvoline"
+  },
+  {
+   "symbol": "VYLR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Vylor"
+  },
+  {
+   "symbol": "VZ",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Verizon"
+  },
+  {
+   "symbol": "WAB",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Wabtec"
+  },
+  {
+   "symbol": "WAL",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Western Alliance Bancorporation"
+  },
+  {
+   "symbol": "WAT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Waters Corporation"
+  },
+  {
+   "symbol": "WCC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "WESCO International"
+  },
+  {
+   "symbol": "WDAY",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Workday, Inc."
+  },
+  {
+   "symbol": "WDC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Western Digital"
+  },
+  {
+   "symbol": "WEC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "WEC Energy Group"
+  },
+  {
+   "symbol": "WELL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Welltower"
+  },
+  {
+   "symbol": "WEX",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "WEX Inc."
+  },
+  {
+   "symbol": "WFC",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Wells Fargo"
+  },
+  {
+   "symbol": "WFRD",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Weatherford International"
+  },
+  {
+   "symbol": "WH",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Wyndham Hotels & Resorts"
+  },
+  {
+   "symbol": "WHR",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Whirlpool Corporation"
+  },
+  {
+   "symbol": "WING",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Wingstop"
+  },
+  {
+   "symbol": "WLK",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Westlake Corporation"
+  },
+  {
+   "symbol": "WM",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Waste Management"
+  },
+  {
+   "symbol": "WMB",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Williams Companies"
+  },
+  {
+   "symbol": "WMG",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Warner Music Group"
+  },
+  {
+   "symbol": "WMS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Advanced Drainage Systems"
+  },
+  {
+   "symbol": "WMT",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Walmart"
+  },
+  {
+   "symbol": "WPC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "W. P. Carey"
+  },
+  {
+   "symbol": "WRB",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "W. R. Berkley Corporation"
+  },
+  {
+   "symbol": "WSM",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Williams-Sonoma, Inc."
+  },
+  {
+   "symbol": "WSO",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Watsco"
+  },
+  {
+   "symbol": "WST",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "West Pharmaceutical Services"
+  },
+  {
+   "symbol": "WTFC",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Wintrust Financial"
+  },
+  {
+   "symbol": "WTRG",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Essential Utilities"
+  },
+  {
+   "symbol": "WTS",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Watts Water Technologies"
+  },
+  {
+   "symbol": "WTW",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Willis Towers Watson"
+  },
+  {
+   "symbol": "WWD",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Woodward, Inc."
+  },
+  {
+   "symbol": "WY",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Weyerhaeuser"
+  },
+  {
+   "symbol": "WYNN",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Wynn Resorts"
+  },
+  {
+   "symbol": "XEL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Xcel Energy"
+  },
+  {
+   "symbol": "XOM",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "ExxonMobil"
+  },
+  {
+   "symbol": "XPO",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "XPO, Inc."
+  },
+  {
+   "symbol": "XRAY",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Dentsply Sirona"
+  },
+  {
+   "symbol": "XYL",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Xylem Inc."
+  },
+  {
+   "symbol": "XYZ",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Block, Inc."
+  },
+  {
+   "symbol": "YETI",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Yeti Holdings"
+  },
+  {
+   "symbol": "YUM",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Yum! Brands"
+  },
+  {
+   "symbol": "ZBH",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Zimmer Biomet"
+  },
+  {
+   "symbol": "ZBRA",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Zebra Technologies"
+  },
+  {
+   "symbol": "ZION",
+   "index": "^SP400",
+   "exchange": "US",
+   "name": "Zions Bancorporation"
+  },
+  {
+   "symbol": "ZTS",
+   "index": "^GSPC",
+   "exchange": "US",
+   "name": "Zoetis"
   }
  ]
 }
