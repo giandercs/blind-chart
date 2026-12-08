@@ -1,0 +1,1513 @@
+{
+ "indices": {
+  "^GSPC": "S&P 500",
+  "^GSPTSE": "S&P/TSX Composite"
+ },
+ "stocks": [
+  {
+   "symbol": "AAPL",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "MSFT",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "NVDA",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "AMZN",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "GOOGL",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "META",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "TSLA",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "BRK-B",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "JPM",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "V",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "MA",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "JNJ",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "WMT",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "PG",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "XOM",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "CVX",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "KO",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "PEP",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "MRK",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "PFE",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "ABBV",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "LLY",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "UNH",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "HD",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "LOW",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "MCD",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "NKE",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "SBUX",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "DIS",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "NFLX",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "CMCSA",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "T",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "VZ",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "INTC",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "AMD",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "QCOM",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "TXN",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "AVGO",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "CSCO",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "ORCL",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "IBM",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "ADBE",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "CRM",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "INTU",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "NOW",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "AMAT",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "MU",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "LRCX",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "KLAC",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "ADI",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "BA",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "CAT",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "DE",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "GE",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "HON",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "MMM",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "UPS",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "FDX",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "UNP",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "CSX",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "NSC",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "LMT",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "RTX",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "GD",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "NOC",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "F",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "GM",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "BAC",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "WFC",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "C",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "GS",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "MS",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "SCHW",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "AXP",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "BLK",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "SPGI",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "MMC",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "AIG",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "MET",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "PRU",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "COF",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "USB",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "PNC",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "TFC",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "BK",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "SLB",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "COP",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "EOG",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "OXY",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "HAL",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "DVN",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "MPC",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "VLO",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "PSX",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "KMI",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "WMB",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "NEE",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "DUK",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "SO",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "D",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "AEP",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "EXC",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "SRE",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "PLD",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "AMT",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "CCI",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "EQIX",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "SPG",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "O",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "PSA",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "WELL",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "TGT",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "COST",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "DG",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "DLTR",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "ROST",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "TJX",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "BBY",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "EBAY",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "ULTA",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "WSM",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "KR",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "GIS",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "CPB",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "KHC",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "MDLZ",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "HSY",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "CL",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "KMB",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "EL",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "CLX",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "MO",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "PM",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "STZ",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "TAP",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "BKNG",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "MAR",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "HLT",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "RCL",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "CCL",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "NCLH",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "UAL",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "DAL",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "LUV",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "EXPE",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "ABT",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "TMO",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "DHR",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "MDT",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "SYK",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "BSX",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "ISRG",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "BDX",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "ZBH",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "BIIB",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "GILD",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "AMGN",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "REGN",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "VRTX",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "MRNA",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "CVS",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "CI",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "HUM",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "CNC",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "FIS",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "PYPL",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "GPN",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "WDC",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "STX",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "HPQ",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "HPE",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "ANET",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "FTNT",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "PANW",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "ENPH",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "FSLR",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "ALB",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "MOS",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "CF",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "NUE",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "FCX",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "NEM",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "DOW",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "DD",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "LYB",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "IP",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "WY",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "APA",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "HAS",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "MGM",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "WYNN",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "LVS",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "CZR",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "DPZ",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "CMG",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "YUM",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "DRI",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "ORLY",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "AZO",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "GPC",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "POOL",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "LEN",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "DHI",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "PHM",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "NVR",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "MHK",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "WHR",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "TSCO",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "AAL",
+   "index": "^GSPC",
+   "exchange": "US"
+  },
+  {
+   "symbol": "RY.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "TD.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "BNS.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "BMO.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "CM.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "NA.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "MFC.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "SLF.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "GWO.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "IFC.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "POW.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "BN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "BAM.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "ENB.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "TRP.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "PPL.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "CNQ.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "SU.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "CVE.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "IMO.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "TOU.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "ARX.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "CNR.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "CP.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "TFII.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "WCN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "SHOP.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "CSU.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "OTEX.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "GIB-A.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "DSG.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "KXS.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "LSPD.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "BCE.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "T.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "RCI-B.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "QBR-B.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "ATD.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "L.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "MRU.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "DOL.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "CTC-A.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "CCL-B.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "SAP.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "WN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "NTR.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "TECK-B.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "ABX.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "AEM.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "FNV.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "WPM.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "K.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "CCO.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "FM.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "LUN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "IVN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "FTS.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "EMA.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "H.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "AQN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "CU.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "WSP.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "STN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "CAE.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "BBD-B.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "AC.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "TIH.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "MG.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "ATZ.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "GIL.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "QSR.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "MTL.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "TOY.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "WEED.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "ACO-X.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "CPX.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "TA.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "FFH.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "X.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "EFN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "CIGI.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "BYD.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "PKI.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "GFL.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "CAR-UN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "REI-UN.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "SJ.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "IAG.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "WFG.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "CLS.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "BB.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  },
+  {
+   "symbol": "DOO.TO",
+   "index": "^GSPTSE",
+   "exchange": "TSX"
+  }
+ ]
+}

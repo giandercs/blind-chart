@@ -19,10 +19,12 @@ vercel --prod                           # redeploy so the secret takes effect
 
 ## How it works
 
-- `api/round.js` picks a random name, pulls its full daily history plus its index from Yahoo Finance's chart endpoint (no API key), picks a random window from 2000 onward, and returns only rebased price, relative-to-index and volume as a multiple of the window average. The ticker, dates and forward path are AES-GCM-sealed into a token.
+- **Price data** is pre-downloaded, not fetched live, because Yahoo rate-limits Vercel's servers (HTTP 429). The GitHub Action `Refresh price data` (`.github/workflows/data.yml`) runs `scripts/fetch_data.py` with yfinance. It saves daily adjusted history from 1999 for every name in `scripts/universe.json` into `data/` and commits the result. It runs monthly, on any change to `scripts/`, and on demand from the Actions tab.
+- `api/round.js` picks a random name and a random window from 2000 onward. It returns only rebased price, relative-to-index, and volume as a multiple of its average. The ticker, dates, real prices and forward path are sealed into an AES-GCM token.
 - `api/reveal.js` unseals the token after you guess.
-- `index.html` is the whole front-end (charts are hand-drawn SVG, with no dependencies).
+- `api/health.js` shows what data the deployment has.
+- `index.html` is the whole front-end (hand-drawn SVG, with no dependencies).
 
-The universe is in `api/_lib.js` (about 190 US and 100 TSX names); edit those lists to change it.
+To change the universe, edit `scripts/universe.json`; the Action re-runs on push.
 
-Known bias: the universe is today's constituents, so it carries survivorship bias, and "always up" will score well.
+Known bias: the universe is today's constituents, so it carries survivorship bias, and "buy everything" will score well.
