@@ -87,7 +87,7 @@ module.exports = async (req, res) => {
       const round = await buildRound(lookback, horizon);
       res.setHeader("Cache-Control", "no-store");
       return res.status(200).json(round);
-    } catch (e) { lastErr = e; }
+    } catch (e) { lastErr = e; console.error("[round]", e.message); }
   }
   res.status(502).json({ error: "Could not build a round", detail: String(lastErr && lastErr.message) });
 };
