@@ -267,10 +267,10 @@ function showReveal(a, you, bot) {
   const last = state.i + 1 >= cfg.rounds;
   $("controls").classList.add("hidden");
   $("reveal").innerHTML = `
-    <div class="who"><div class="nm">${a.name}</div><div class="tk">${a.symbol} · ${a.exchange} · vs ${a.indexName}</div>
-      <div class="dt">Chart: ${a.chartStart} → ${a.chartEnd}<br>Hidden window: → ${a.horizonEnd}</div></div>
+    <div class="who"><div class="nm">Mystery stock #${state.i + 1}</div><div class="tk">${LB[current.lookback]} chart · ${HZ[current.horizon]} hidden window</div>
+      <div class="dt">Company, index and dates are revealed<br>when the game ends.</div></div>
     <div class="ret"><div class="l">Stock, hidden window</div><div class="v ${a.fwdReturn > 0 ? "pos" : "neg"}">${pct(a.fwdReturn)}</div>
-      <div class="s">Index ${pct(a.idxFwdReturn)} · ${a.madeMoney ? "made money" : "lost money"}</div></div>
+      <div class="s">Its index ${pct(a.idxFwdReturn)} · ${a.madeMoney ? "made money" : "lost money"}</div></div>
     <div class="verdicts">
       <div class="vd"><span style="color:var(--you)">You · ${call(you)}</span><span class="tag ${you.right ? "ok" : "no"}">${res(you)}</span></div>
       <div class="vd"><span style="color:var(--bot)">Bot · ${call(bot)}</span><span class="tag ${bot.right ? "ok" : "no"}">${res(bot)}</span></div>
@@ -354,7 +354,7 @@ function openModal(i) {
     </div>
     <svg id="mchart" viewBox="0 0 1080 552" preserveAspectRatio="xMidYMid meet"></svg>`;
   $("modal").classList.remove("hidden");
-  draw(x.round, a, $("mchart"));
+  draw(x.round, a, $("mchart"), true);
   $("mclose").onclick = closeModal;
 }
 function closeModal() { $("modal").classList.add("hidden"); $("mbox").innerHTML = ""; }
@@ -381,9 +381,9 @@ function niceTicks(lo, hi, count) {
   const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6)); return out;
 }
 
-function draw(r, ans, svg = $("chart")) {
+function draw(r, ans, svg = $("chart"), full = false) {
   svg.innerHTML = "";
-  const D = ans && ans.dates, C = ans && ans.closes;   // real dates / prices, only after the reveal
+  const D = full && ans && ans.dates, C = full && ans && ans.closes;   // real dates / prices: end-of-game chart only
   const fmtD = (d) => { const [y, m, dd] = d.split("-"); return `${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m - 1]} ${+dd}, ${y}`; };
   const L = r.lookback, H = r.horizon, N = L + H;
   const x = (i) => PADL + (i / (N - 1)) * (W - PADL - PADR);
