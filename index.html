@@ -551,6 +551,7 @@ async function openBoard(scope, showLogin) {
     <div class="lbtabs"><div class="seg" id="lbSeg"><button data-s="global" class="${scope === "global" ? "on" : ""}">Global</button>${country ? `<button data-s="country" class="${scope === "country" ? "on" : ""}">${esc(cname(country))}</button>` : ""}</div></div>
     ${youLine}
     <div class="tablewrap"><table><thead><tr><th>#</th><th>Player</th><th>Country</th><th>Games</th><th>Hit rate</th><th>Vs index / round</th><th>Absolute / round</th></tr></thead><tbody>${rows || `<tr><td colspan="7" style="color:var(--dim)">Nobody is on the board yet. Claim a name after your next game.</td></tr>`}</tbody></table></div>
+    <p class="mutes" style="font-size:12px;margin-top:10px">Don’t see yourself? Make sure you are playing in a cached browser, are logged into your account, and have played at least 5 times.</p>
     <div id="loginBox" class="acct" style="margin-top:20px" ${showLogin ? "" : "hidden"}>
       <div><b>Log in</b> with your username and recovery code.</div>
       <div class="row"><input id="lgName" placeholder="username" autocapitalize="off" autocomplete="off" spellcheck="false"><input id="lgCode" placeholder="XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false"><button class="go" id="lgGo">Log in</button></div>
