@@ -91,4 +91,15 @@ const memory = {
   },
 };
 
-module.exports = { enabled, db: MEMORY ? memory : sb };
+// Safe diagnostics for /api/health: which tables answer and with what HTTP status (never the keys).
+async function probe() {
+  if (MEMORY) return { configured: true, mode: "memory" };
+  const out = { configured: true, urlLooksRight: /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(SB_URL), keyKind: SB_KEY.startsWith("sb_secret_") ? "secret" : SB_KEY.startsWith("sb_publishable_") ? "PUBLISHABLE (wrong key)" : SB_KEY.startsWith("eyJ") ? "jwt" : "unknown" };
+  for (const t of ["players", "games", "used_tokens"]) {
+    try { const r = await rest("GET", `${t}?select=*&limit=1`); out[t] = r.status + (r.ok ? " ok" : " " + String((r.json && (r.json.message || r.json.hint)) || "").slice(0, 120)); }
+    catch (e) { out[t] = "fetch failed: " + String(e.message).slice(0, 80); }
+  }
+  return out;
+}
+
+module.exports = { enabled, probe, db: MEMORY ? memory : sb };
