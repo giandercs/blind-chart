@@ -9,7 +9,12 @@ const enabled = () => MEMORY || !!(SB_URL && SB_KEY);
 async function rest(method, path, body, prefer) {
   const res = await fetch(`${SB_URL}/rest/v1/${path}`, {
     method,
-    headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "Content-Type": "application/json", ...(prefer ? { Prefer: prefer } : {}) },
+    headers: {
+      apikey: SB_KEY,
+      // legacy service_role keys are JWTs and go in Authorization too; the newer sb_secret_ keys are sent as apikey only
+      ...(SB_KEY.startsWith("sb_") ? {} : { Authorization: `Bearer ${SB_KEY}` }),
+      "Content-Type": "application/json", ...(prefer ? { Prefer: prefer } : {}),
+    },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   const text = await res.text();
