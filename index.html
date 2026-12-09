@@ -374,9 +374,14 @@ function advance() {
   loadRound();
 }
 
+let endLev = true;   // end screen shows levered (size x return) numbers by default; the button flips to 1x
 function showEnd() {
   $("game").classList.add("hidden");
   const L = state.log, n = L.length;
+  const f = (c, k) => (endLev ? c[k] : c[k] / c.conv);          // levered by default, per-1x when flipped
+  const tot = (who, k) => L.reduce((a, x) => a + f(x[who], k), 0);
+  const youTot = tot("you", "pts"), botTot = tot("bot", "pts"), youRelTot = tot("you", "relPts"), botRelTot = tot("bot", "relPts");
+  const lvl = endLev ? "levered" : "1× each";
   const acc = (k) => Math.round((L.filter((x) => x[k].right).length / n) * 100);
   const deployed = (k) => L.reduce((a, x) => a + x[k].conv, 0);
   const perUnit = (k) => (deployed(k) ? pct(state[k] / deployed(k)) + " per unit sized" : "no positions");
@@ -387,14 +392,14 @@ function showEnd() {
   const upAcc = Math.round((L.filter((x) => x.ans.madeMoney).length / n) * 100);
   const sign = (v) => (v >= 0 ? "ok" : "no");
   const mo = (d) => { const [y, m] = d.split("-"); return `${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m - 1]} '${y.slice(2)}`; };
-  const cell = (c) => `${c.act === "buy" ? "▲ buy" : "▼ short"} ${c.conv}× ${pct(c.pts)}<br><span style="color:var(--mute)">vs idx ${pct(c.relPts)}</span>`;
+  const cell = (c) => `${c.act === "buy" ? "▲ buy" : "▼ short"} ${c.conv}× ${pct(f(c, "pts"))}<br><span style="color:var(--mute)">vs idx ${pct(f(c, "relPts"))}</span>`;
   const opp = "the quant bot";
   const verdict = state.you > state.bot ? `You beat ${opp}.` : state.you < state.bot ? `${opp[0].toUpperCase() + opp.slice(1)} wins this one.` : "Dead heat.";
   const row = (label, rows, signed) => {
     if (!rows.length) return `<tr><td>${label}</td><td colspan="4" style="color:var(--dim)">no calls</td></tr>`;
     const hit = Math.round((rows.filter((x) => x.you.right).length / rows.length) * 100);
     const avg = rows.reduce((a, x) => a + x.ans.fwdReturn, 0) / rows.length;
-    const p = rows.reduce((a, x) => a + x.you.pts, 0);
+    const p = rows.reduce((a, x) => a + f(x.you, "pts"), 0);
     const pl = signed ? `<td class="${sign(p)}">${pct(p)}</td>` : `<td style="color:var(--dim)">0.0% · ${avg > 0 ? "left gains on the table" : "dodged losses"}</td>`;
     return `<tr><td>${label}</td><td>${rows.length}</td><td>${hit}%</td><td class="${sign(avg)}">${pct(avg)}</td>${pl}</tr>`;
   };
@@ -402,20 +407,21 @@ function showEnd() {
       row(`${act === "buy" ? "▲ Buy" : "▼ Short"} ${c}×`, L.filter((x) => x.you.act === act && x.you.conv === c), true))).join("");
   $("end").innerHTML = `
     <h1>${verdict}</h1>
-    <p class="sub">${n} charts · 2-year charts, 12-month hidden windows · P&amp;L in % of one 1× position</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px"><p class="sub" style="margin:0">${n} charts · 2-year charts, 12-month hidden windows · P&amp;L in % of one 1× position</p>
+      <div class="seg" id="levSeg" style="margin-left:auto"><button data-v="1" class="${endLev ? "on" : ""}">Levered</button><button data-v="0" class="${endLev ? "" : "on"}">1× each</button></div></div>
     <div class="scores">
-      <div class="sc"><div class="l" style="color:var(--you)">You · total P&amp;L</div><div class="v ${sign(state.you)}">${pct(state.you)}</div>
+      <div class="sc"><div class="l" style="color:var(--you)">You · total P&amp;L (${lvl})</div><div class="v ${sign(youTot)}">${pct(youTot)}</div>
         <div class="s">${acc("you")}% hit rate · ${perUnit("you")}</div></div>
-      <div class="sc"><div class="l" style="color:var(--bot)">Quant bot · total P&amp;L</div><div class="v ${sign(state.bot)}">${pct(state.bot)}</div>
+      <div class="sc"><div class="l" style="color:var(--bot)">Quant bot · total P&amp;L (${lvl})</div><div class="v ${sign(botTot)}">${pct(botTot)}</div>
         <div class="s">${acc("bot")}% hit rate · ${perUnit("bot")}</div></div>
       <div class="sc"><div class="l">Buy everything 1×</div><div class="v ${sign(longOnly)}">${pct(longOnly)}</div>
         <div class="s">${upAcc}% of these charts made money</div></div>
     </div>
     <h3 style="font:500 11px var(--mono);color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px">Levered return vs the index <span style="text-transform:none;letter-spacing:0;color:var(--dim)">· size × (stock ÷ index − 1), short flips the sign</span></h3>
     <div class="scores">
-      <div class="sc"><div class="l" style="color:var(--you)">You · vs index</div><div class="v ${sign(state.youRel)}">${pct(state.youRel)}</div>
+      <div class="sc"><div class="l" style="color:var(--you)">You · vs index (${lvl})</div><div class="v ${sign(youRelTot)}">${pct(youRelTot)}</div>
         <div class="s">${accRel("you")}% called the beat-or-lag right</div></div>
-      <div class="sc"><div class="l" style="color:var(--bot)">Quant bot · vs index</div><div class="v ${sign(state.botRel)}">${pct(state.botRel)}</div>
+      <div class="sc"><div class="l" style="color:var(--bot)">Quant bot · vs index (${lvl})</div><div class="v ${sign(botRelTot)}">${pct(botRelTot)}</div>
         <div class="s">${accRel("bot")}% called the beat-or-lag right</div></div>
       <div class="sc"><div class="l">Buy everything 1× · vs index</div><div class="v ${sign(longRel)}">${pct(longRel)}</div>
         <div class="s">${beatPct}% of these beat their index</div></div>
@@ -434,6 +440,7 @@ function showEnd() {
       <button class="go" id="settings" style="background:transparent;color:var(--ink);border:1px solid var(--line2)">Change settings</button></div>`;
   $("end").classList.remove("hidden");
   $("end").querySelectorAll("tr.clk").forEach((tr) => (tr.onclick = () => openModal(+tr.dataset.i)));
+  $("levSeg").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; endLev = b.dataset.v === "1"; showEnd(); };
   $("again").onclick = () => $("start").onclick();
   $("settings").onclick = () => { $("end").classList.add("hidden"); $("hud").classList.add("hidden"); $("setup").classList.remove("hidden"); };
 }
