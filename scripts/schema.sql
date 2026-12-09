@@ -39,3 +39,8 @@ create table if not exists used_tokens (
 alter table players enable row level security;
 alter table games enable row level security;
 alter table used_tokens enable row level security;
+
+-- Only the server's service_role key may touch these tables. Works whether or not
+-- "Grant API access to new tables automatically" is on. anon and authenticated get nothing.
+revoke all on players, games, used_tokens from anon, authenticated;
+grant all on players, games, used_tokens to service_role;
