@@ -66,9 +66,9 @@ const sb = {
     return r.ok ? r.json.length : 0;
   },
   async recentGames() {
-    const r = await rest("GET", "games?select=player_id,rounds,total_rel,total_abs,created_at,players!inner(username,country)&players.username=not.is.null&order=created_at.desc&limit=4000");
+    const r = await rest("GET", "games?select=player_id,rounds,total_rel,total_abs,hits_rel,hits_abs,created_at,players!inner(username,country)&players.username=not.is.null&order=created_at.desc&limit=4000");
     if (!r.ok) throw new Error("db recentGames " + r.status);
-    return r.json.map((g) => ({ player_id: g.player_id, rounds: g.rounds, total_rel: +g.total_rel, total_abs: +g.total_abs, created_at: g.created_at, username: g.players.username, country: g.players.country }));
+    return r.json.map((g) => ({ player_id: g.player_id, rounds: g.rounds, total_rel: +g.total_rel, total_abs: +g.total_abs, hits_rel: +g.hits_rel || 0, hits_abs: +g.hits_abs || 0, created_at: g.created_at, username: g.players.username, country: g.players.country }));
   },
 };
 const memory = {

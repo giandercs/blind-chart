@@ -11,16 +11,16 @@ module.exports = async (req, res) => {
     const games = await db.recentGames();                       // newest first
     const by = new Map();
     for (const g of games) {
-      const e = by.get(g.player_id) || { id: g.player_id, name: g.username, country: g.country, n: 0, rel: 0, abs: 0 };
-      if (e.n < WINDOW) { e.n++; e.rel += g.total_rel / g.rounds; e.abs += g.total_abs / g.rounds; }
+      const e = by.get(g.player_id) || { id: g.player_id, name: g.username, country: g.country, n: 0, rel: 0, abs: 0, hits: 0, rounds: 0 };
+      if (e.n < WINDOW) { e.n++; e.rel += g.total_rel / g.rounds; e.abs += g.total_abs / g.rounds; e.hits += g.hits_rel || 0; e.rounds += g.rounds; }
       by.set(g.player_id, e);
     }
-    let all = [...by.values()].filter((e) => e.n >= MIN_GAMES).map((e) => ({ ...e, rel: e.rel / e.n, abs: e.abs / e.n }));
+    let all = [...by.values()].filter((e) => e.n >= MIN_GAMES).map((e) => ({ ...e, rel: e.rel / e.n, abs: e.abs / e.n, hit: e.rounds ? e.hits / e.rounds : 0 }));
     const me = verifyPlayer(q.token);
     const country = q.scope === "country" ? String(q.country || "").toUpperCase() : null;
     if (country) all = all.filter((e) => e.country === country);
     all.sort((a, b) => b.rel - a.rel);
-    const rows = all.slice(0, 50).map((e, i) => ({ rank: i + 1, name: e.name, country: e.country, games: e.n, rel: e.rel, abs: e.abs, you: e.id === me }));
+    const rows = all.slice(0, 50).map((e, i) => ({ rank: i + 1, name: e.name, country: e.country, games: e.n, rel: e.rel, abs: e.abs, hit: e.hit, you: e.id === me }));
     const mine = all.findIndex((e) => e.id === me);
     let you = null;
     if (me) {
