@@ -30,3 +30,24 @@ Benchmarks: S&P 500 names vs `^GSPC`, S&P 400 names vs `^SP400`, TSX names vs `^
 `node scripts/backtest_bot.js 20000` replays the bot on random rounds to measure its hit rate against always-buy.
 
 Known bias: the universe is today's constituents, so it carries survivorship bias, and "buy everything" will score well.
+
+
+## Accounts and leaderboard (optional)
+
+Without a database the game plays normally and the Leaderboard says it isn't switched on.
+
+**How it works.** The server owns the game. `GET /api/round?start=N` issues a sealed game token that secretly fixes which rounds go up and down.
+Each round is sealed too, so the browser never holds an answer. At the end the browser sends its calls to `POST /api/finish`, the server scores
+the game itself, saves it, and only then reveals the answers. Tokens are single use. Players are anonymous: the first finished game creates a guest
+with a signed device token (kept in localStorage); "Claim name" gives them a username and a one-time recovery code (stored only as a salted hash)
+to log in on another device. No email is collected.
+
+**Switch it on (about 10 minutes).**
+1. Create a free project at supabase.com.
+2. Supabase, SQL Editor, New query: paste `scripts/schema.sql`, Run. (Row Level Security is on with no policies, so the public key can access nothing.)
+3. Supabase, Project Settings, API: copy the **Project URL** and the **service_role** key.
+4. Vercel, project, Settings, Environment Variables: add `SUPABASE_URL` (the URL) and `SUPABASE_SERVICE_KEY` (the service_role key, server-side only, never put it in the page).
+   Keep `GAME_SECRET` as is (it also signs player tokens).
+5. Redeploy.
+
+**Ranking.** Average levered return vs the index per round, over a player's last 20 games, minimum 5 games. Leaderboards: Global and the player's country.

@@ -1,6 +1,7 @@
-// GET /api/round?lookback=252&horizon=63
-// Returns an anonymized chart window + a sealed token holding the answer.
-const { UNIVERSE, fetchDaily, seal } = require("./_lib");
+// GET /api/round?start=10 -> a new game token (the server secretly decides which rounds go up / down)
+// GET /api/round?game=<token>&i=<n> -> round n of that game: an anonymized chart plus a sealed answer token
+const crypto = require("crypto");
+const { UNIVERSE, fetchDaily, seal, unseal } = require("./_lib");
 const { quantBot } = require("./_bot");
 
 const MIN_DATE = "1920-01-01"; // any date where both the stock and its index have data
@@ -24,7 +25,7 @@ function pickBand() {
   return u < 0.4 ? [0, 0.5] : u < 0.8 ? [0.5, 1] : [1, 1.6];
 }
 
-async function buildRound(lookback, horizon, want, relaxed) {
+async function buildRound(lookback, horizon, want, relaxed, meta) {
   const pick = UNIVERSE[Math.floor(Math.random() * UNIVERSE.length)];
   const [stock, index] = await Promise.all([fetchDaily(pick.symbol), fetchDaily(pick.index)]);
   const rows = stock.rows;
@@ -81,6 +82,7 @@ async function buildRound(lookback, horizon, want, relaxed) {
   const idxEntry = winIx[lookback - 1], idxExit = winIx[winIx.length - 1];
 
   const answer = {
+    ...meta,   // gid, idx, nonce, iat: ties the round to one server-issued game, single use
     symbol: pick.symbol,
     name: stock.name,
     exchange: pick.exchange,
@@ -107,16 +109,30 @@ async function buildRound(lookback, horizon, want, relaxed) {
   return { ...shown, token: seal(answer) };
 }
 
+const GAME_TTL = 6 * 3600 * 1000;
+const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
 module.exports = async (req, res) => {
   const q = req.query || {};
-  const lookback = Math.min(756, Math.max(252, parseInt(q.lookback) || 252));
-  const horizon = Math.min(756, Math.max(5, parseInt(q.horizon) || 63));
-  const want = q.want === "up" || q.want === "down" ? q.want : null;
+  res.setHeader("Cache-Control", "no-store");
+  // 1) start a game: the server decides, secretly, which rounds go up and which go down
+  if (q.start) {
+    const n = parseInt(q.start);
+    if (![5, 10, 20].includes(n)) return res.status(400).json({ error: "rounds must be 5, 10 or 20" });
+    const wants = shuffle(Array.from({ length: n }, (_, i) => (i % 2 ? "up" : "down")));
+    return res.status(200).json({ game: seal({ gid: crypto.randomBytes(9).toString("hex"), n, wants, iat: Date.now() }) });
+  }
+  // 2) fetch round i of that game
+  let g;
+  try { g = unseal(String(q.game || "")); } catch (e) { return res.status(400).json({ error: "bad game" }); }
+  const idx = parseInt(q.i);
+  if (!g || Date.now() - g.iat > GAME_TTL || !(idx >= 0 && idx < g.n)) return res.status(400).json({ error: "game expired or round out of range" });
+  const lookback = 504, horizon = 252, want = g.wants[idx];
+  const meta = { gid: g.gid, idx, nonce: crypto.randomBytes(9).toString("hex"), iat: Date.now() };
   let lastErr;
   for (let attempt = 0; attempt < 12; attempt++) {
     try {
-      const round = await buildRound(lookback, horizon, want, attempt >= 8);
-      res.setHeader("Cache-Control", "no-store");
+      const round = await buildRound(lookback, horizon, want, attempt >= 8, meta);
       return res.status(200).json(round);
     } catch (e) { lastErr = e; console.error("[round]", e.message); }
   }

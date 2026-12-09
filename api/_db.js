@@ -1,0 +1,89 @@
+// Data-access layer. Backends: Supabase (PostgREST over fetch, service key, server-side only) or an
+// in-memory store for local tests (DB_MODE=memory). With neither configured the game still plays; nothing is saved.
+const crypto = require("crypto");
+const SB_URL = (process.env.SUPABASE_URL || "").replace(/\/$/, "");
+const SB_KEY = process.env.SUPABASE_SERVICE_KEY || "";
+const MEMORY = process.env.DB_MODE === "memory";
+const enabled = () => MEMORY || !!(SB_URL && SB_KEY);
+
+async function rest(method, path, body, prefer) {
+  const res = await fetch(`${SB_URL}/rest/v1/${path}`, {
+    method,
+    headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "Content-Type": "application/json", ...(prefer ? { Prefer: prefer } : {}) },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const text = await res.text();
+  let json = null; try { json = text ? JSON.parse(text) : null; } catch (e) {}
+  return { status: res.status, ok: res.ok, json };
+}
+
+const mem = { players: new Map(), games: [], nonces: new Set() };
+const sb = {
+  async createPlayer(country) {
+    const r = await rest("POST", "players", { country }, "return=representation");
+    if (!r.ok) throw new Error("db createPlayer " + r.status);
+    return r.json[0];
+  },
+  async getPlayer(id) {
+    const r = await rest("GET", `players?id=eq.${encodeURIComponent(id)}&select=*`);
+    return r.ok && r.json && r.json[0] || null;
+  },
+  async getPlayerByName(name) {
+    const r = await rest("GET", `players?username_lower=eq.${encodeURIComponent(name.toLowerCase())}&select=*`);
+    return r.ok && r.json && r.json[0] || null;
+  },
+  async patchPlayer(id, patch) {
+    const r = await rest("PATCH", `players?id=eq.${encodeURIComponent(id)}`, patch, "return=minimal");
+    return r.ok;
+  },
+  async claimName(id, patch) {   // only succeeds while the player has no name yet; unique on username_lower
+    const r = await rest("PATCH", `players?id=eq.${encodeURIComponent(id)}&username=is.null`, { ...patch, username_lower: patch.username.toLowerCase() }, "return=representation");
+    if (r.status === 409) return { taken: true };
+    if (!r.ok) throw new Error("db claimName " + r.status);
+    return r.json && r.json.length ? { ok: true } : { already: true };
+  },
+  async markNonces(nonces) {     // false if any was already used (whole insert is atomic)
+    const r = await rest("POST", "used_tokens", nonces.map((nonce) => ({ nonce })), "return=minimal");
+    if (r.status === 409) return false;
+    if (!r.ok) throw new Error("db markNonces " + r.status);
+    return true;
+  },
+  async countRecentGames(pid, sinceISO) {
+    const r = await rest("GET", `games?player_id=eq.${encodeURIComponent(pid)}&created_at=gte.${encodeURIComponent(sinceISO)}&select=id`);
+    return r.ok ? r.json.length : 0;
+  },
+  async insertGame(row) {
+    const r = await rest("POST", "games", row, "return=minimal");
+    if (!r.ok) throw new Error("db insertGame " + r.status);
+  },
+  async countGames(pid) {
+    const r = await rest("GET", `games?player_id=eq.${encodeURIComponent(pid)}&select=id`);
+    return r.ok ? r.json.length : 0;
+  },
+  async recentGames() {
+    const r = await rest("GET", "games?select=player_id,rounds,total_rel,total_abs,created_at,players!inner(username,country)&players.username=not.is.null&order=created_at.desc&limit=4000");
+    if (!r.ok) throw new Error("db recentGames " + r.status);
+    return r.json.map((g) => ({ player_id: g.player_id, rounds: g.rounds, total_rel: +g.total_rel, total_abs: +g.total_abs, created_at: g.created_at, username: g.players.username, country: g.players.country }));
+  },
+};
+const memory = {
+  async createPlayer(country) { const p = { id: crypto.randomUUID(), country, username: null, username_lower: null, recovery_hash: null, recovery_salt: null, fail_count: 0, fail_at: null }; mem.players.set(p.id, p); return p; },
+  async getPlayer(id) { return mem.players.get(id) || null; },
+  async getPlayerByName(n) { return [...mem.players.values()].find((p) => p.username_lower === n.toLowerCase()) || null; },
+  async patchPlayer(id, patch) { Object.assign(mem.players.get(id), patch); return true; },
+  async claimName(id, patch) {
+    const p = mem.players.get(id); if (p.username) return { already: true };
+    if ([...mem.players.values()].some((q) => q.username_lower === patch.username.toLowerCase())) return { taken: true };
+    Object.assign(p, patch, { username_lower: patch.username.toLowerCase() }); return { ok: true };
+  },
+  async markNonces(ns) { if (ns.some((n) => mem.nonces.has(n))) return false; ns.forEach((n) => mem.nonces.add(n)); return true; },
+  async countRecentGames(pid, since) { return mem.games.filter((g) => g.player_id === pid && g.created_at >= since).length; },
+  async insertGame(row) { mem.games.push({ ...row, created_at: new Date().toISOString() }); },
+  async countGames(pid) { return mem.games.filter((g) => g.player_id === pid).length; },
+  async recentGames() {
+    return mem.games.filter((g) => mem.players.get(g.player_id).username).slice().reverse()
+      .map((g) => ({ ...g, username: mem.players.get(g.player_id).username, country: mem.players.get(g.player_id).country }));
+  },
+};
+
+module.exports = { enabled, db: MEMORY ? memory : sb };

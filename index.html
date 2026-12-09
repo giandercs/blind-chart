@@ -30,7 +30,7 @@
   .hud b{color:var(--ink);font-weight:600}
   .hud .y b{color:var(--you)} .hud .bt b{color:var(--bot)}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:10px}
-  .hidden{display:none!important}
+  .hidden,[hidden]{display:none!important}
   /* setup */
   .setup{padding:34px;display:grid;gap:26px;max-width:720px;margin:40px auto}
   .setup h1{margin:0;font-size:34px;letter-spacing:-.03em;line-height:1.05}
@@ -44,6 +44,18 @@
   .go:hover{filter:brightness(1.07)}
   .rules{font-size:13.5px;color:var(--mute);line-height:1.6;border-top:1px solid var(--line);padding-top:18px}
   .rules b{color:var(--ink);font-weight:600}
+  /* accounts + leaderboard */
+  .navbtn{margin-left:auto;background:transparent;border:1px solid var(--line2);color:var(--ink);font:500 13px var(--sans);padding:9px 14px;border-radius:8px;cursor:pointer}
+  .navbtn:hover{border-color:var(--mute)}
+  .acct{border:1px solid var(--line2);background:#0f1318;border-radius:10px;padding:14px 16px;margin:0 0 18px;display:grid;gap:10px;font-size:14px;line-height:1.5}
+  .acct .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .acct input,.acct select,.fld{background:var(--bg);border:1px solid var(--line2);color:var(--ink);font:500 14px var(--mono);padding:10px 12px;border-radius:8px;min-width:0}
+  .acct .go,.btn2{padding:10px 16px;font-size:14px}
+  .btn2{background:transparent;border:1px solid var(--line2);color:var(--ink);border-radius:8px;cursor:pointer;font:600 14px var(--sans)}
+  .codebox{font:600 20px var(--mono);letter-spacing:.08em;background:var(--bg);border:1px dashed var(--accent);color:var(--accent);padding:12px 14px;border-radius:8px;word-break:break-all}
+  .mutes{color:var(--mute);font-size:13px}
+  .lbtabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}
+  tr.me td{background:#171d26}
   /* home */
   .home{max-width:1080px;margin:8px auto 0;display:grid;gap:36px}
   .h-hero{display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding-top:18px}
@@ -168,6 +180,7 @@
 <div class="wrap">
   <header>
     <div class="brand"><i></i>Blind Chart</div>
+    <button class="navbtn" id="navBoard">Leaderboard</button>
     <div class="hud hidden" id="hud">
       <span>Round <b id="hRound">1/10</b></span>
       <span class="y hidden">You P&amp;L <b id="hYou">0.0%</b></span>
@@ -242,6 +255,7 @@
 
   <!-- END -->
   <section class="card end hidden" id="end"></section>
+  <section class="card end hidden" id="board"></section>
   <div class="modal hidden" id="modal"><div class="card box" id="mbox"></div></div>
 </div>
 
@@ -271,22 +285,24 @@ function syncSubmit() {
 
 const pick = (a) => a[Math.floor(Math.random() * a.length)];   // every round: random chart length + random hidden window
 
-// each game gets exactly half winners and half losers (shuffled), so being long everything is no edge
-let wants = [];
-const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-async function fetchRound(want) {
-  const r = await fetch(`/api/round?lookback=504&horizon=252&want=${want}`);
+let game = null;   // server-issued game token: the server secretly decides which rounds go up and which go down
+async function fetchRound(i) {
+  const r = await fetch(`/api/round?game=${encodeURIComponent(game)}&i=${i}`);
   const j = await r.json();
   if (!r.ok) throw new Error(j.detail || j.error || "round failed");
   return j;
 }
 
-$("start").onclick = () => {
-  state = { i: 0, you: 0, bot: 0, youRel: 0, botRel: 0, log: [] };
-  $("setup").classList.add("hidden"); $("end").classList.add("hidden");
-  $("game").classList.remove("hidden"); $("hud").classList.remove("hidden");
-  wants = shuffle(Array.from({ length: cfg.rounds }, (_, i) => (i % 2 ? "up" : "down")));
-  queue = []; loadRound();
+$("start").onclick = async () => {
+  state = { i: 0, log: [], picks: [], rounds: [] };
+  showOnly("game"); $("hud").classList.remove("hidden");
+  game = null; queue = [];
+  $("loading").classList.remove("hidden"); $("loading").textContent = "Starting a game…";
+  try {
+    const r = await fetch(`/api/round?start=${cfg.rounds}`); const j = await r.json();
+    if (!r.ok) throw new Error(j.error || "could not start"); game = j.game;
+  } catch (e) { $("err").textContent = "Couldn't start a game: " + e.message; $("err").classList.remove("hidden"); return; }
+  loadRound();
 };
 
 async function loadRound() {
@@ -296,11 +312,11 @@ async function loadRound() {
   $("loading").classList.remove("hidden"); $("loading").textContent = "Pulling a random chart…";
   updateHud();
   // keep the current round plus up to two upcoming rounds in flight (the opponent's call takes a few seconds)
-  const refill = () => { while (queue.length < Math.min(3, cfg.rounds - state.i)) queue.push(fetchRound(wants[state.i + queue.length]).catch(() => null)); };
+  const refill = () => { while (queue.length < Math.min(3, cfg.rounds - state.i)) queue.push(fetchRound(state.i + queue.length).catch(() => null)); };
   refill();
   current = await queue.shift();
   if (!current) {
-    try { current = await fetchRound(wants[state.i]); } catch (e2) {
+    try { current = await fetchRound(state.i); } catch (e2) {
       $("loading").classList.add("hidden"); $("err").textContent = "Couldn't load a chart: " + e2.message + ". Retrying in 3s…";
       $("err").classList.remove("hidden"); setTimeout(loadRound, 3000); return;
     }
@@ -315,8 +331,6 @@ async function loadRound() {
 
 function updateHud() {
   $("hRound").textContent = `${Math.min(state.i + 1, cfg.rounds)}/${cfg.rounds}`;
-  $("hYou").textContent = pct(state.you); $("hBot").textContent = pct(state.bot);
-  $("hYou").style.color = state.you >= 0 ? "var(--up)" : "var(--down)"; $("hBot").style.color = state.bot >= 0 ? "var(--up)" : "var(--down)";
 }
 const fmtPts = (x) => (x > 0 ? "+" : "") + x;
 const botName = () => "Quant bot";
@@ -325,58 +339,64 @@ const pct = (x) => (x >= 0 ? "+" : "") + (x * 100).toFixed(1) + "%";
 $("bUp").onclick = () => setDir("buy");
 $("bDn").onclick = () => setDir("short");
 $("bSubmit").onclick = () => { if (direction && conviction) guess(direction); };
-const DIR = { buy: 1, short: -1 };
-const isRight = (act, made) => (act === "buy" ? made : !made);
-const pnl = (act, conv, r) => DIR[act] * conv * r;
 // return relative to the stock's own index (the same ratio the dashed RS line tracks): (1+stock)/(1+index) - 1
 const relRet = (a) => (1 + a.fwdReturn) / (1 + a.idxFwdReturn) - 1;
 
-async function guess(act) {
+function guess(act) {
   if (locked || !current || !conviction) return;
   locked = true; $("bUp").disabled = $("bDn").disabled = true; $("bSubmit").disabled = true;
-  const r = await fetch("/api/reveal", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: current.token }) });
-  const ans = await r.json();
-  const b = ans.bot;
-  const youRight = isRight(act, ans.madeMoney), botRight = isRight(b.act, ans.madeMoney);
-  const yp = pnl(act, conviction, ans.fwdReturn), bp = pnl(b.act, b.conv, ans.fwdReturn);
-  const rr = relRet(ans), beat = rr > 0;
-  const ypr = pnl(act, conviction, rr), bpr = pnl(b.act, b.conv, rr);
-  state.you += yp; state.bot += bp; state.youRel += ypr; state.botRel += bpr;
-  state.log.push({ round: { ...current, token: undefined }, ans, rel: rr,
-    you: { act, conv: conviction, right: youRight, pts: yp, relPts: ypr, relRight: isRight(act, beat) },
-    bot: { ...b, right: botRight, pts: bp, relPts: bpr, relRight: isRight(b.act, beat) }, horizon: current.horizon });
-  advance();   // no feedback mid-game: results, P&L and charts stay hidden until the final screen
-}
-
-function showReveal(a, you, bot) {
-  const call = (c) => (c.act === "buy" ? `▲ buy ${c.conv}×` : `▼ short ${c.conv}×`);
-  const res = (c) => pct(c.pts);
-  const last = state.i + 1 >= cfg.rounds;
-  $("controls").classList.add("hidden");
-  $("reveal").innerHTML = `
-    <div class="who"><div class="nm">Mystery stock #${state.i + 1}</div><div class="tk">${LB[current.lookback]} chart · ${HZ[current.horizon]} hidden window</div>
-      <div class="dt">Company, index and dates are revealed<br>when the game ends.</div></div>
-    <div class="ret"><div class="l">Stock, hidden window</div><div class="v ${a.fwdReturn > 0 ? "pos" : "neg"}">${pct(a.fwdReturn)}</div>
-      <div class="s">Its index ${pct(a.idxFwdReturn)} · ${a.madeMoney ? "made money" : "lost money"}</div></div>
-    <div class="verdicts">
-      <div class="vd"><span style="color:var(--you)">You · ${call(you)}</span><span class="tag ${you.right ? "ok" : "no"}">${res(you)}</span></div>
-      <div class="vd"><span style="color:var(--bot)">${botName(bot)} · ${call(bot)}</span><span class="tag ${bot.right ? "ok" : "no"}">${res(bot)}</span></div>
-      ${bot.reason ? `<div style="font:12px var(--mono);color:var(--mute);line-height:1.5;padding:0 2px">“${bot.reason.replace(/</g, "&lt;")}”</div>` : ""}
-    </div>
-    <div class="next"><span><kbd>Enter</kbd> to continue</span><button id="bNext">${last ? "See final score →" : "Next chart →"}</button></div>`;
-  $("reveal").classList.remove("hidden");
-  $("bNext").onclick = advance;
+  // No answers on this device: the call is recorded, and the server scores the whole game at the end.
+  state.picks.push({ token: current.token, act, conv: conviction });
+  state.rounds.push({ ...current, token: undefined });
+  advance();
 }
 
 function advance() {
   state.i++;
-  if (state.i >= cfg.rounds) return showEnd();
+  if (state.i >= cfg.rounds) return finishGame();
   loadRound();
 }
 
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+let acct = { saved: false, player: null };
+
+async function finishGame() {
+  $("controls").classList.add("hidden");
+  $("loading").classList.remove("hidden"); $("loading").textContent = "Scoring your game…";
+  try {
+    const r = await fetch("/api/finish", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ picks: state.picks, player: store.get("bc_player") }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || "scoring failed");
+    if (j.playerToken) store.set("bc_player", j.playerToken);
+    acct = { saved: !!j.saved, player: j.player };
+    state.log = j.answers.map((ans, i) => {
+      const sc = j.scores[i], rd = state.rounds[i];
+      return { round: rd, ans, rel: relRet(ans), horizon: rd.horizon,
+        you: { act: sc.you.act, conv: sc.you.conv, right: sc.you.rightAbs, pts: sc.you.abs, relPts: sc.you.rel, relRight: sc.you.rightRel },
+        bot: { act: sc.bot.act, conv: sc.bot.conv, reason: ans.bot.reason, right: sc.bot.rightAbs, pts: sc.bot.abs, relPts: sc.bot.rel, relRight: sc.bot.rightRel } };
+    });
+    $("loading").classList.add("hidden");
+    showEnd();
+  } catch (e) {
+    $("loading").classList.add("hidden");
+    $("err").innerHTML = `Couldn't score this game: ${String(e.message).replace(/</g, "&lt;")}. <a href="#" id="retryFin" style="color:var(--accent)">Try again</a>`;
+    $("err").classList.remove("hidden");
+    $("retryFin").onclick = (ev) => { ev.preventDefault(); $("err").classList.add("hidden"); finishGame(); };
+  }
+}
+
 let endRel = true;   // end screen: levered return vs the stock's index by default; the button flips to absolute (stock) return
+const SCREENS = ["setup", "game", "end", "board"];
+function showOnly(name) {
+  SCREENS.forEach((id) => $(id).classList.toggle("hidden", id !== name));
+  $("hud").classList.toggle("hidden", name !== "game");
+  $("navBoard").classList.toggle("hidden", name === "game");
+  window.scrollTo(0, 0);
+}
+$("navBoard").onclick = () => openBoard();
+
 function showEnd() {
-  $("game").classList.add("hidden");
+  showOnly("end");
   const L = state.log, n = L.length;
   const PK = endRel ? "relPts" : "pts", RK = endRel ? "relRight" : "right";   // basis: levered P&L and "right" flag
   const retOf = (x) => (endRel ? x.rel : x.ans.fwdReturn);
@@ -405,6 +425,7 @@ function showEnd() {
       row(`${act === "buy" ? "▲ Buy" : "▼ Short"} ${c}×`, L.filter((x) => x.you.act === act && x.you.conv === c), true))).join("");
   $("end").innerHTML = `
     <h1>${verdict}</h1>
+    <div class="acct" id="acct" hidden></div>
     <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px"><p class="sub" style="margin:0">${n} charts · 2-year charts, 12-month hidden windows · levered P&amp;L (size × return), shown ${endRel ? "relative to each stock’s index" : "as absolute stock return"}</p>
       <div class="seg" id="levSeg" style="margin-left:auto"><button data-v="1" class="${endRel ? "on" : ""}">Vs index</button><button data-v="0" class="${endRel ? "" : "on"}">Absolute</button></div></div>
     <div class="scores">
@@ -427,11 +448,11 @@ function showEnd() {
     <div class="botnote"><b style="color:var(--ink)">Your opponent.</b> A modest contrarian. Every game is balanced to half winners and half losers, and in testing no chart feature (momentum, relative strength, trend, volatility) called direction much better than a coin flip. So the bot buys charts that have sold off from their high or sit below their short-term average, shorts ones stretched far above it, and keeps its size small. Its call is locked in before yours.</div>
     <div style="margin-top:22px;display:flex;gap:10px"><button class="go" id="again">Play again</button>
       <button class="go" id="settings" style="background:transparent;color:var(--ink);border:1px solid var(--line2)">Change settings</button></div>`;
-  $("end").classList.remove("hidden");
+  renderAcct();
   $("end").querySelectorAll("tr.clk").forEach((tr) => (tr.onclick = () => openModal(+tr.dataset.i)));
   $("levSeg").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; endRel = b.dataset.v === "1"; showEnd(); };
   $("again").onclick = () => $("start").onclick();
-  $("settings").onclick = () => { $("end").classList.add("hidden"); $("hud").classList.add("hidden"); $("setup").classList.remove("hidden"); };
+  $("settings").onclick = () => showOnly("setup");
 }
 
 function openModal(i) {
@@ -471,6 +492,81 @@ document.addEventListener("keydown", (e) => {
 
 /* ---------- Chart (hand-drawn SVG, one overlaid panel) ---------- */
 let W = 1080, PADL = 16, PADR = 62, TOP = 40, BOT = 528, VOLH = 96, CH = 552, MOBILE = false;
+// ---------- accounts and leaderboard ----------
+const esc = (x) => String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const COUNTRIES = [["CA", "Canada"], ["US", "United States"], ["GB", "United Kingdom"], ["AU", "Australia"], ["DE", "Germany"], ["FR", "France"], ["IN", "India"], ["SG", "Singapore"], ["HK", "Hong Kong"], ["CH", "Switzerland"], ["NL", "Netherlands"], ["JP", "Japan"], ["BR", "Brazil"], ["MX", "Mexico"], ["ZZ", "Other"]];
+const cname = (c) => (COUNTRIES.find((x) => x[0] === c) || [0, c || "—"])[1];
+const countryOpts = (sel) => COUNTRIES.map(([c, n]) => `<option value="${c}" ${c === (sel || "ZZ") ? "selected" : ""}>${n}</option>`).join("");
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : undefined);
+  const j = await r.json().catch(() => ({})); return { ok: r.ok, j };
+}
+
+function renderAcct() {
+  const el = $("acct"); if (!el) return;
+  if (!acct.player && !acct.saved) { el.hidden = true; return; }   // leaderboard not switched on
+  el.hidden = false;
+  const pl = acct.player || {};
+  if (pl.username) {
+    el.innerHTML = `<div class="row"><span>${acct.saved ? "Saved to the leaderboard as" : "Playing as"} <b>@${esc(pl.username)}</b>.</span><button class="btn2" id="acBoard">View leaderboard</button></div>`;
+    $("acBoard").onclick = () => openBoard();
+    return;
+  }
+  el.innerHTML = `<div><b>Want to be on the leaderboard?</b> You're playing as a guest. Pick a name and this game, and your next ones, count.</div>
+    <div class="row"><input id="acName" maxlength="16" placeholder="username" autocapitalize="off" autocomplete="off" spellcheck="false"><select id="acCountry" aria-label="Country">${countryOpts(pl.country)}</select><button class="go" id="acClaim">Claim name</button></div>
+    <div class="mutes" id="acMsg">3–16 letters, numbers or underscores. No email needed.</div>
+    <div class="mutes">Already have a name? <a href="#" id="acLogin" style="color:var(--accent)">Log in with your recovery code</a></div>`;
+  $("acClaim").onclick = async () => {
+    const msg = $("acMsg"); msg.style.color = ""; msg.textContent = "Claiming…";
+    const { ok, j } = await api("/api/player", { action: "claim", token: store.get("bc_player"), username: $("acName").value, country: $("acCountry").value });
+    if (!ok) { msg.style.color = "var(--down)"; msg.textContent = j.error || "couldn't claim that name"; return; }
+    acct.player = { username: j.username, country: j.country }; acct.saved = true;
+    $("acct").innerHTML = `<div><b>You're @${esc(j.username)}.</b> Save this recovery code now. It's shown once, and it's the only way to log in on another device or after clearing your browser.</div>
+      <div class="codebox" id="rcode">${esc(j.code)}</div>
+      <div class="row"><button class="btn2" id="acCopy">Copy code</button><button class="go" id="acDone">I've saved it</button></div>`;
+    $("acCopy").onclick = () => { try { navigator.clipboard.writeText(j.code); $("acCopy").textContent = "Copied"; } catch (e) {} };
+    $("acDone").onclick = () => renderAcct();
+  };
+  $("acLogin").onclick = (e) => { e.preventDefault(); openBoard(null, true); };
+}
+
+async function openBoard(scope, showLogin) {
+  showOnly("board");
+  const el = $("board"); el.innerHTML = `<p class="mutes">Loading…</p>`;
+  const tok = store.get("bc_player");
+  let me = null;
+  if (tok) { const r = await api("/api/player", { action: "me", token: tok }); me = r.j.player || null; }
+  scope = scope || "global";
+  const country = me && me.country && me.country !== "ZZ" ? me.country : null;
+  const q = `/api/leaderboard?scope=${scope}${scope === "country" ? "&country=" + country : ""}${tok ? "&token=" + encodeURIComponent(tok) : ""}`;
+  const { ok, j } = await api(q);
+  if (!ok) { el.innerHTML = `<h1>Leaderboard</h1><p class="mutes">Couldn't load it right now.</p><button class="go" id="bkHome">Back</button>`; $("bkHome").onclick = () => showOnly("setup"); return; }
+  if (j.enabled === false) { el.innerHTML = `<h1>Leaderboard</h1><p class="mutes">The leaderboard isn't switched on yet.</p><button class="go" id="bkHome">Back</button>`; $("bkHome").onclick = () => showOnly("setup"); return; }
+  const pctS = (v) => (v >= 0 ? "+" : "") + (v * 100).toFixed(1) + "%";
+  const rows = j.rows.map((r) => `<tr class="${r.you ? "me" : ""}"><td>${r.rank}</td><td>@${esc(r.name)}</td><td>${esc(cname(r.country))}</td><td>${r.games}</td><td class="${r.rel >= 0 ? "ok" : "no"}">${pctS(r.rel)}</td><td class="${r.abs >= 0 ? "ok" : "no"}">${pctS(r.abs)}</td></tr>`).join("");
+  const youLine = !j.you ? "" : j.you.rank ? `<p class="mutes">You're ranked <b style="color:var(--ink)">#${j.you.rank}</b> of ${j.you.of} ${scope === "country" ? "in " + esc(cname(country)) : "worldwide"}.</p>`
+    : `<p class="mutes">Play ${Math.max(1, j.you.needed - j.you.games)} more game${j.you.needed - j.you.games === 1 ? "" : "s"} to appear on the board (${j.you.needed} needed).</p>`;
+  el.innerHTML = `<h1>Leaderboard</h1>
+    <p class="sub">Average levered return per round, over each player's last ${j.window} games. You appear after ${j.minGames} games. Ranked on return vs the index.</p>
+    <div class="lbtabs"><div class="seg" id="lbSeg"><button data-s="global" class="${scope === "global" ? "on" : ""}">Global</button>${country ? `<button data-s="country" class="${scope === "country" ? "on" : ""}">${esc(cname(country))}</button>` : ""}</div></div>
+    ${youLine}
+    <div class="tablewrap"><table><thead><tr><th>#</th><th>Player</th><th>Country</th><th>Games</th><th>Vs index / round</th><th>Absolute / round</th></tr></thead><tbody>${rows || `<tr><td colspan="6" style="color:var(--dim)">Nobody is on the board yet. Claim a name after your next game.</td></tr>`}</tbody></table></div>
+    <div id="loginBox" class="acct" style="margin-top:20px" ${showLogin ? "" : "hidden"}>
+      <div><b>Log in</b> with your username and recovery code.</div>
+      <div class="row"><input id="lgName" placeholder="username" autocapitalize="off" autocomplete="off" spellcheck="false"><input id="lgCode" placeholder="XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false"><button class="go" id="lgGo">Log in</button></div>
+      <div class="mutes" id="lgMsg"></div></div>
+    <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:10px"><button class="go" id="bkPlay">Play a game</button>${tok && me && me.username ? "" : `<button class="btn2" id="bkLogin">Log in</button>`}</div>`;
+  $("lbSeg").onclick = (e) => { const b = e.target.closest("button"); if (b) openBoard(b.dataset.s); };
+  $("bkPlay").onclick = () => showOnly("setup");
+  if ($("bkLogin")) $("bkLogin").onclick = () => { $("loginBox").hidden = false; $("lgName").focus(); };
+  $("lgGo").onclick = async () => {
+    const m = $("lgMsg"); m.style.color = ""; m.textContent = "Checking…";
+    const r = await api("/api/player", { action: "login", username: $("lgName").value, code: $("lgCode").value });
+    if (!r.ok) { m.style.color = "var(--down)"; m.textContent = r.j.error || "couldn't log in"; return; }
+    store.set("bc_player", r.j.token); openBoard();
+  };
+}
+
 const lastDraw = new Map();   // svg -> args, so charts redraw at the right size on rotate/resize
 function layoutFor(svg) {
   const w = Math.round((svg.parentElement && svg.parentElement.clientWidth) || 1080);
