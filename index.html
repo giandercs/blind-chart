@@ -45,6 +45,10 @@
   .rules{font-size:13.5px;color:var(--mute);line-height:1.6;border-top:1px solid var(--line);padding-top:18px}
   .rules b{color:var(--ink);font-weight:600}
   /* accounts + leaderboard */
+  .navbtn+.navbtn{margin-left:8px}
+  .ins{border:1px solid var(--line2);border-radius:10px;padding:12px 14px;margin:0 0 10px}
+  .ins b{display:block;margin-bottom:4px} .ins.warn{border-left:3px solid #f0626b} .ins.ok{border-left:3px solid #3ecf8e}
+  .ins p{margin:0;color:var(--mute);font-size:13px;line-height:1.5}
   .navbtn{margin-left:auto;background:transparent;border:1px solid var(--line2);color:var(--ink);font:500 13px var(--sans);padding:9px 14px;border-radius:8px;cursor:pointer}
   .navbtn:hover{border-color:var(--mute)}
   .acct{border:1px solid var(--line2);background:#0f1318;border-radius:10px;padding:14px 16px;margin:0 0 18px;display:grid;gap:10px;font-size:14px;line-height:1.5}
@@ -181,6 +185,7 @@
   <header>
     <div class="brand"><svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#151c2b"/><rect x="6" y="9" width="3.5" height="9" fill="#5b8cff"/><rect x="11.5" y="6" width="3.5" height="11" fill="#ff5fa8"/><rect x="17" y="8" width="3.5" height="10" fill="#5b8cff"/></svg>Blind Chart</div>
     <button class="navbtn" id="navBoard">Leaderboard</button>
+    <button class="navbtn hidden" id="navStats">My stats</button>
     <div class="hud hidden" id="hud">
       <span>Round <b id="hRound">1/10</b></span>
       <span class="y hidden">You P&amp;L <b id="hYou">0.0%</b></span>
@@ -256,6 +261,7 @@
   <!-- END -->
   <section class="card end hidden" id="end"></section>
   <section class="card end hidden" id="board"></section>
+  <section class="card end hidden" id="stats"></section>
   <div class="modal hidden" id="modal"><div class="card box" id="mbox"></div></div>
 </div>
 
@@ -387,14 +393,17 @@ async function finishGame() {
 }
 
 let endRel = true;   // end screen: levered return vs the stock's index by default; the button flips to absolute (stock) return
-const SCREENS = ["setup", "game", "end", "board"];
+const SCREENS = ["setup", "game", "end", "board", "stats"];
 function showOnly(name) {
   SCREENS.forEach((id) => $(id).classList.toggle("hidden", id !== name));
   $("hud").classList.toggle("hidden", name !== "game");
   $("navBoard").classList.toggle("hidden", name === "game");
+  $("navStats").classList.toggle("hidden", name === "game" || !store.get("bc_player"));
   window.scrollTo(0, 0);
 }
 $("navBoard").onclick = () => openBoard();
+$("navStats").onclick = () => openStats();
+if (store.get("bc_player")) $("navStats").classList.remove("hidden");
 
 function showEnd() {
   showOnly("end");
@@ -519,6 +528,52 @@ async function api(path, body) {
   const j = await r.json().catch(() => ({})); return { ok: r.ok, j };
 }
 
+// ---- My stats: private to the signed-in player ----
+async function openStats() {
+  showOnly("stats");
+  const el = $("stats"); el.innerHTML = `<p class="mutes">Crunching your calls…</p>`;
+  const tok = store.get("bc_player");
+  const back = `<div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:10px"><button class="go" id="stPlay">Play a game</button><button class="btn2" id="stBoard">Leaderboard</button></div>`;
+  const wire = () => { $("stPlay").onclick = () => showOnly("setup"); $("stBoard").onclick = () => openBoard(); };
+  if (!tok) { el.innerHTML = `<h1>My stats</h1><p class="mutes">Play a game, or log in from the leaderboard, to see your stats.</p>${back}`; return wire(); }
+  const { ok, j } = await api(`/api/stats?token=${encodeURIComponent(tok)}`);
+  if (!ok || j.enabled === false) { el.innerHTML = `<h1>My stats</h1><p class="mutes">${esc(j.error || "Couldn't load your stats right now.")}</p>${back}`; return wire(); }
+  const who = j.player && j.player.username ? "@" + esc(j.player.username) : "you";
+  if (!j.ready) {
+    el.innerHTML = `<h1>My stats</h1><p class="sub">Where ${who} miss, your biases, and what to change. Built from every call you make from now on.</p>
+      <p class="mutes">${j.setup ? "Stats aren't switched on yet." : `You have <b style="color:var(--ink)">${j.calls}</b> logged call${j.calls === 1 ? "" : "s"}. Your stats appear at ${j.needed} (two 10-chart games), and sharpen the more you play.`}</p>${back}`;
+    return wire();
+  }
+  const P = (v) => (v == null ? "–" : Math.round(v * 100) + "%");
+  const cls = (v) => (v == null ? "" : v >= 0.5 ? "ok" : "no");
+  const cards = (list, empty) => list.length ? list.map((x) => `<div class="ins ${x.tone}"><b>${esc(x.title)}</b><p>${esc(x.text)}</p></div>`).join("") : `<p class="mutes">${empty}</p>`;
+  const H3 = (t) => `<h3 style="font:500 11px var(--mono);color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin:24px 0 10px">${t}</h3>`;
+  const hz = [3, 6, 12].map((h) => { const s = j.horizons[h]; return `<div class="sc"><div class="l">${h} months${h === 12 ? " (scored)" : ""}</div><div class="v ${cls(s.hit)}">${P(s.hit)}</div><div class="s">right · ${s.pnl == null ? "–" : pct(s.pnl)} per call vs index · ${s.n} calls</div></div>`; }).join("");
+  const conv = j.conviction.map((c) => `<tr><td>${c.conv}×</td><td>${c.n}</td><td class="${cls(c.hit)}">${P(c.hit)}</td><td>${c.pnl == null ? "–" : pct(c.pnl)}</td></tr>`).join("");
+  let feat = "", last = "";
+  for (const g of j.groups) {
+    if (g.feature !== last) { feat += `<tr><td colspan="6" style="color:var(--mute);font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding-top:12px">${esc(g.feature)}</td></tr>`; last = g.feature; }
+    feat += `<tr><td>${esc(g.label)}</td><td>${g.n}</td><td>${g.n ? P(g.buyShare) : "–"}</td>${[3, 6, 12].map((h) => `<td class="${g.h[h].n >= 5 ? cls(g.h[h].hit) : ""}">${g.h[h].n >= 5 ? P(g.h[h].hit) : "–"}</td>`).join("")}</tr>`;
+  }
+  const adv = [3, 6, 12].map((h) => `<h4 style="margin:14px 0 8px;font-size:14px">Over ${h} months</h4>${cards(j.notes.advice[h], "Nothing stands out yet at this length. Keep playing and patterns will show up here.")}`).join("");
+  el.innerHTML = `<h1>My stats</h1>
+    <p class="sub">${who === "you" ? "Your" : who + "'s"} last ${j.calls} calls, all measured against each stock's own index. Only you can see this page. A pattern is flagged only when there are enough calls behind it to be more than luck.</p>
+    ${H3("Where you miss: the same calls held 3, 6 and 12 months")}
+    <div class="scores">${hz}</div>
+    ${j.turns.n ? `<p class="mutes" style="margin:0 0 12px">${j.turns.faded} call${j.turns.faded === 1 ? " was" : "s were"} right at 3 months but wrong by 12. ${j.turns.early} started wrong and came good by 12.</p>` : ""}
+    ${cards(j.notes.horizon, "")}
+    ${H3("Your biases")}
+    <p class="mutes" style="margin:0 0 10px">You buy ${P(j.direction.buyShare)} of charts (fair is 50%: every game is half winners, half losers). Buys right ${P(j.direction.buy.hit)} · shorts right ${P(j.direction.short.hit)} at 12 months.</p>
+    ${cards(j.notes.bias, "No strong bias detected yet.")}
+    <div class="tablewrap"><table style="margin:6px 0 0"><thead><tr><th>Size</th><th>Calls</th><th>Right at 12m</th><th>P&amp;L per call</th></tr></thead><tbody>${conv}</tbody></table></div>
+    ${H3("What to do better")}
+    ${adv}
+    ${H3("Every chart type, in detail")}
+    <div class="tablewrap"><table><thead><tr><th>Charts that…</th><th>Calls</th><th>You bought</th><th>Right 3m</th><th>Right 6m</th><th>Right 12m</th></tr></thead><tbody>${feat}</tbody></table></div>
+    ${back}`;
+  wire();
+}
+
 function renderAcct() {
   const el = $("acct"); if (!el) return;
   if (!acct.player && !acct.saved) { el.hidden = true; return; }   // leaderboard not switched on
@@ -573,9 +628,10 @@ async function openBoard(scope, showLogin) {
       <div><b>Log in</b> with your username and recovery code.</div>
       <div class="row"><input id="lgName" placeholder="username" autocapitalize="off" autocomplete="off" spellcheck="false"><input id="lgCode" placeholder="XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false"><button class="go" id="lgGo">Log in</button></div>
       <div class="mutes" id="lgMsg"></div></div>
-    <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:10px"><button class="go" id="bkPlay">Play a game</button>${tok && me && me.username ? "" : `<button class="btn2" id="bkLogin">Log in</button>`}</div>`;
+    <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:10px"><button class="go" id="bkPlay">Play a game</button>${tok ? `<button class="btn2" id="bkStats">My stats</button>` : ""}${tok && me && me.username ? "" : `<button class="btn2" id="bkLogin">Log in</button>`}</div>`;
   $("lbSeg").onclick = (e) => { const b = e.target.closest("button"); if (b) openBoard(b.dataset.s); };
   $("bkPlay").onclick = () => showOnly("setup");
+  if ($("bkStats")) $("bkStats").onclick = () => openStats();
   if ($("bkLogin")) $("bkLogin").onclick = () => { $("loginBox").hidden = false; $("lgName").focus(); };
   $("lgGo").onclick = async () => {
     const m = $("lgMsg"); m.style.color = ""; m.textContent = "Checking…";

@@ -50,6 +50,16 @@ module.exports = async (req, res) => {
           hits_rel: sc.filter((r) => r.you.rightRel).length, hits_abs: sc.filter((r) => r.you.rightAbs).length,
           win_rel: sc.reduce((t, r) => t + Math.max(0, r.you.rel), 0), loss_rel: sc.reduce((t, r) => t + Math.max(0, -r.you.rel), 0) });
         saved = true;
+        // log every call for the player's stats page (needs the calls table; a failure here never blocks the game)
+        try {
+          await db.insertCalls(rounds.map(({ a: ans, p: pk }) => {
+            const c = ans.checks || {}, f = ans.feat || {};
+            return { player_id: row.id, game_id: gid, idx: ans.idx, symbol: ans.symbol, index_name: ans.indexName, act: pk.act, conv: pk.conv,
+              r3: c[3] ? c[3].fwdReturn : null, i3: c[3] ? c[3].idxFwdReturn : null, r6: c[6] ? c[6].fwdReturn : null, i6: c[6] ? c[6].idxFwdReturn : null,
+              r12: ans.fwdReturn, i12: ans.idxFwdReturn,
+              f_ret2y: f.ret2y ?? null, f_offhigh: f.offHigh ?? null, f_stretch: f.stretch ?? null, f_rs6m: f.rs6m ?? null, f_vol: f.vol ?? null, f_voltrend: f.volTrend ?? null };
+          }));
+        } catch (e) { console.error("[finish] calls", e.message); }
       }
       player = { username: row.username || null, country: row.country || null };
     } catch (e) { console.error("[finish]", e.message); }

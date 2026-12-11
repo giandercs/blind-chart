@@ -50,3 +50,29 @@ grant all on players, games, used_tokens to service_role;
 -- Added Dec 2026 for slugging. Safe to run on an existing database:
 alter table games add column if not exists win_rel double precision;
 alter table games add column if not exists loss_rel double precision;
+
+-- Added Dec 2026: one row per call, for each player's private stats page. Safe to run on an existing database.
+create table if not exists calls (
+  id bigint generated always as identity primary key,
+  player_id uuid not null references players(id) on delete cascade,
+  game_id text not null,
+  idx int not null,
+  symbol text,
+  index_name text,
+  act text not null,              -- buy | short
+  conv int not null,              -- 1, 2, 3
+  r3 double precision, i3 double precision,    -- stock and index return 3 months after entry
+  r6 double precision, i6 double precision,    -- 6 months
+  r12 double precision, i12 double precision,  -- 12 months (the scored window)
+  f_ret2y double precision,       -- what the visible chart looked like at entry
+  f_offhigh double precision,
+  f_stretch double precision,
+  f_rs6m double precision,
+  f_vol double precision,
+  f_voltrend double precision,
+  created_at timestamptz not null default now()
+);
+create index if not exists calls_player_time on calls (player_id, created_at desc);
+alter table calls enable row level security;
+revoke all on calls from anon, authenticated;
+grant all on calls to service_role;

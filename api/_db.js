@@ -22,7 +22,7 @@ async function rest(method, path, body, prefer) {
   return { status: res.status, ok: res.ok, json };
 }
 
-const mem = { players: new Map(), games: [], nonces: new Set() };
+const mem = { players: new Map(), games: [], nonces: new Set(), calls: [] };
 const sb = {
   async createPlayer(country) {
     const r = await rest("POST", "players", { country }, "return=representation");
@@ -77,6 +77,21 @@ const sb = {
     if (!r.ok) throw new Error("db recentGames " + r.status);
     return r.json.map((g) => ({ player_id: g.player_id, rounds: g.rounds, total_rel: +g.total_rel, total_abs: +g.total_abs, hits_rel: +g.hits_rel || 0, hits_abs: +g.hits_abs || 0, win_rel: g.win_rel == null ? null : +g.win_rel, loss_rel: g.loss_rel == null ? null : +g.loss_rel, created_at: g.created_at, username: g.players.username, country: g.players.country }));
   },
+  // one row per call, for the player's stats page. Throws if the calls table is missing (caller logs it).
+  async insertCalls(rows) {
+    const r = await rest("POST", "calls", rows, "return=minimal");
+    if (!r.ok) throw new Error("db insertCalls " + r.status);
+  },
+  async playerCalls(pid) {
+    const r = await rest("GET", `calls?player_id=eq.${encodeURIComponent(pid)}&select=act,conv,index_name,r3,i3,r6,i6,r12,i12,f_ret2y,f_offhigh,f_stretch,f_rs6m,f_vol,f_voltrend,created_at&order=created_at.desc&limit=3000`);
+    if (!r.ok) throw new Error("db playerCalls " + r.status);
+    return r.json;
+  },
+  async allCalls() {   // everyone's calls: base rates for "what charts like this actually did"
+    const r = await rest("GET", "calls?select=index_name,r3,i3,r6,i6,r12,i12,f_ret2y,f_offhigh,f_stretch,f_rs6m,f_vol,f_voltrend&order=created_at.desc&limit=20000");
+    if (!r.ok) throw new Error("db allCalls " + r.status);
+    return r.json;
+  },
 };
 const memory = {
   async createPlayer(country) { const p = { id: crypto.randomUUID(), country, username: null, username_lower: null, recovery_hash: null, recovery_salt: null, fail_count: 0, fail_at: null }; mem.players.set(p.id, p); return p; },
@@ -92,6 +107,9 @@ const memory = {
   async countRecentGames(pid, since) { return mem.games.filter((g) => g.player_id === pid && g.created_at >= since).length; },
   async insertGame(row) { mem.games.push({ ...row, created_at: new Date().toISOString() }); },
   async countGames(pid) { return mem.games.filter((g) => g.player_id === pid).length; },
+  async insertCalls(rows) { rows.forEach((r) => mem.calls.push({ ...r, created_at: new Date().toISOString() })); },
+  async playerCalls(pid) { return mem.calls.filter((c) => c.player_id === pid).reverse(); },
+  async allCalls() { return mem.calls.slice().reverse(); },
   async recentGames() {
     return mem.games.filter((g) => mem.players.get(g.player_id).username).slice().reverse()
       .map((g) => ({ ...g, username: mem.players.get(g.player_id).username, country: mem.players.get(g.player_id).country }));
@@ -102,7 +120,7 @@ const memory = {
 async function probe() {
   if (MEMORY) return { configured: true, mode: "memory" };
   const out = { configured: true, urlLooksRight: /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(SB_URL), keyKind: SB_KEY.startsWith("sb_secret_") ? "secret" : SB_KEY.startsWith("sb_publishable_") ? "PUBLISHABLE (wrong key)" : SB_KEY.startsWith("eyJ") ? "jwt" : "unknown" };
-  for (const t of ["players", "games", "used_tokens"]) {
+  for (const t of ["players", "games", "used_tokens", "calls"]) {
     try { const r = await rest("GET", `${t}?select=*&limit=1`); out[t] = r.status + (r.ok ? " ok" : " " + String((r.json && (r.json.message || r.json.hint)) || "").slice(0, 120)); }
     catch (e) { out[t] = "fetch failed: " + String(e.message).slice(0, 80); }
   }

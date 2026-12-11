@@ -94,6 +94,21 @@ async function buildRound(lookback, horizon, want, relaxed, meta) {
     idxFwdReturn: idxExit / idxEntry - 1,
     madeMoney: exit > entry,
     // the same position held for shorter windows (trading days after entry): 3 and 6 months
+    // what the visible chart looked like at entry, for the player's stats page (revealed only after the game)
+    feat: (() => {
+      const e = lookback - 1, cl = win.slice(0, lookback).map((r) => r.c);
+      const lr = []; for (let i = Math.max(1, e - 62); i <= e; i++) lr.push(Math.log(cl[i] / cl[i - 1]));
+      const mu = lr.reduce((a, b) => a + b, 0) / lr.length;
+      const sd = Math.sqrt(lr.reduce((a, b) => a + (b - mu) ** 2, 0) / Math.max(1, lr.length - 1));
+      return {
+        ret2y: cl[e] / cl[0] - 1,
+        offHigh: cl[e] / Math.max(...cl) - 1,
+        stretch: ma50[e] ? price[e] / ma50[e] - 1 : null,
+        rs6m: rel[e] / rel[Math.max(0, e - 126)] - 1,
+        vol: sd * Math.sqrt(252),
+        volTrend: vol.slice(e - 20, e + 1).reduce((a, b) => a + b, 0) / 21,
+      };
+    })(),
     checks: Object.fromEntries([[3, 63], [6, 126]].map(([m, d]) => {
       const k = Math.min(lookback - 1 + d, win.length - 1);
       return [m, { fwdReturn: win[k].c / entry - 1, idxFwdReturn: winIx[k] / idxEntry - 1, date: win[k].d }];
