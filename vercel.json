@@ -1,9 +1,25 @@
 {
   "functions": {
-    "api/round.js": { "includeFiles": "{data/**,scripts/universe.json}" },
-    "api/health.js": { "includeFiles": "{data/_index.json,scripts/universe.json}" },
-    "api/finish.js": { "includeFiles": "scripts/universe.json" },
-    "api/player.js": { "includeFiles": "scripts/universe.json" },
-    "api/leaderboard.js": { "includeFiles": "scripts/universe.json" }
-  }
+    "api/round.js": {
+      "includeFiles": "{data/**,scripts/universe.json}"
+    },
+    "api/health.js": {
+      "includeFiles": "{data/_index.json,scripts/universe.json}"
+    },
+    "api/finish.js": {
+      "includeFiles": "scripts/universe.json"
+    },
+    "api/player.js": {
+      "includeFiles": "scripts/universe.json"
+    },
+    "api/leaderboard.js": {
+      "includeFiles": "scripts/universe.json"
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/health",
+      "schedule": "17 9 * * *"
+    }
+  ]
 }
