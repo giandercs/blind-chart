@@ -29,7 +29,8 @@ module.exports = async (req, res) => {
     const games = await db.recentGames();                       // newest first
     const by = new Map();
     for (const g of games) {
-      const e = by.get(g.player_id) || { id: g.player_id, name: g.username, country: g.country, n: 0, rel: 0, abs: 0, hits: 0, rounds: 0, win: 0, loss: 0, nWin: 0, nLoss: 0 };
+      const e = by.get(g.player_id) || { id: g.player_id, name: g.username, country: g.country, n: 0, total: 0, rel: 0, abs: 0, hits: 0, rounds: 0, win: 0, loss: 0, nWin: 0, nLoss: 0 };
+      e.total++;
       if (e.n < WINDOW) {
         e.n++; e.rel += g.total_rel / g.rounds; e.abs += g.total_abs / g.rounds; e.hits += g.hits_rel || 0; e.rounds += g.rounds;
         if (g.win_rel != null && g.loss_rel != null) {
@@ -46,7 +47,7 @@ module.exports = async (req, res) => {
     const country = q.scope === "country" ? String(q.country || "").toUpperCase() : null;
     if (country) all = all.filter((e) => e.country === country);
     all.sort((a, b) => b.score - a.score || b.rel - a.rel);
-    const rows = all.slice(0, 50).map((e, i) => ({ rank: i + 1, name: e.name, country: e.country, games: e.n, calls: e.rounds, score: e.score, hit: e.hit, slug: e.slug, rel: e.rel, abs: e.abs, you: e.id === me }));
+    const rows = all.slice(0, 50).map((e, i) => ({ rank: i + 1, name: e.name, country: e.country, games: e.total, scored: e.n, calls: e.rounds, score: e.score, hit: e.hit, slug: e.slug, rel: e.rel, abs: e.abs, you: e.id === me }));
     const mine = all.findIndex((e) => e.id === me);
     let you = null;
     if (me) {
