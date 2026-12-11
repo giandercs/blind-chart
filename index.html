@@ -372,6 +372,7 @@ async function finishGame() {
     state.log = j.answers.map((ans, i) => {
       const sc = j.scores[i], rd = state.rounds[i];
       return { round: rd, ans, rel: relRet(ans), horizon: rd.horizon,
+        at: { you: sc.you.at || null, bot: sc.bot.at || null },
         you: { act: sc.you.act, conv: sc.you.conv, right: sc.you.rightAbs, pts: sc.you.abs, relPts: sc.you.rel, relRight: sc.you.rightRel },
         bot: { act: sc.bot.act, conv: sc.bot.conv, reason: ans.bot.reason, right: sc.bot.rightAbs, pts: sc.bot.abs, relPts: sc.bot.rel, relRight: sc.bot.rightRel } };
     });
@@ -421,6 +422,21 @@ function showEnd() {
     const pl = signed ? `<td class="${sign(p)}">${pct(p)}</td>` : `<td style="color:var(--dim)">0.0% · ${avg > 0 ? "left gains on the table" : "dodged losses"}</td>`;
     return `<tr><td>${label}</td><td>${rows.length}</td><td>${hit}%</td><td class="${sign(avg)}">${pct(avg)}</td>${pl}</tr>`;
   };
+  // the same calls marked to market after 3, 6 and 12 months
+  const horizonTable = () => {
+    if (!L.every((x) => x.at.you && x.at.you[3] && x.at.you[6])) return "";
+    const pk = endRel ? "rel" : "abs", rk = endRel ? "rightRel" : "rightAbs", rr = endRel ? "relRet" : "fwd";
+    const at = (x, who, m) => (m === 12 ? { [pk]: x[who][PK], [rk]: x[who][RK], [rr]: retOf(x) } : x.at[who][m]);
+    const line = (m) => {
+      const y = L.reduce((a, x) => a + at(x, "you", m)[pk], 0), b = L.reduce((a, x) => a + at(x, "bot", m)[pk], 0);
+      const hit = Math.round((L.filter((x) => at(x, "you", m)[rk]).length / n) * 100);
+      const all = L.reduce((a, x) => a + at(x, "you", m)[rr], 0);
+      return `<tr${m === 12 ? ' style="font-weight:600"' : ""}><td>${m} months${m === 12 ? " (scored)" : ""}</td><td class="${sign(y)}">${pct(y)}</td><td>${hit}%</td><td class="${sign(b)}">${pct(b)}</td><td class="${sign(all)}">${pct(all)}</td></tr>`;
+    };
+    return `<h3 style="font:500 11px var(--mono);color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px">Same calls, shorter holds</h3>
+      <p class="mutes" style="margin:0 0 8px;font-size:12px">Your calls closed out after 3 and 6 months instead of 12 (${basis}). Only the 12-month result counts for the leaderboard, and only it is balanced 50/50.</p>
+      <div class="tablewrap"><table style="margin-bottom:26px"><thead><tr><th>Held for</th><th>You</th><th>Your hit rate</th><th>Quant bot</th><th>Buy everything 1×</th></tr></thead><tbody>${[3, 6, 12].map(line).join("")}</tbody></table></div>`;
+  };
   const byConv = ["buy", "short"].flatMap((act) => [1, 2, 3].map((c) =>
       row(`${act === "buy" ? "▲ Buy" : "▼ Short"} ${c}×`, L.filter((x) => x.you.act === act && x.you.conv === c), true))).join("");
   $("end").innerHTML = `
@@ -436,6 +452,7 @@ function showEnd() {
       <div class="sc"><div class="l">Buy everything 1× (${basis})</div><div class="v ${sign(longAll)}">${pct(longAll)}</div>
         <div class="s">${upAcc}% of these ${endRel ? "beat their index" : "made money"}</div></div>
     </div>
+    ${horizonTable()}
     <h3 style="font:500 11px var(--mono);color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px">Your calls by conviction</h3>
     <div class="tablewrap"><table style="margin-bottom:26px"><thead><tr><th>Call</th><th>Count</th><th>Hit rate</th><th>Avg ${endRel ? "return vs index" : "stock return"}</th><th>P&amp;L contribution</th></tr></thead><tbody>${byConv}</tbody></table></div>
     <div class="tablewrap"><table><thead><tr><th>#</th><th>Company <span style="text-transform:none;letter-spacing:0;color:var(--dim)">· click for chart</span></th><th>Timeline <span style="text-transform:none;letter-spacing:0;color:var(--dim)">start → entry → exit</span></th><th>Chart → window</th><th>Stock return</th><th>vs index</th><th>You</th><th>Opponent</th></tr></thead><tbody>

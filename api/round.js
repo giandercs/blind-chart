@@ -93,6 +93,11 @@ async function buildRound(lookback, horizon, want, relaxed, meta) {
     fwdReturn: exit / entry - 1,
     idxFwdReturn: idxExit / idxEntry - 1,
     madeMoney: exit > entry,
+    // the same position held for shorter windows (trading days after entry): 3 and 6 months
+    checks: Object.fromEntries([[3, 63], [6, 126]].map(([m, d]) => {
+      const k = Math.min(lookback - 1 + d, win.length - 1);
+      return [m, { fwdReturn: win[k].c / entry - 1, idxFwdReturn: winIx[k] / idxEntry - 1, date: win[k].d }];
+    })),
     future: { price: price.slice(lookback), rel: rel.slice(lookback), vol: vol.slice(lookback),
       open: open.slice(lookback), high: high.slice(lookback), low: low.slice(lookback),
       ma10: ma10.slice(lookback), ma21: ma21.slice(lookback), ma50: ma50.slice(lookback) },
