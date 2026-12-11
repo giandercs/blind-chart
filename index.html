@@ -585,6 +585,7 @@ async function openBoard(scope, showLogin) {
   };
 }
 
+let logScale = store.get("bc_log") !== "0";   // price axis: log by default, a tap on LOG/LIN flips it
 const lastDraw = new Map();   // svg -> args, so charts redraw at the right size on rotate/resize
 function layoutFor(svg) {
   const w = Math.round((svg.parentElement && svg.parentElement.clientWidth) || 1080);
@@ -605,6 +606,17 @@ window.addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTi
 const NS = "http://www.w3.org/2000/svg";
 function el(tag, attrs, parent) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent && parent.appendChild(n); return n; }
 
+// log axis: round values (1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8 × 10^k), kept only when they sit at least minGap px apart
+function logTicks(lo, hi, y, minGap) {
+  const out = []; let last = Infinity;
+  for (let k = Math.floor(Math.log10(lo)); k <= Math.ceil(Math.log10(hi)); k++)
+    for (const m of [1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8]) {
+      const v = +(m * Math.pow(10, k)).toPrecision(6);
+      if (v < lo || v > hi) continue;
+      if (last - y(v) >= minGap) { out.push(v); last = y(v); }
+    }
+  return out.length >= 2 ? out : niceTicks(lo, hi, 4);
+}
 function niceTicks(lo, hi, count) {
   const span = hi - lo, step0 = span / count, mag = Math.pow(10, Math.floor(Math.log10(step0)));
   const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => span / s <= count) || mag * 10;
@@ -649,8 +661,12 @@ function draw(r, ans, svg = $("chart"), full = false) {
   const priceTop = TOP, rsH = Math.round((BOT - TOP) * 0.17), priceBot = BOT - VOLH - rsH - 14;
   const rsTop = priceBot + 6, rsBot = rsTop + rsH;
   const pv = []; bars.forEach((b) => { pv.push(b.h, b.l); [b.m10, b.m21, b.m50].forEach((m) => m != null && pv.push(m)); });
-  let lo = Math.min(...pv), hi = Math.max(...pv); const pad = (hi - lo) * 0.05 || 1; lo -= pad; hi += pad;
-  const y = (v) => priceBot - ((v - lo) / (hi - lo)) * (priceBot - priceTop);
+  let lo = Math.min(...pv), hi = Math.max(...pv);
+  if (logScale) { const lp = Math.log(hi / lo) * 0.05 || 0.02; lo /= Math.exp(lp); hi *= Math.exp(lp); }
+  else { const pad = (hi - lo) * 0.05 || 1; lo -= pad; hi += pad; }
+  const y = logScale
+    ? (v) => priceBot - (Math.log(v / lo) / Math.log(hi / lo)) * (priceBot - priceTop)
+    : (v) => priceBot - ((v - lo) / (hi - lo)) * (priceBot - priceTop);
   const rv = bars.map((b) => b.rel); let rlo = Math.min(...rv, 100), rhi = Math.max(...rv, 100); const rp = (rhi - rlo) * 0.08 || 1; rlo -= rp; rhi += rp;
   const yr = (v) => rsBot - ((v - rlo) / (rhi - rlo)) * (rsBot - rsTop);
   const vMax = Math.max(...bars.map((b) => b.v)) * 1.05;
@@ -671,12 +687,20 @@ function draw(r, ans, svg = $("chart"), full = false) {
     el("text", { x: lx + 19, y: 17, class: "ptitle" }, legG).textContent = t;
     lx += (MOBILE ? 28 : 36) + t.length * (MOBILE ? 6.9 : 7.1);
   });
+  const sw = el("g", { style: "cursor:pointer" }, svg);
+  // desktop: "LOG · LIN" with the active one lit; phone: just the active mode, tucked over the price-axis column
+  const swW = MOBILE ? 34 : 76, swX = MOBILE ? W - swW - 3 : W - PADR - swW;
+  el("rect", { x: swX, y: 4, width: swW, height: 18, rx: 4, fill: "#151a22", stroke: "#262c35" }, sw);
+  el("text", { x: swX + swW / 2, y: 17, "text-anchor": "middle", class: "ptitle" }, sw).innerHTML = MOBILE
+    ? `<tspan style="fill:var(--ink)">${logScale ? "LOG" : "LIN"}</tspan>`
+    : `<tspan style="fill:${logScale ? "var(--ink)" : "var(--dim)"}">LOG</tspan> · <tspan style="fill:${logScale ? "var(--dim)" : "var(--ink)"}">LIN</tspan>`;
+  sw.onclick = () => { logScale = !logScale; store.set("bc_log", logScale ? "1" : "0"); for (const [s2, args] of lastDraw) if (document.body.contains(s2)) draw(...args); };
 
   // hidden window shading
   el("rect", { x: xCutPx, y: TOP - 6, width: W - PADR - xCutPx, height: BOT - TOP + 6, fill: ans ? "rgba(232,197,71,.05)" : "rgba(255,255,255,.025)" }, svg);
 
   // grid + price labels
-  niceTicks(lo, hi, MOBILE ? 4 : 5).forEach((t) => {
+  (logScale ? logTicks(lo, hi, y, MOBILE ? 34 : 44) : niceTicks(lo, hi, MOBILE ? 4 : 5)).forEach((t) => {
     el("line", { x1: PADL, x2: W - PADR, y1: y(t), y2: y(t), stroke: "#1a1f26" }, svg);
     el("text", { x: W - PADR + (MOBILE ? 4 : 8), y: y(t) + 3.5, class: "tick" }, svg).textContent = t;
   });
