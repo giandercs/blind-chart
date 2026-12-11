@@ -47,7 +47,8 @@ module.exports = async (req, res) => {
       const ups = rounds.filter((r) => r.a.fwdReturn > 0).length;
       if (Math.abs(ups - (rounds.length - ups)) <= 1) {
         await db.insertGame({ player_id: row.id, rounds: rounds.length, total_rel: totals.youRel, total_abs: totals.youAbs, bot_rel: totals.botRel, bot_abs: totals.botAbs,
-          hits_rel: sc.filter((r) => r.you.rightRel).length, hits_abs: sc.filter((r) => r.you.rightAbs).length });
+          hits_rel: sc.filter((r) => r.you.rightRel).length, hits_abs: sc.filter((r) => r.you.rightAbs).length,
+          win_rel: sc.reduce((t, r) => t + Math.max(0, r.you.rel), 0), loss_rel: sc.reduce((t, r) => t + Math.max(0, -r.you.rel), 0) });
         saved = true;
       }
       player = { username: row.username || null, country: row.country || null };

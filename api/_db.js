@@ -58,7 +58,12 @@ const sb = {
     return r.ok ? r.json.length : 0;
   },
   async insertGame(row) {
-    const r = await rest("POST", "games", row, "return=minimal");
+    let r = await rest("POST", "games", row, "return=minimal");
+    // database not migrated yet for slugging columns: save the game without them
+    if (!r.ok && r.status === 400 && ("win_rel" in row || "loss_rel" in row)) {
+      const { win_rel, loss_rel, ...rest2 } = row;
+      r = await rest("POST", "games", rest2, "return=minimal");
+    }
     if (!r.ok) throw new Error("db insertGame " + r.status);
   },
   async countGames(pid) {
@@ -66,9 +71,11 @@ const sb = {
     return r.ok ? r.json.length : 0;
   },
   async recentGames() {
-    const r = await rest("GET", "games?select=player_id,rounds,total_rel,total_abs,hits_rel,hits_abs,created_at,players!inner(username,country)&players.username=not.is.null&order=created_at.desc&limit=4000");
+    const q = (cols) => rest("GET", `games?select=player_id,rounds,total_rel,total_abs,hits_rel,hits_abs,${cols}created_at,players!inner(username,country)&players.username=not.is.null&order=created_at.desc&limit=4000`);
+    let r = await q("win_rel,loss_rel,");
+    if (!r.ok && r.status === 400) r = await q("");   // slugging columns not added yet
     if (!r.ok) throw new Error("db recentGames " + r.status);
-    return r.json.map((g) => ({ player_id: g.player_id, rounds: g.rounds, total_rel: +g.total_rel, total_abs: +g.total_abs, hits_rel: +g.hits_rel || 0, hits_abs: +g.hits_abs || 0, created_at: g.created_at, username: g.players.username, country: g.players.country }));
+    return r.json.map((g) => ({ player_id: g.player_id, rounds: g.rounds, total_rel: +g.total_rel, total_abs: +g.total_abs, hits_rel: +g.hits_rel || 0, hits_abs: +g.hits_abs || 0, win_rel: g.win_rel == null ? null : +g.win_rel, loss_rel: g.loss_rel == null ? null : +g.loss_rel, created_at: g.created_at, username: g.players.username, country: g.players.country }));
   },
 };
 const memory = {

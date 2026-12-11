@@ -26,6 +26,8 @@ create table if not exists games (
   bot_abs double precision,
   hits_rel int,
   hits_abs int,
+  win_rel double precision,              -- sum of your winning calls' levered return vs the index (for slugging)
+  loss_rel double precision,             -- sum of your losing calls' levered losses vs the index, as a positive number
   created_at timestamptz not null default now()
 );
 create index if not exists games_player_time on games (player_id, created_at desc);
@@ -44,3 +46,7 @@ alter table used_tokens enable row level security;
 -- "Grant API access to new tables automatically" is on. anon and authenticated get nothing.
 revoke all on players, games, used_tokens from anon, authenticated;
 grant all on players, games, used_tokens to service_role;
+
+-- Added Dec 2026 for slugging. Safe to run on an existing database:
+alter table games add column if not exists win_rel double precision;
+alter table games add column if not exists loss_rel double precision;
